@@ -1,4 +1,5 @@
 /* Training plan manager and weekday assignment. */
+.rd-plans[hidden] { display: none }
 .rd-plans .rd-plans-panel {
  --plan-gutter: clamp(16px, 5vw, 24px);
  --plan-border: var(--rd-line);
@@ -6,6 +7,7 @@
  --plan-muted: var(--rd-muted);
  --plan-selected: var(--rd-accent-soft);
  --plan-marker: var(--rd-accent);
+ --plan-card-radius: 12px;
  display: flex;
  flex-direction: column;
  max-height: calc(100% - max(20px, var(--rd-safe-top, 0px)));
@@ -83,62 +85,6 @@
  font: 400 12px/1.4 var(--rd-font);
 }
 .rd-plan-week-note { margin: 8px 0 0 }
-.rd-plan-week, .rd-plans .rd-plan-days {
- display: grid;
- grid-template-columns: repeat(7, minmax(0, 1fr));
- gap: clamp(3px, 1.25vw, 6px);
-}
-.rd-plans .rd-plans-panel :is(.rd-plan-week-day, .rd-plan-day) {
- position: relative;
- display: grid;
- min-width: 0;
- min-height: 48px;
- padding: 7px 0;
- place-items: center;
- border: 1px solid var(--plan-border);
- border-radius: 9px;
- background: transparent;
- color: var(--plan-muted);
- font: 600 12px/1.15 var(--rd-font);
- cursor: pointer;
-}
-.rd-plan-week-day {
- align-content: center;
- gap: 6px;
-}
-.rd-plan-week-day i,
-.rd-plan-day[data-occupied]::after {
- width: 4px;
- height: 4px;
- border-radius: 50%;
- background: currentColor;
-}
-.rd-plan-week-day i { visibility: hidden }
-.rd-plan-week-day[data-assigned] i {
- visibility: visible;
- color: var(--plan-marker);
-}
-.rd-plans .rd-plans-panel .rd-plan-week-day[aria-current="date"] {
- border-color: var(--plan-marker);
- color: var(--plan-ink);
-}
-.rd-plans .rd-plans-panel .rd-plan-week-day[data-assigned] {
- background: var(--plan-selected);
- color: var(--plan-ink);
-}
-.rd-plans-panel .rd-plan-day[data-occupied]::after {
- content: "";
- position: absolute;
- bottom: 5px;
- left: calc(50% - 2px);
- color: var(--plan-marker);
-}
-.rd-plans .rd-plans-panel .rd-plan-day[aria-pressed="true"] {
- background: var(--rd-accent);
- border-color: transparent;
- color: var(--rd-on-accent);
-}
-.rd-plans-panel .rd-plan-day[aria-pressed="true"][data-occupied]::after { color: currentColor }
 .rd-plan-conflict {
  margin: 10px 0 0;
  padding: 9px 11px;
@@ -153,81 +99,187 @@
  margin: 0 0 8px;
  color: var(--plan-muted);
 }
-.rd-plans-panel :is(button, input):focus-visible {
+.rd-plans-panel :is(button, input, summary):focus-visible {
  outline: 2px solid var(--plan-marker);
  outline-offset: 2px;
 }
 .rd-plans .rd-plan-rows { margin: 0 }
-.rd-plans-panel .rd-plan-row > span { min-width: 0; overflow-wrap: anywhere }
-.rd-plans-panel .rd-plan-row i { flex: none }
+.rd-plans-panel .rd-plan-row { justify-content: flex-start; padding: 8px }
+.rd-plan-row-copy { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.rd-plans-panel .rd-plan-row > svg { flex: none; margin-inline-end: 5px; color: var(--plan-muted) }
 .rd-plans-panel .rd-plan-row,
 .rd-plans-panel .rd-plan-tpl { min-height: 52px; border-radius: 10px }
 .rd-plans .rd-plan-new { margin-top: 14px }
 .rd-plans .rd-plan-empty { margin: 6px 0 8px }
-.rd-plans-panel .rd-plan-items li { gap: 3px }
-.rd-plans-panel .rd-plan-items b { flex: 0 0 17px }
-.rd-plans-panel .rd-plan-items span { min-width: 0; overflow-wrap: anywhere }
-.rd-plans-panel .rd-plan-items button { flex: 0 0 44px; height: 44px; width: 44px }
-.rd-plans-panel .rd-plan-items button:disabled { cursor: default }
-.rd-plan-search {
- display: grid;
- gap: 7px;
- margin-bottom: 18px;
-}
-.rd-plan-search-label {
- color: var(--plan-muted);
- font: 600 12px/1.4 var(--rd-font);
-}
-.rd-plan-option-group + .rd-plan-option-group { margin-top: 16px }
-.rd-plan-option-group h3 {
- margin: 0 0 3px;
- color: var(--plan-muted);
- font: 600 11px/1.35 var(--rd-font);
- letter-spacing: .07em;
- text-transform: uppercase;
-}
-.rd-plan-option {
+.rd-plan-templates { margin-top: 17px; border-top: 1px solid var(--plan-border) }
+.rd-plan-templates summary {
  display: flex;
- justify-content: space-between;
  align-items: center;
- gap: 12px;
- width: 100%;
- min-height: 46px;
- padding: 5px 8px;
- border: 0;
- border-bottom: 1px solid var(--plan-border);
- background: transparent;
- color: var(--plan-ink);
- font: 500 14px/1.35 var(--rd-font);
- text-align: left;
+ justify-content: space-between;
+ min-height: 48px;
+ list-style: none;
+ font: 600 14px/1.3 var(--rd-font);
  cursor: pointer;
 }
-.rd-plan-option span { min-width: 0; overflow-wrap: anywhere }
-.rd-plan-option i {
+.rd-plan-templates summary::-webkit-details-marker { display: none }
+.rd-plan-templates summary svg { color: var(--plan-muted) }
+.rd-plan-templates[open] summary svg { transform: rotate(90deg) }
+.rd-plans-panel .rd-plan-items li { gap: 3px }
+.rd-plans-panel .rd-plan-items b { flex: 0 0 14px }
+.rd-plans-panel .rd-plan-items .rd-plan-item-name { min-width: 0; margin-inline-start: 5px; overflow-wrap: anywhere }
+.rd-plans-panel .rd-plan-items button { flex: 0 0 44px; height: 44px; width: 44px }
+.rd-plans-panel .rd-plan-items button:disabled { cursor: default }
+.rd-plan-media {
+ position: relative;
  display: grid;
- flex: none;
  place-items: center;
- width: 20px;
- height: 20px;
- border: 1px solid var(--rd-rim);
- border-radius: 50%;
- color: var(--plan-muted);
- font-size: 14px;
- font-style: normal;
- line-height: 1;
+ overflow: hidden;
+ color: var(--rd-subtle);
+ background: var(--rd-raised);
 }
-.rd-plan-option[aria-pressed="true"] i {
- background: var(--rd-accent);
- border-color: transparent;
+.rd-plan-media > img {
+ position: absolute;
+ inset: 0;
+ display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+.rd-plan-media > .rd-plan-illustration { object-fit: contain }
+.rd-plan-media > img[hidden] { display: none }
+.rd-plans-panel .rd-plan-row > .rd-plan-media,
+.rd-plans-panel .rd-plan-items .rd-plan-media {
+ flex: 0 0 53px;
+ width: 53px;
+ height: 38px;
+ border-radius: 5px;
+}
+.rd-plan-picker-tools { margin-bottom: 7px }
+.rd-plan-search {
+ position: relative;
+ display: block;
+}
+.rd-plan-search > span {
+ position: absolute;
+ inset: 0 auto 0 14px;
+ display: grid;
+ place-items: center;
+ color: var(--plan-muted);
+ pointer-events: none;
+}
+.rd-plans-panel .rd-plan-search > input {
+ min-height: 46px;
+ margin: 0;
+ padding-inline-start: 42px !important;
+}
+.rd-plan-filters {
+ display: flex;
+ gap: 7px;
+ margin-inline: calc(-1 * var(--plan-gutter));
+ padding: 10px var(--plan-gutter) 4px;
+ overflow: auto;
+ scrollbar-width: none;
+}
+.rd-plan-filters::-webkit-scrollbar { display: none }
+.rd-plans-panel .rd-plan-filters button {
+ flex: none;
+ min-width: 46px;
+ min-height: 36px;
+ white-space: nowrap;
+}
+.rd-plan-create {
+ display: flex;
+ align-items: center;
+ gap: 7px;
+ min-height: 44px;
+ margin: 0 0 0 auto;
+ padding: 0 2px 0 12px;
+ border: 0;
+ background: transparent;
+ color: var(--plan-ink);
+ font: 600 13px/1.24 var(--rd-font);
+ cursor: pointer;
+}
+.rd-plan-create svg { color: var(--plan-marker) }
+.rd-plan-options {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 10px;
+}
+.rd-plan-picker-empty {
+ grid-column: 1 / -1;
+ padding: 20px 8px;
+ border-block-start: 1px solid var(--plan-border);
+ text-align: center;
+}
+.rd-plan-picker-empty b { font: 600 15px/1.4 var(--rd-font) }
+.rd-plan-picker-empty p {
+ margin: 6px 0 0;
+ color: var(--plan-muted);
+ font: 400 13px/1.4 var(--rd-font);
+}
+.rd-plan-option {
+ position: relative;
+ display: flex;
+ flex-direction: column;
+ min-width: 0;
+ padding: 0;
+ overflow: hidden;
+ border: 1px solid var(--plan-border);
+ border-radius: var(--plan-card-radius);
+ background: var(--rd-surface);
+ color: var(--plan-ink);
+ text-align: left;
+ cursor: pointer;
+ touch-action: manipulation;
+}
+.rd-plan-option > .rd-plan-media {
+ width: 100%;
+ aspect-ratio: 1.65;
+ border-bottom: 1px solid var(--plan-border);
+}
+.rd-plan-option-copy {
+ display: grid;
+ gap: 4px;
+ max-width: 100%;
+ padding: 9px 10px 11px;
+ overflow-wrap: anywhere;
+}
+.rd-plan-option-copy b { font: 650 14px/1.24 var(--rd-font) }
+.rd-plan-option-copy small { color: var(--plan-muted); font: 400 11px/1.28 var(--rd-font) }
+.rd-plan-option-mark {
+ position: absolute;
+ inset: 7px 7px auto auto;
+ display: grid;
+ place-items: center;
+ width: 29px;
+ height: 29px;
+ border: 1px solid var(--plan-border);
+ border-radius: 50%;
+ background: var(--rd-raised);
+ color: var(--plan-ink);
+}
+.rd-plan-option-mark svg:last-child,
+.rd-plan-option[aria-pressed="true"] .rd-plan-option-mark svg:first-child { display: none }
+.rd-plan-option[aria-pressed="true"] {
+ border-color: var(--plan-marker);
+ box-shadow: 0 0 0 1px var(--plan-marker);
+}
+.rd-plan-option[aria-pressed="true"] .rd-plan-option-mark {
+ border-color: var(--plan-marker);
+ background: var(--plan-marker);
  color: var(--rd-on-accent);
 }
-.rd-plan-option[aria-pressed="true"] i::before {
- content: "";
- width: 7px;
- height: 4px;
- border: solid currentColor;
- border-width: 0 0 1.5px 1.5px;
- transform: translateY(-1px) rotate(-45deg);
+.rd-plan-option[aria-pressed="true"] .rd-plan-option-mark svg:last-child { display: block }
+:root[data-silver] .rd-plan-option {
+ background: #f3f3f23d;
+}
+:root[data-silver] .rd-plan-option-mark {
+ background: var(--sl-flow-neutral);
+ box-shadow: inset 0 1px #fff9;
+}
+:root[data-silver] .rd-plan-option[aria-pressed="true"] .rd-plan-option-mark {
+ background: var(--sl-amber);
 }
 .rd-plan-preview { list-style: none; margin: 0; padding: 0 }
 .rd-plan-preview li {
@@ -261,7 +313,7 @@
  box-shadow: inset 0 1px 0 #ffde9d8f;
  color: #2d1e0c;
 }
-.rd-plans-panel :is(.rd-plan-week-day, .rd-plan-day, .rd-plan-option):active:not(:disabled) {
+.rd-plans-panel .rd-plan-option:active:not(:disabled) {
  filter: brightness(.92);
 }
 
