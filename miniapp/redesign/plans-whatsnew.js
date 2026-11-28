@@ -10,6 +10,8 @@ const DAY_NAMES = ['Понедельник', 'Вторник', 'Среда', 'Ч
 const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
 const templates = window.gymPlanTemplates;
 const assetRoot = new URL('../', document.currentScript.src);
+const upperGroups = ['Грудь', 'Спина', 'Руки', 'Плечи'];
+const anatomyFocus = { Грудь: 'chest', Спина: 'back', Ноги: 'lower', Руки: 'arms', Плечи: 'shoulders', Пресс: 'core' };
 let box = null, view = 'list', draft = null, query = '', templateIndex = -1;
 let pickerGroup = 'Все';
 let opener = null, screen = null, wasInert = false;
@@ -29,6 +31,50 @@ function machineImage(machine) {
       + (equipment && !cover && !img ? ' data-plan-equipment="' + esc(equipment.id) + '"' : '')
       + (picture && fallback && fallback !== picture ? ' data-fallback="' + esc(fallback) + '"' : '')
       + ' alt="" loading="lazy" decoding="async">' : '') + '</span>';
+}
+
+function anatomyImage(theme, file, className = 'rd-plan-anatomy-base') {
+  const src = new URL('assets/anatomy-groups/' + theme + '/' + file + '.png', assetRoot);
+  return '<img class="' + className + '" src="' + src.href + '" alt="" loading="lazy" decoding="async">';
+}
+
+function frontAnatomy(theme, groups) {
+  const focus = groups.length === 1 ? anatomyFocus[groups[0]] : 'upper';
+  const chest = groups.includes('Грудь'), arms = groups.includes('Руки');
+  return '<span class="rd-plan-anatomy rd-plan-anatomy--front" data-focus="' + focus + '">'
+    + anatomyImage(theme, chest ? 'chest-upper' : 'arms-upper')
+    // The aligned chest and arm figures use the same pose. Borrow only the
+    // arm region so the chest highlight never changes when arms are included.
+    + (chest === arms ? anatomyImage(theme, chest ? 'arms-upper' : 'chest-upper', 'rd-plan-anatomy-arm-layer') : '')
+    + (groups.includes('Плечи') ? '<i class="rd-plan-anatomy-shoulders"></i>' : '')
+    + (groups.includes('Пресс') ? '<i class="rd-plan-anatomy-core"></i>' : '') + '</span>';
+}
+
+function planCover(items, byId) {
+  const groups = new Set(items.map(id => byId.get(id)?.g));
+  if (groups.has('Бицепс') || groups.has('Трицепс')) groups.add('Руки');
+  const muscles = GROUPS.filter(group => groups.has(group));
+  const hasUpper = upperGroups.some(group => groups.has(group));
+  const hasLegs = groups.has('Ноги');
+  const hasBack = groups.has('Спина');
+  const theme = document.documentElement.dataset.redesignTheme === 'white' ? 'white' : 'black';
+  const front = muscles.filter(group => group !== 'Спина' && group !== 'Ноги');
+  const type = hasLegs ? (hasUpper ? 'full' : 'lower') : muscles.length > 1 ? 'upper' : (anatomyFocus[muscles[0]] || 'empty');
+  const parts = [];
+  if (front.length && (!hasLegs || (hasUpper && front.some(group => group !== 'Пресс')))) {
+    parts.push(frontAnatomy(theme, front));
+  }
+  if (hasBack && (!hasLegs || !parts.length)) {
+    parts.push('<span class="rd-plan-anatomy rd-plan-anatomy--back">' + anatomyImage(theme, 'back-upper') + '</span>');
+  }
+  if (hasLegs) {
+    parts.push('<span class="rd-plan-anatomy rd-plan-anatomy--legs">' + anatomyImage(theme, 'front-thighs') + '</span>');
+  }
+  return {
+    description: muscles.length ? 'Группы мышц: ' + muscles.join(', ') : '',
+    markup: '<span class="rd-plan-cover" data-plan-cover="' + type + '" aria-hidden="true">'
+      + (parts.join('') || UI.icon('dumbbell', 24)) + '</span>',
+  };
 }
 
 function onMediaError(event) {
@@ -161,9 +207,11 @@ function header(title, canGoBack) {
 function renderList(plans, all) {
   const schedule = assignedDays(plans);
   const week = currentWeek();
+  const byId = new Map(all.map(machine => [machine.id, machine]));
   const rows = plans.map(plan => {
-    const cover = plan.items.map(id => all.find(machine => machine.id === id)).find(Boolean);
-    return '<button type="button" class="rd-plan-row" data-p="edit" data-id="' + plan.id + '">' + machineImage(cover)
+    const cover = planCover(plan.items, byId);
+    return '<button type="button" class="rd-plan-row" data-p="edit" data-id="' + plan.id + '"'
+      + (cover.description ? ' aria-description="' + esc(cover.description) + '"' : '') + '>' + cover.markup
       + '<span class="rd-plan-row-copy"><b>' + esc(plan.name) + '</b><small>' + (plan.needsReview ? 'Черновик' : daySummary(plan.days))
       + ' · ' + countExercises(plan.items, all) + '</small></span>' + UI.icon('next', 16) + '</button>';
   }).join('');

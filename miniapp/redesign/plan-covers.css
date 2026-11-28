@@ -1,0 +1,109 @@
+/* Anatomy thumbnails on saved plans. The figure layers share the source pose. */
+.rd-plan-cover {
+  --plan-muscle-tone: 232, 230, 225;
+  --plan-muscle-blend: screen;
+  position: relative;
+  display: flex;
+  flex: 0 0 clamp(62px, 19vw, 76px);
+  height: 54px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #222627, #101213 72%);
+  color: var(--rd-subtle);
+}
+
+:root[data-silver] .rd-plan-cover {
+  --plan-muscle-tone: 34, 35, 34;
+  --plan-muscle-blend: multiply;
+  background: linear-gradient(155deg, #eef0ee, #d6dad9);
+}
+
+.rd-plan-cover > .ui-icon {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.rd-plan-cover[data-plan-cover="empty"] > .ui-icon { display: block }
+
+.rd-plan-anatomy {
+  --figure-width: 114px;
+  --figure-top: -4px;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rd-plan-anatomy > :is(img, i) {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: var(--figure-top);
+  width: var(--figure-width);
+  max-width: none;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.rd-plan-anatomy > img { height: auto }
+.rd-plan-anatomy > i {
+  aspect-ratio: 380 / 330;
+  mix-blend-mode: var(--plan-muscle-blend);
+}
+
+.rd-plan-anatomy[data-focus="arms"] { --figure-top: -16px }
+.rd-plan-anatomy[data-focus="core"] { --figure-top: -21px }
+.rd-plan-anatomy[data-focus="upper"] { --figure-top: -9px }
+.rd-plan-anatomy--back { --figure-top: -10px }
+.rd-plan-anatomy--legs { --figure-width: 94px; --figure-top: -4px }
+
+.rd-plan-anatomy:first-child:nth-last-child(2),
+.rd-plan-anatomy + .rd-plan-anatomy {
+  --figure-width: 63px;
+  --figure-top: -1px;
+}
+.rd-plan-anatomy--legs:first-child:nth-last-child(2),
+.rd-plan-anatomy + .rd-plan-anatomy--legs { --figure-width: 64px }
+.rd-plan-anatomy + .rd-plan-anatomy::after {
+  position: absolute;
+  inset: 6px auto 6px 0;
+  border-inline-start: 1px solid var(--plan-border);
+  content: "";
+}
+
+/* Shared outline for swapping the arm pixels without affecting the chest. */
+.rd-plan-anatomy-arm-layer {
+  clip-path: polygon(
+    0 0, 33% 0, 33% 25%, 36% 34%, 36% 45%, 33% 55%, 30% 72%, 30% 100%,
+    70% 100%, 70% 72%, 67% 55%, 64% 45%, 64% 34%, 67% 25%, 67% 0,
+    100% 0, 100% 100%, 0 100%
+  );
+}
+
+/* Mark these muscles on the original illustration without obscuring its lines. */
+.rd-plan-anatomy-shoulders::before,
+.rd-plan-anatomy-shoulders::after {
+  position: absolute;
+  inset: 15% auto auto 27%;
+  width: 10.5%;
+  height: 20%;
+  clip-path: polygon(77% 2%, 98% 15%, 76% 43%, 67% 67%, 32% 98%, 15% 88%, 8% 67%, 8% 43%, 23% 21%, 47% 8%);
+  background: radial-gradient(ellipse at 43% 48%, rgba(var(--plan-muscle-tone), .96) 27%, rgba(var(--plan-muscle-tone), .73) 56%, transparent 87%);
+  content: "";
+}
+.rd-plan-anatomy-shoulders::after {
+  inset-inline: auto 27%;
+  transform: scaleX(-1);
+}
+
+.rd-plan-anatomy-core::before {
+  position: absolute;
+  inset: 36% 42.4% auto;
+  height: 19%;
+  clip-path: polygon(10% 7%, 26% 2%, 74% 2%, 90% 7%, 98% 27%, 93% 78%, 80% 94%, 64% 100%, 36% 100%, 20% 94%, 7% 78%, 2% 27%);
+  background: radial-gradient(ellipse at center, rgba(var(--plan-muscle-tone), .96) 34%, rgba(var(--plan-muscle-tone), .70) 66%, transparent 95%);
+  content: "";
+}

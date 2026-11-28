@@ -147,7 +147,6 @@
 }
 .rd-plan-media > .rd-plan-illustration { object-fit: contain }
 .rd-plan-media > img[hidden] { display: none }
-.rd-plans-panel .rd-plan-row > .rd-plan-media,
 .rd-plans-panel .rd-plan-items .rd-plan-media {
  flex: 0 0 53px;
  width: 53px;
