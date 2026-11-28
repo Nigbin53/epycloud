@@ -1,0 +1,75 @@
+/* Muscle choices at the start of the plan editor. */
+.rd-plan-focus {
+ margin-block-end: 18px;
+}
+
+.rd-plan-focus-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 7px;
+}
+
+.rd-plan-focus-option {
+ position: relative;
+ display: grid;
+ justify-items: center;
+ align-content: center;
+ min-width: 0;
+ min-height: 68px;
+ padding: 2px 4px 5px;
+ border: 1px solid var(--plan-border);
+ border-radius: 9px;
+ background: color-mix(in srgb, var(--plan-ink) 3%, transparent);
+ color: var(--plan-ink);
+ cursor: pointer;
+ touch-action: manipulation;
+}
+
+.rd-plan-focus-option[aria-pressed="true"] {
+ border-color: var(--plan-marker);
+ background: var(--plan-selected);
+}
+
+.rd-plan-focus-option > .rd-plan-cover {
+ width: min(76px, 100%);
+ height: 45px;
+ background: transparent;
+ pointer-events: none;
+}
+
+.rd-plan-focus-label {
+ font: 550 12px/1.25 var(--rd-font);
+ text-align: center;
+}
+
+.rd-plan-focus-check {
+ position: absolute;
+ z-index: 1;
+ inset-block-start: 5px;
+ inset-inline-end: 5px;
+ display: grid;
+ width: 17px;
+ height: 17px;
+ place-items: center;
+ visibility: hidden;
+ border-radius: 50%;
+ background: var(--plan-marker);
+ color: var(--rd-surface);
+}
+
+.rd-plan-focus-check svg {
+ width: 11px;
+ height: 11px;
+}
+
+.rd-plan-focus-option[aria-pressed="true"] .rd-plan-focus-check {
+ visibility: visible;
+}
+
+.rd-plan-focus-option:active {
+ filter: brightness(.94);
+}
+
+:root[data-silver] .rd-plan-focus-option {
+ box-shadow: inset 0 1px 0 #fff9;
+}

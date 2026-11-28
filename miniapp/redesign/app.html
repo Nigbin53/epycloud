@@ -1723,6 +1723,7 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 <link rel="stylesheet" href="plans-ui.css?v=3">
 <link rel="stylesheet" href="plan-calendar.css?v=1">
 <link rel="stylesheet" href="plan-covers.css?v=1">
+<link rel="stylesheet" href="plan-focus.css?v=1">
 <link rel="stylesheet" href="silver-displays.css?v=6">
 <link rel="stylesheet" href="equipment-browser.css?v=1">
 <script src="silver-weight-display.js?v=3"></script>
@@ -2023,11 +2024,16 @@ function planTemplateItems(p, list) {
   if (p.test) return list.filter(p.test).map((m) => m.id);
   return list.filter((m) => p.groups.includes(m.g)).map((m) => m.id);
 }
+function planFocus(value) {
+  return Array.isArray(value) ? GROUPS.filter((group) => value.includes(group)) : [];
+}
 
 if(!Array.isArray(S.plans))S.plans=[];
 // The old template picker saved on the first tap. Keep matching legacy
 // templates as drafts until the user decides whether to schedule them.
 S.plans.forEach(function(plan){
+  var focus=planFocus(plan.focus);
+  if(focus.length)plan.focus=focus;else delete plan.focus;
   if(typeof plan.needsReview==="boolean")return;
   plan.needsReview=TRAINING_PLAN_TEMPLATES.some(function(template){
     return template.plans.some(function(p){
@@ -2061,7 +2067,12 @@ function writePlan(p){
   if(!ex)while(S.plans.some(function(x){return x.id===id}))id++;
   S.plans.forEach(function(x){if(x.id!==id&&!x.needsReview)x.days=x.days.filter(function(d){return days.indexOf(d)<0})});
   var updated={id:id,name:name,days:days,items:items,needsReview:false};
-  if(ex)Object.assign(ex,updated);else S.plans.push(updated);
+  var focus=planFocus(p.focus===undefined&&ex?ex.focus:p.focus);
+  if(focus.length)updated.focus=focus;
+  if(ex){
+    if(!focus.length)delete ex.focus;
+    Object.assign(ex,updated);
+  }else S.plans.push(updated);
   return id;
 }
 window.gymPlanSave=function(p){
@@ -5470,7 +5481,7 @@ document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classL
 <script src="lattice-loader.js?v=1"></script>
 <script src="img-pack.js?v=2"></script>
 <script src="paths-bg.js?v=3"></script>
-<script src="plans-whatsnew.js?v=22"></script>
+<script src="plans-whatsnew.js?v=23"></script>
 <script src="gestures.js?v=6"></script>
 <script src="controls-r7.js?v=equipment-library-r1"></script>
 <script src="weight-stats-r7.js?v=weight-reference-r1"></script>

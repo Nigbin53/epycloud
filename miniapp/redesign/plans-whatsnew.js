@@ -12,8 +12,16 @@ const templates = window.gymPlanTemplates;
 const assetRoot = new URL('../', document.currentScript.src);
 const upperGroups = ['Грудь', 'Спина', 'Руки', 'Плечи'];
 const anatomyFocus = { Грудь: 'chest', Спина: 'back', Ноги: 'lower', Руки: 'arms', Плечи: 'shoulders', Пресс: 'core' };
+const focusOptions = [
+  { label: 'Верх', groups: upperGroups },
+  { label: 'Низ', groups: ['Ноги', 'Пресс'] },
+  { label: 'Всё тело', groups: GROUPS },
+  ...GROUPS.map(group => ({ label: group, groups: [group] })),
+];
+const focusFilter = 'По плану';
 let box = null, view = 'list', draft = null, query = '', templateIndex = -1;
 let pickerGroup = 'Все';
+let editorScrollTop = 0;
 let opener = null, screen = null, wasInert = false;
 
 function machineImage(machine) {
@@ -50,31 +58,69 @@ function frontAnatomy(theme, groups) {
     + (groups.includes('Пресс') ? '<i class="rd-plan-anatomy-core"></i>' : '') + '</span>';
 }
 
-function planCover(items, byId) {
+function exerciseGroups(items, byId) {
   const groups = new Set(items.map(id => byId.get(id)?.g));
   if (groups.has('Бицепс') || groups.has('Трицепс')) groups.add('Руки');
-  const muscles = GROUPS.filter(group => groups.has(group));
-  const hasUpper = upperGroups.some(group => groups.has(group));
-  const hasLegs = groups.has('Ноги');
-  const hasBack = groups.has('Спина');
+  return GROUPS.filter(group => groups.has(group));
+}
+
+function planCover(muscles, preview = false) {
+  const hasUpper = upperGroups.some(group => muscles.includes(group));
+  const hasLegs = muscles.includes('Ноги');
+  const hasBack = muscles.includes('Спина');
   const theme = document.documentElement.dataset.redesignTheme === 'white' ? 'white' : 'black';
   const front = muscles.filter(group => group !== 'Спина' && group !== 'Ноги');
   const type = hasLegs ? (hasUpper ? 'full' : 'lower') : muscles.length > 1 ? 'upper' : (anatomyFocus[muscles[0]] || 'empty');
   const parts = [];
-  if (front.length && (!hasLegs || (hasUpper && front.some(group => group !== 'Пресс')))) {
-    parts.push(frontAnatomy(theme, front));
-  }
-  if (hasBack && (!hasLegs || !parts.length)) {
-    parts.push('<span class="rd-plan-anatomy rd-plan-anatomy--back">' + anatomyImage(theme, 'back-upper') + '</span>');
+  if (hasLegs && !hasUpper) {
+    if (preview && front.length) parts.push(frontAnatomy(theme, front));
+  } else {
+    if (front.length && (!hasLegs || front.some(group => group !== 'Пресс'))) {
+      parts.push(frontAnatomy(theme, front));
+    }
+    if (hasBack && (!hasLegs || !parts.length)) {
+      parts.push('<span class="rd-plan-anatomy rd-plan-anatomy--back">' + anatomyImage(theme, 'back-upper') + '</span>');
+    }
   }
   if (hasLegs) {
     parts.push('<span class="rd-plan-anatomy rd-plan-anatomy--legs">' + anatomyImage(theme, 'front-thighs') + '</span>');
   }
-  return {
-    description: muscles.length ? 'Группы мышц: ' + muscles.join(', ') : '',
-    markup: '<span class="rd-plan-cover" data-plan-cover="' + type + '" aria-hidden="true">'
-      + (parts.join('') || UI.icon('dumbbell', 24)) + '</span>',
-  };
+  return '<span class="rd-plan-cover" data-plan-cover="' + type + '" aria-hidden="true">'
+    + (parts.join('') || UI.icon('dumbbell', 24)) + '</span>';
+}
+
+function isFocusSelected(option, selected) {
+  return (option.groups.length === 1 || option.groups.length === selected.length)
+    && option.groups.every(group => selected.includes(group));
+}
+
+function namePlaceholder(selected) {
+  const match = focusOptions.find(option => option.groups.length === selected.length && isFocusSelected(option, selected));
+  return 'Например, ' + (match?.label || selected.join(' и ') || 'Верх');
+}
+
+function renderPlanFocus(selected) {
+  return '<section class="rd-plan-focus"><div class="rd-plan-section-head"><h3 id="rd-plan-focus-title">Мышцы</h3>'
+    + '<span>Можно выбрать несколько</span></div>'
+    + '<div class="rd-plan-focus-grid" role="group" aria-labelledby="rd-plan-focus-title">' + focusOptions.map((option, index) =>
+      '<button type="button" class="rd-plan-focus-option" data-p="plan-focus" data-i="' + index
+      + '" aria-pressed="' + isFocusSelected(option, selected) + '">' + planCover(option.groups, true)
+      + '<span class="rd-plan-focus-label">' + esc(option.label) + '</span>'
+      + '<span class="rd-plan-focus-check" aria-hidden="true">' + UI.icon('check', 12) + '</span></button>'
+    ).join('') + '</div></section>';
+}
+
+function togglePlanFocus(index) {
+  const option = focusOptions[index];
+  const previous = draft.focus || [];
+  const pressed = isFocusSelected(option, previous);
+  const groups = option.groups;
+  if (groups.length > 1) draft.focus = pressed ? [] : groups.slice();
+  else draft.focus = pressed ? previous.filter(group => group !== groups[0]) : previous.concat(groups);
+  box.querySelectorAll('.rd-plan-focus-option').forEach((button, i) => {
+    button.setAttribute('aria-pressed', String(isFocusSelected(focusOptions[i], draft.focus)));
+  });
+  box.querySelector('#rd-plan-name').placeholder = namePlaceholder(draft.focus);
 }
 
 function onMediaError(event) {
@@ -118,7 +164,7 @@ function close() {
 }
 
 function newPlan(day) {
-  draft = { id: 0, name: '', days: Number.isInteger(day) && day >= 0 && day < 7 ? [day] : [], items: [] };
+  draft = { id: 0, name: '', days: Number.isInteger(day) && day >= 0 && day < 7 ? [day] : [], items: [], focus: [] };
   view = 'edit';
 }
 
@@ -209,9 +255,9 @@ function renderList(plans, all) {
   const week = currentWeek();
   const byId = new Map(all.map(machine => [machine.id, machine]));
   const rows = plans.map(plan => {
-    const cover = planCover(plan.items, byId);
+    const muscles = plan.focus?.length ? plan.focus : exerciseGroups(plan.items, byId);
     return '<button type="button" class="rd-plan-row" data-p="edit" data-id="' + plan.id + '"'
-      + (cover.description ? ' aria-description="' + esc(cover.description) + '"' : '') + '>' + cover.markup
+      + (muscles.length ? ' aria-description="Мышцы: ' + esc(muscles.join(', ')) + '"' : '') + '>' + planCover(muscles)
       + '<span class="rd-plan-row-copy"><b>' + esc(plan.name) + '</b><small>' + (plan.needsReview ? 'Черновик' : daySummary(plan.days))
       + ' · ' + countExercises(plan.items, all) + '</small></span>' + UI.icon('next', 16) + '</button>';
   }).join('');
@@ -239,6 +285,7 @@ function renderTemplate(plans) {
 }
 
 function renderEditor(plans, all) {
+  const focus = draft.focus || [];
   const assigned = assignedDays(plans, draft.id);
   const conflicts = draft.days.filter(day => assigned.has(day)).sort((a, b) => a - b);
   const items = draft.items.map((id, index) => {
@@ -250,13 +297,15 @@ function renderEditor(plans, all) {
       + '<button type="button" data-p="rm" data-i="' + index + '" aria-label="' + esc('Убрать: ' + name) + '">×</button></li>';
   }).join('');
   return {
-    body: '<div class="rd-plan-form"><div><label class="rd-medit-lbl" for="rd-plan-name">Название</label><input id="rd-plan-name" class="rd-medit-input" maxlength="30" placeholder="Например, Ноги" autocomplete="off" value="' + esc(draft.name) + '"></div>'
+    body: '<div class="rd-plan-form">' + renderPlanFocus(focus)
+      + '<div class="rd-plan-section"><label class="rd-medit-lbl" for="rd-plan-name">Название</label><input id="rd-plan-name" class="rd-medit-input" maxlength="30" placeholder="'
+      + esc(namePlaceholder(focus)) + '" autocomplete="off" value="' + esc(draft.name) + '"></div>'
       + '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Дни недели</h3><span>Каждую неделю</span></div>'
       + renderCalendar(currentWeek(), assigned, draft.days)
       + (conflicts.length ? '<p class="rd-plan-conflict" role="status">При сохранении дни перейдут в этот план: '
         + conflicts.map(day => DAYS[day] + ' из «' + esc(assigned.get(day).name) + '»').join(', ') + '.</p>'
         : assigned.size ? '<p class="rd-plan-week-note">Черта отмечает дни, занятые другими планами.</p>' : '') + '</section>'
-      + '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Упражнения по порядку</h3><span>' + countExercises(draft.items, all) + '</span></div>'
+      + '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3 id="rd-plan-exercises-title" tabindex="-1">Упражнения по порядку</h3><span>' + countExercises(draft.items, all) + '</span></div>'
       + (items ? '<ol class="rd-plan-items">' + items + '</ol>' : '')
       + '<button type="button" class="rd-plan-addbtn" data-p="pick" data-focus-key="picker">+ Добавить упражнения</button></section></div>',
     footer: '<p class="rd-plan-summary">' + (draft.needsReview ? 'Черновик · ' : '') + daySummary(draft.days) + '</p>'
@@ -270,8 +319,9 @@ function renderEditor(plans, all) {
 function pickerOptions(all) {
   const library = window.GymMachineLibrary;
   const words = library.normalize(query).split(' ').filter(Boolean);
+  const groups = pickerGroup === 'Все' ? null : pickerGroup === focusFilter ? draft.focus : [pickerGroup];
   const cards = all.filter(machine => {
-    if (pickerGroup !== 'Все' && machine.g !== pickerGroup) return false;
+    if (groups && !groups.includes(machine.g)) return false;
     const equipment = library.equipmentFor(machine);
     const text = library.normalize([machine.n, machine.g, machine.location, equipment?.name, ...(equipment?.aliases || [])].join(' '));
     return words.every(word => text.includes(word));
@@ -291,7 +341,10 @@ function pickerOptions(all) {
 
 function pickerFilters(all) {
   const available = new Set(all.map(machine => machine.g));
-  const groups = ['Все', ...GROUPS.filter(group => available.has(group) || group === pickerGroup)];
+  const focus = draft.focus || [];
+  const groups = ['Все'];
+  if (focus.length > 1 && focus.length < GROUPS.length) groups.push(focusFilter);
+  groups.push(...GROUPS.filter(group => available.has(group) || focus.includes(group)));
   return groups.map(group => '<button type="button" class="rd-medit-chip' + (pickerGroup === group ? ' on' : '')
     + '" data-p="picker-group" data-group="' + esc(group) + '" aria-pressed="' + (pickerGroup === group) + '">' + esc(group) + '</button>').join('');
 }
@@ -327,7 +380,7 @@ function createPickerMachine(trigger) {
     (selected || trigger).focus({ preventScroll: true });
     selected?.scrollIntoView({ block: 'nearest' });
   };
-  const startGroup = pickerGroup === 'Все' ? undefined : pickerGroup;
+  const startGroup = GROUPS.includes(pickerGroup) ? pickerGroup : undefined;
   if (!window.gymOpenCustomMachine?.({ name: query.trim(), group: startGroup, onFinish: complete })) complete(null);
 }
 
@@ -369,9 +422,16 @@ function draw(resetScroll = false) {
 }
 
 function back() {
-  if (view === 'picker' || view === 'delete') view = 'edit';
+  const returnFromPicker = view === 'picker';
+  if (returnFromPicker || view === 'delete') view = 'edit';
   else { view = 'list'; draft = null; }
   draw(true);
+  if (returnFromPicker) {
+    box.querySelector('.rd-plan-body').scrollTop = editorScrollTop;
+    const heading = box.querySelector('#rd-plan-exercises-title');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'nearest' });
+  }
 }
 function onInput(event) {
   if (event.target.id === 'rd-plan-name' && draft) draft.name = event.target.value;
@@ -407,12 +467,20 @@ function onClick(e) {
     if (plan) { draft = plan; view = 'edit'; draw(true); }
   }
   else if (a === 'back') back();
+  else if (a === 'plan-focus') togglePlanFocus(i);
   else if (a === 'day') {
     const day = +t.dataset.d;
     draft.days = draft.days.includes(day) ? draft.days.filter(d => d !== day) : draft.days.concat(day);
     draw();
   }
-  else if (a === 'pick') { query = ''; pickerGroup = 'Все'; view = 'picker'; draw(true); }
+  else if (a === 'pick') {
+    const focus = draft.focus || [];
+    editorScrollTop = box.querySelector('.rd-plan-body').scrollTop;
+    query = '';
+    pickerGroup = focus.length === 1 ? focus[0] : focus.length > 1 && focus.length < GROUPS.length ? focusFilter : 'Все';
+    view = 'picker';
+    draw(true);
+  }
   else if (a === 'picker-group') {
     pickerGroup = t.dataset.group;
     box.querySelectorAll('[data-p="picker-group"]').forEach(button => {
