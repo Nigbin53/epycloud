@@ -75,8 +75,10 @@ function addBlock(machines, favs) {
 
 // карточка плана дня: «Сегодня: Ноги · 5 упражнений», «2 из 5», Начать, × (пропустить только сегодня)
 function planCard(plan, items, o) {
-  // плашку без плана можно скрыть крестиком; составить план — в Настройках → Профиль
-  if (!plan) return o.miniHidden ? '' : `<div class="tg-plan-mini-wrap"><button type="button" class="tg-plan-mini" data-plan="manage">${o.anyPlans ? 'День отдыха · Мои планы ›' : '+ Составить план тренировок'}</button><button type="button" class="tg-plan-mini-x" data-plan="hide" aria-label="Скрыть плашку">×</button></div>`;
+  if (!plan) {
+    if (o.miniHidden || o.anyPlans) return '';
+    return `<div class="tg-plan-mini-wrap"><button type="button" class="tg-plan-mini tg-plan-mini-cta" data-plan="new"><b>Составить план тренировок</b><span>Выбрать дни и упражнения</span></button><button type="button" class="tg-plan-mini-x" data-plan="hide" aria-label="Скрыть плашку">×</button></div>`;
+  }
   if (o.skipped) return `<button type="button" class="tg-plan-mini" data-plan="unskip">Сегодня по плану: ${esc(plan.name)} ›</button>`;
   const done = items.filter((m) => m.d).length;
   const word = (n) => n % 10 === 1 && n % 100 !== 11 ? 'упражнение' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'упражнения' : 'упражнений';
@@ -109,10 +111,12 @@ function build(state, theme) {
   const tabsAll = (planOn ? ['План'] : []).concat(TABS.filter((t) => t === 'Избранное' || !hiddenTabs.includes(t)));
   const filter = tabsAll.includes(state.filter) ? state.filter : 'Избранное';
   const favs = machines.filter((m) => m.favorite);
-  const doneCount = machines.filter((m) => m.d).length;
-  const total = machines.length;
-  const word = total % 10 === 1 && total % 100 !== 11 ? 'упражнения' : 'упражнений';
-  const calendar = `<div class="ui-calendar calendar">${week().map((d, i) => `<button type="button" class="ui-day day ${selected === i ? 'selected' : ''}${i < today ? ' tg-past' : ''}${i > today ? ' tg-future' : ''}" data-a="day"${i > today ? ' aria-disabled="true"' : ''} data-v="${i}" aria-pressed="${selected === i}" aria-label="${DAY_NAMES[i]} ${d.getDate()}"${i === today ? ' aria-current="date"' : ''}><small>${DAY_NAMES[i]}</small><strong>${d.getDate()}</strong></button>`).join('')}</div>`;
+  const activePlans = (state.plans || []).filter(p => !p.needsReview);
+  const calendar = `<div class="ui-calendar calendar">${week().map((d, i) => {
+    const scheduled = activePlans.find(p => p.days.includes(i));
+    const label = `${DAY_NAMES[i]} ${d.getDate()}${scheduled ? ' · ' + scheduled.name : ''}`;
+    return `<button type="button" class="ui-day day ${selected === i ? 'selected' : ''}${i < today ? ' tg-past' : ''}${i > today ? ' tg-future' : ''}" data-a="day"${i > today ? ' aria-disabled="true"' : ''} data-v="${i}" aria-pressed="${selected === i}" aria-label="${esc(label)}"${i === today ? ' aria-current="date"' : ''}><small>${DAY_NAMES[i]}</small><strong>${d.getDate()}</strong>${scheduled ? '<span class="tg-day-plan" aria-hidden="true"></span>' : ''}</button>`;
+  }).join('')}</div>`;
   const tabs = `<div class="ui-tabs ta-filters tg-filters" role="tablist" aria-label="Группа упражнений">${tabsAll.map((t) => `<button type="button" role="tab" class="${t === filter ? 'selected' : ''}" aria-selected="${t === filter}" data-a="filter" data-v="${t}"><span class="tg-tab-label">${t === 'Избранное' ? star(true, 11) : ''}<span>${t}</span></span></button>`).join('')}</div>`;
   let list = '';
   const planItems = plan ? plan.items.map((id) => machines.find((m) => m.id === id)).filter(Boolean) : [];
@@ -128,11 +132,11 @@ function build(state, theme) {
   }
   list += `<button type="button" class="tg-add tg-add-compact tg-add-machine" data-a="open" data-v="0">${plus(16)}<span>Добавить тренажёр</span></button>`;
   const pageClass = theme === 'white' ? 'white-page white-training-overview' : 'black-training-layout black-training-cards';
+  const dateLabel = past || theme === 'white' ? text(past ? DAY_FULL[selected] : 'Сегодня', 'micro', past ? 'tg-day-label' : '') : '';
+  const plansLink = !planOn ? '<button type="button" class="tg-plan-access" data-plan="manage">Планы</button>' : '';
   return `<div class="rd-approved-training rd-workout" data-tg-filter="${esc(filter)}"><div class="training-overview"><div class="ui-page ta-page ${pageClass}"><div class="ta-overview-content">`
-    // как на утверждённом экране: в White — «Сегодня» и счётчик, в Black — только счётчик (надпись и полоса убраны в r9)
-    // счётчик «0 из 15 упражнений» убран по просьбе владельца (15.10); подпись дня осталась
-    + (past || theme === 'white' ? `<div class="ta-today-line">${past ? text(DAY_FULL[selected], 'micro', 'tg-day-label') : text('Сегодня', 'micro')}</div>` : '')
-    + calendar + planCard(plan, planItems, { past, skipped, selected, anyPlans: state.plans?.some(p => !p.needsReview), miniHidden: !!state.planMiniHidden }) + tabs + list + '</div></div></div></div>';
+    + (dateLabel || plansLink ? '<div class="ta-today-line">' + dateLabel + plansLink + '</div>' : '')
+    + calendar + planCard(plan, planItems, { past, skipped, selected, anyPlans: !!state.plans?.length, miniHidden: !!state.planMiniHidden }) + tabs + list + '</div></div></div></div>';
 }
 
 function apply() {
@@ -179,6 +183,7 @@ document.addEventListener('click', (event) => {
       else window.gymPlanStart();
     }
     else if (act === 'manage' && window.gymOpenPlans) window.gymOpenPlans();
+    else if (act === 'new' && window.gymOpenPlans) window.gymOpenPlans({ create: true });
     else if (act === 'hide' && window.gymSetPref) { window.gymSetPref('planMiniHidden', true); if (window.gymToast) window.gymToast('Плашка скрыта', () => window.gymSetPref('planMiniHidden', false)); }
     return;
   }
