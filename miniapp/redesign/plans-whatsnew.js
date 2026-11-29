@@ -107,7 +107,8 @@ function renderPlanFocus(selected) {
       + '" aria-pressed="' + isFocusSelected(option, selected) + '">' + planCover(option.groups, true)
       + '<span class="rd-plan-focus-label">' + esc(option.label) + '</span>'
       + '<span class="rd-plan-focus-check" aria-hidden="true">' + UI.icon('check', 12) + '</span></button>'
-    ).join('') + '</div></section>';
+    ).join('') + '</div><button type="button" class="rd-plan-recommendations-link" data-p="recommendations"'
+    + (selected.length ? '' : ' hidden') + '>К рекомендациям</button></section>';
 }
 
 function togglePlanFocus(index) {
@@ -121,6 +122,8 @@ function togglePlanFocus(index) {
     button.setAttribute('aria-pressed', String(isFocusSelected(focusOptions[i], draft.focus)));
   });
   box.querySelector('#rd-plan-name').placeholder = namePlaceholder(draft.focus);
+  box.querySelector('.rd-plan-recommendations-link').hidden = !draft.focus.length;
+  box.querySelector('.rd-plan-recommendations').innerHTML = recommendedExercises(machines());
 }
 
 function onMediaError(event) {
@@ -291,6 +294,7 @@ function renderEditor(plans, all) {
         : assigned.size ? '<p class="rd-plan-week-note">Черта отмечает дни, занятые другими планами.</p>' : '') + '</section>'
       + '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3 id="rd-plan-exercises-title" tabindex="-1">Упражнения по порядку</h3><span>' + countExercises(draft.items, all) + '</span></div>'
       + (items ? '<ol class="rd-plan-items">' + items + '</ol>' : '')
+      + '<div class="rd-plan-recommendations">' + recommendedExercises(all) + '</div>'
       + '<button type="button" class="rd-plan-addbtn" data-p="pick" data-focus-key="picker">+ Добавить упражнения</button></section></div>',
     footer: '<p class="rd-plan-summary">' + (draft.needsReview ? 'Черновик · ' : '') + daySummary(draft.days) + '</p>'
       + '<p class="rd-medit-err" role="alert"></p><div class="rd-medit-actions">'
@@ -298,6 +302,29 @@ function renderEditor(plans, all) {
         : '<button type="button" class="rd-medit-cancel" data-p="back">Отмена</button>')
       + '<button type="button" class="rd-medit-save" data-p="save">' + (conflicts.length ? 'Сохранить с переносом' : 'Сохранить план') + '</button></div>',
   };
+}
+
+function machineOption(machine, all) {
+  const library = window.GymMachineLibrary;
+  const name = library.labelFor(machine, all);
+  const detail = name === machine.n ? [machine.g, machine.location].filter(Boolean).join(' · ') : library.sourceFor(machine, all);
+  return '<button type="button" class="rd-plan-option" data-p="toggle-item" data-id="' + machine.id
+    + '" data-focus-key="exercise-' + machine.id + '" aria-pressed="' + draft.items.includes(machine.id) + '" aria-label="' + esc(name) + '">'
+    + machineImage(machine)
+    + '<span class="rd-plan-option-mark" aria-hidden="true">' + UI.icon('plus', 16) + UI.icon('check', 16) + '</span>'
+    + '<span class="rd-plan-option-copy"><b>' + esc(machine.n) + '</b><small>' + esc(detail) + '</small></span></button>';
+}
+
+function recommendedExercises(all) {
+  const focus = draft.focus || [];
+  if (!focus.length) return '';
+  const matching = all.filter(machine => focus.includes(machine.g));
+  // Give each selected muscle group a place before filling the remaining cards.
+  const first = focus.map(group => matching.find(machine => machine.g === group)).filter(Boolean);
+  const recommended = first.concat(matching.filter(machine => !first.includes(machine))).slice(0, Math.max(4, focus.length));
+  return '<h4 id="rd-plan-recommendations-title" tabindex="-1">Рекомендуемые упражнения</h4>'
+    + (recommended.length ? '<div class="rd-plan-options">' + recommended.map(machine => machineOption(machine, all)).join('') + '</div>'
+      : '<p class="rd-plan-week-note">В твоём списке пока нет тренажёров для выбранных мышц.</p>');
 }
 
 function pickerOptions(all) {
@@ -309,15 +336,7 @@ function pickerOptions(all) {
     const equipment = library.equipmentFor(machine);
     const text = library.normalize([machine.n, machine.g, machine.location, equipment?.name, ...(equipment?.aliases || [])].join(' '));
     return words.every(word => text.includes(word));
-  }).map(machine => {
-    const name = library.labelFor(machine, all);
-    const detail = name === machine.n ? [machine.g, machine.location].filter(Boolean).join(' · ') : library.sourceFor(machine, all);
-    return '<button type="button" class="rd-plan-option" data-p="toggle-item" data-id="' + machine.id
-      + '" aria-pressed="' + draft.items.includes(machine.id) + '" aria-label="' + esc(name) + '">'
-      + machineImage(machine)
-      + '<span class="rd-plan-option-mark" aria-hidden="true">' + UI.icon('plus', 16) + UI.icon('check', 16) + '</span>'
-      + '<span class="rd-plan-option-copy"><b>' + esc(machine.n) + '</b><small>' + esc(detail) + '</small></span></button>';
-  }).join('');
+  }).map(machine => machineOption(machine, all)).join('');
   return cards || '<div class="rd-plan-picker-empty"><b>' + (all.length ? 'Упражнения не найдены' : 'Здесь пока нет упражнений')
     + '</b><p>' + (all.length ? 'Попробуй другой поиск или создай свой тренажёр.' : 'Создай тренажёр, чтобы добавить его в план.')
     + '</p></div>';
@@ -457,6 +476,11 @@ function onClick(e) {
   }
   else if (a === 'back') back();
   else if (a === 'plan-focus') togglePlanFocus(i);
+  else if (a === 'recommendations') {
+    const heading = box.querySelector('#rd-plan-recommendations-title');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
+  }
   else if (a === 'day') {
     const day = +t.dataset.d;
     const days = view === 'list' ? listDays : draft.days;
@@ -485,8 +509,11 @@ function onClick(e) {
   else if (a === 'toggle-item') {
     const selected = draft.items.includes(id);
     draft.items = selected ? draft.items.filter(item => item !== id) : draft.items.concat(id);
-    t.setAttribute('aria-pressed', String(!selected));
-    box.querySelector('.rd-plan-picker-count').textContent = countExercises(draft.items, machines());
+    if (view === 'edit') draw();
+    else {
+      t.setAttribute('aria-pressed', String(!selected));
+      box.querySelector('.rd-plan-picker-count').textContent = countExercises(draft.items, machines());
+    }
   }
   else if (a === 'rm') { draft.items.splice(i, 1); draw(); }
   else if (a === 'up' || a === 'down') {

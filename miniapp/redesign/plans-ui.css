@@ -195,6 +195,27 @@
  grid-template-columns: repeat(2, minmax(0, 1fr));
  gap: 10px;
 }
+.rd-plan-recommendations-link {
+ display: inline-flex;
+ align-items: center;
+ min-height: 36px;
+ margin-top: 4px;
+ padding: 0;
+ border: 0;
+ background: none;
+ color: var(--plan-ink);
+ font: 500 12px/1.3 var(--rd-font);
+ text-decoration: underline;
+ text-underline-offset: 3px;
+ cursor: pointer;
+}
+.rd-plan-recommendations-link[hidden] { display: none }
+.rd-plan-recommendations:not(:empty) { margin: 10px 0 12px }
+.rd-plan-recommendations h4 {
+ margin: 0 0 8px;
+ font: 550 13px/1.36 var(--rd-font);
+ scroll-margin-block-start: 6px;
+}
 .rd-plan-picker-empty {
  grid-column: 1 / -1;
  padding: 20px 8px;
