@@ -43,5 +43,60 @@ function compact(S){
   ['bgCustom','photo'].forEach(k=>jobs.push(shrink(S[k]).then(u=>{if(u){S[k]=u;return 1}return 0})));
   return Promise.all(jobs).then(r=>r.reduce((a,b)=>a+b,0));
 }
+// Старый редактор вписывал PNG в холст меньшего размера с прозрачными полями.
+const frames=new Map();
+const displayedFrames=new WeakMap();
+function emptyBands(pixels,width,height,rows){
+  const lines=rows?height:width,span=rows?width:height;
+  const stride=rows?width*4:4,step=rows?4:width*4;
+  function filled(line){
+    let count=0;
+    for(let i=3+line*stride,end=i+span*step;i<end;i+=step){
+      if(pixels[i]!==0)count++;
+    }
+    return count;
+  }
+  let start=0,end=lines-1;
+  while(start<end&&!filled(start))start++;
+  while(end>start&&!filled(end))end--;
+  const opposite=lines-1-end;
+  // Только симметричные поля вокруг прямоугольного фото. Вырезанные силуэты сохраняют поля.
+  if(start<2||opposite<2||Math.abs(start-opposite)>1||start===end)return null;
+  if(filled(start)<span*.95||filled(end)<span*.95)return null;
+  return {start,length:end-start+1};
+}
+function correctedFrame(image){
+  const width=image.naturalWidth,height=image.naturalHeight;
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+  const context=canvas.getContext('2d',{willReadFrequently:true});
+  context.drawImage(image,0,0);
+  const {data}=context.getImageData(0,0,width,height);
+  const rows=emptyBands(data,width,height,true);
+  const columns=rows?null:emptyBands(data,width,height,false);
+  if(!rows&&!columns)return null;
+  const frameWidth=columns?.length??width,frameHeight=rows?.length??height;
+  const factor=Math.max(width/frameWidth,height/frameHeight);
+  const sw=width/factor,sh=height/factor;
+  const sx=(columns?.start??0)+(frameWidth-sw)/2;
+  const sy=(rows?.start??0)+(frameHeight-sh)/2;
+  context.clearRect(0,0,width,height);
+  context.drawImage(image,sx,sy,sw,sh,0,0,width,height);
+  return canvas.toDataURL('image/png');
+}
+document.addEventListener('load',event=>{
+  const image=event.target;
+  if(!image.matches?.('.rd-medit-pick img, img[data-equipment-personal="true"]'))return;
+  const original=image.src;
+  if(!original.startsWith('data:image/png;')||displayedFrames.get(image)===original)return;
+  if(image.naturalWidth!==720||![324,480].includes(image.naturalHeight))return;
+  if(!frames.has(original)){
+    let corrected=null;
+    try{corrected=correctedFrame(image);}catch(_){}
+    if(frames.size>=12)frames.delete(frames.keys().next().value);
+    frames.set(original,corrected);
+  }
+  const framed=frames.get(original);
+  if(framed){displayedFrames.set(image,framed);image.src=framed;}
+},true);
 window.GymImg={png,compact,load};
 })();
