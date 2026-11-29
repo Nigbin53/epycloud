@@ -30,13 +30,33 @@
 :root[data-silver][data-redesign-theme] #appcontent .rd-workout .tg-filters>button>.tg-tab-label {
  flex:1 1 auto;
 }
-:root[data-silver][data-redesign-theme] #appcontent .rd-workout .ta-page .ta-filters.tg-filters:not(:has(> :nth-child(4))) {
+:root[data-silver][data-redesign-theme] #appcontent .rd-workout .ta-page .ta-filters.tg-filters:not(:has(> button:nth-of-type(4))) {
  justify-content:center!important;
 }
-:root[data-silver][data-redesign-theme] #appcontent .rd-workout .tg-filters:not(:has(> :nth-child(4)))>button {
+:root[data-silver][data-redesign-theme] #appcontent .rd-workout .tg-filters:not(:has(> button:nth-of-type(4)))>button {
  max-inline-size:112px;
 }
-:root[data-silver][data-redesign-theme] #appcontent .rd-workout .tg-filters>button.selected>.tg-tab-label::before{content:'';position:absolute;inset:0 1px;z-index:-1;border-radius:999px;background:var(--sl-amber);box-shadow:inset 0 1px .7px #ffd98da6,0 .5px 1px #73450040;border:1px solid #9a6c27}
+:root[data-silver] .rd-workout .tg-filters { position:relative;isolation:isolate }
+:root[data-silver] .rd-workout .tg-filters>button.selected>.tg-tab-label::before,
+:root[data-silver] .rd-workout .tg-tab-motion {
+ position:absolute;
+ z-index:-1;
+ border-radius:999px;
+ background:var(--sl-amber);
+ box-shadow:inset 0 1px .7px #ffd98da6,0 .5px 1px #73450040;
+ border:1px solid #9a6c27;
+}
+:root[data-silver] .rd-workout .tg-filters>button.selected>.tg-tab-label::before { content:'';inset:0 1px }
+.rd-workout .tg-tab-motion { display:none }
+@media (prefers-reduced-motion:no-preference) {
+ :root[data-silver] .rd-workout .tg-tab-motion {
+  display:block;
+  left:0;
+  box-sizing:border-box;
+  pointer-events:none;
+ }
+ :root[data-silver] .rd-workout .tg-tab-moving>button.selected>.tg-tab-label::before { visibility:hidden }
+}
 :root[data-silver][data-redesign-theme] #appcontent .rd-workout .ta-filters.tg-filters>button:active{opacity:.7}
 :root[data-silver][data-redesign-theme] #appcontent .rd-workout .ta-exercise{border:1px solid var(--sl-cut)!important;border-radius:5px!important;background:transparent!important;box-shadow:1px 1px 0 var(--sl-light)!important;color:#252525!important}
 :root[data-silver][data-redesign-theme] #appcontent .rd-workout .ta-exercise::before{color:#747474!important;font:400 8px/12px var(--sl-mono)!important}

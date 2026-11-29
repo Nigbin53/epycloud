@@ -10,6 +10,9 @@ const DAY_FULL = ['Понедельник', 'Вторник', 'Среда', 'Ч�
 let pickerOpen = false;
 let scheduled = false;
 let groupScrollLeft = 0;
+let tabMotionStart = null;
+let tabMotion = null;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => String(Math.round(Number(n) * 100) / 100).replace('.', ',');
@@ -143,6 +146,66 @@ function build(state, theme) {
     + calendar + planCard(plan, planItems, { past, skipped, selected, anyPlans: !!state.plans?.length, miniHidden: !!state.planMiniHidden }) + tabs + list + '</div></div></div></div>';
 }
 
+// The native filter action rebuilds the workout, so sample the old pill before it runs.
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.rd-workout .tg-filters > button');
+  if (!button || !document.documentElement.hasAttribute('data-silver') || reducedMotion.matches) return;
+  const tabs = button.parentElement;
+  const active = tabs.querySelector('.selected > .tg-tab-label');
+  const moving = tabs.querySelector('.tg-tab-motion');
+  if (!active || (!moving && button.classList.contains('selected'))) return;
+  const outline = tabs.getBoundingClientRect();
+  const rect = (moving || active).getBoundingClientRect();
+  if (rect.right <= outline.left || rect.left >= outline.right) return;
+  const inset = moving ? 0 : 1;
+  tabMotionStart = { target: button.dataset.v, left: rect.left + inset, width: rect.width - inset * 2 };
+}, true);
+
+function moveTabIndicator(tabs, active, start) {
+  if (reducedMotion.matches || !document.documentElement.hasAttribute('data-silver') || !active) return;
+  const target = active.dataset.v;
+  if (start ? start.target !== target : tabMotion?.target !== target) return;
+  const label = active.querySelector('.tg-tab-label');
+  if (!label?.animate) return;
+  const end = label.getBoundingClientRect();
+  const outline = tabs.getBoundingClientRect();
+  const origin = outline.left + tabs.clientLeft - tabs.scrollLeft;
+  const endLeft = end.left + 1;
+  const endWidth = end.width - 2;
+  const endX = endLeft - origin;
+  const top = end.top - outline.top - tabs.clientTop;
+  const shape = [endX, endWidth, top, end.height].map(Math.round).join(',');
+  if (!start) {
+    // A second render can remove the strip before the current transition finishes.
+    if (tabMotion.shape === shape && !tabMotion.pill.isConnected && tabMotion.effect.playState !== 'finished') {
+      tabs.append(tabMotion.pill);
+      tabs.classList.add('tg-tab-moving');
+    }
+    return;
+  }
+  if (Math.abs(start.left - endLeft) < 0.5 && Math.abs(start.width - endWidth) < 0.5) return;
+  const finish = { transform: `translateX(${endX}px)`, width: endWidth + 'px' };
+
+  const pill = document.createElement('span');
+  pill.className = 'tg-tab-motion';
+  pill.setAttribute('aria-hidden', 'true');
+  pill.style.top = top + 'px';
+  pill.style.height = end.height + 'px';
+  Object.assign(pill.style, finish);
+  tabs.append(pill);
+  tabs.classList.add('tg-tab-moving');
+  const effect = pill.animate([
+    { transform: `translateX(${start.left - origin}px)`, width: start.width + 'px' },
+    finish,
+  ], { duration: 260, easing: 'cubic-bezier(.22,.76,.32,1)', fill: 'backwards' });
+  tabMotion = { target, shape, pill, effect };
+  effect.onfinish = effect.oncancel = () => {
+    pill.parentElement?.classList.remove('tg-tab-moving');
+    pill.remove();
+    if (tabMotion?.effect === effect) tabMotion = null;
+  };
+}
+
 function apply() {
   scheduled = false;
   const content = document.getElementById('appcontent');
@@ -153,6 +216,8 @@ function apply() {
   const header = content.querySelector('.top');
   const scrollTabs = content.querySelector('.tg-filters');
   const keepScroll = scrollTabs?.scrollLeft ?? groupScrollLeft;
+  const motionStart = tabMotionStart;
+  tabMotionStart = null;
   const holder = document.createElement('div');
   holder.innerHTML = build(state, theme);
   content.replaceChildren(...(header ? [header] : []), holder.firstElementChild);
@@ -167,6 +232,7 @@ function apply() {
       else if (button.right > strip.right) tabs.scrollLeft += button.right - strip.right;
     }
     groupScrollLeft = tabs.scrollLeft;
+    moveTabIndicator(tabs, active, motionStart);
     tabs.addEventListener('scroll', () => {
       if (tabs.isConnected) groupScrollLeft = tabs.scrollLeft;
     }, { passive: true });
