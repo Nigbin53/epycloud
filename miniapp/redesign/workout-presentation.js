@@ -76,13 +76,19 @@ function addBlock(machines, favs) {
   return `<div class="tg-add-block">${html}</div>`;
 }
 
-function planAccess(className) {
-  return `<button type="button" class="tg-plan-trigger ${className}" data-plan="manage" aria-haspopup="dialog"><span class="tg-plan-trigger-face">${UI.icon('calendar', 15)}<span>Планы</span></span></button>`;
+function planAccess() {
+  return `<button type="button" class="tg-plan-trigger tg-plan-access" data-plan="manage" aria-haspopup="dialog"><span class="tg-plan-trigger-face">${UI.icon('calendar', 15)}<span>Планы</span></span></button>`;
+}
+
+function nextPlanCard(plan, day) {
+  return `<button type="button" class="tg-plan-mini tg-plan-upcoming" data-plan="open-saved" data-plan-id="${plan.id}" aria-haspopup="dialog">
+    <span class="tg-plan-upcoming-copy"><small>Ближайший план · ${DAY_FULL[day]}</small><strong>${esc(plan.name)}</strong></span>${UI.icon('next', 16)}</button>`;
 }
 
 // карточка плана дня: «Сегодня: Ноги · 5 упражнений», «2 из 5», Начать, × (пропустить только сегодня)
 function planCard(plan, items, o) {
   if (!plan) {
+    if (o.nextDay !== undefined) return nextPlanCard(o.schedule[o.nextDay], o.nextDay);
     if (o.miniHidden || o.anyPlans) return '';
     return `<div class="tg-plan-mini-wrap"><button type="button" class="tg-plan-mini tg-plan-mini-cta" data-plan="new"><b>Составить план тренировок</b><span>Выбрать дни и упражнения</span></button><button type="button" class="tg-plan-mini-x" data-plan="hide" aria-label="Скрыть плашку">×</button></div>`;
   }
@@ -96,8 +102,7 @@ function planCard(plan, items, o) {
     + (o.past ? '' : `<button type="button" class="tg-plan-x" data-plan="skip" aria-label="Пропустить план на сегодня">×</button>`) + `</div>`
     + `<div class="tg-plan-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>`
     + `<div class="tg-plan-bottom"><span>${done} из ${items.length}${done && done === items.length ? ' · готово 💪' : ''}</span>`
-    + `<span class="tg-plan-acts">${planAccess('tg-plan-link')}`
-    + `<button type="button" class="tg-plan-start" data-plan="start">${done ? 'Продолжить' : 'Начать'}</button></span></div></section>`;
+    + `<button type="button" class="tg-plan-start" data-plan="start">${done ? 'Продолжить' : 'Начать'}</button></div></section>`;
 }
 
 function build(state, theme) {
@@ -111,16 +116,20 @@ function build(state, theme) {
     used: !!(m.used || (m.h && m.h.length) || hist.some((e) => e.mid === m.id)),
     d: past ? (hist.some((e) => e.mid === m.id && dayKey(e.t) === selKey) ? 1 : 0) : m.d,
   }));
-  const plan = typeof window.gymPlanFor === 'function' ? window.gymPlanFor(selected) : null;
+  const activePlans = (state.plans || []).filter(p => !p.needsReview);
+  const schedule = DAY_NAMES.map((_, day) => activePlans.find(p => p.days.includes(day)));
+  const plan = schedule[selected];
+  const nextDay = selected === today && !plan
+    ? DAY_NAMES.slice(1).map((_, i) => (today + i + 1) % 7).find(day => schedule[day])
+    : undefined;
   const skipped = !!plan && !past && state.planSkip === dayKey(Date.now());
   const planOn = !!plan && !skipped;
   const hiddenTabs = state.trainTabsHidden || [];
   const tabsAll = (planOn ? ['План'] : []).concat(TABS.filter((t) => t === 'Избранное' || !hiddenTabs.includes(t)));
   const filter = tabsAll.includes(state.filter) ? state.filter : 'Избранное';
   const favs = machines.filter((m) => m.favorite);
-  const activePlans = (state.plans || []).filter(p => !p.needsReview);
   const calendar = `<div class="ui-calendar calendar">${week().map((d, i) => {
-    const scheduled = activePlans.find(p => p.days.includes(i));
+    const scheduled = schedule[i];
     const label = `${DAY_NAMES[i]} ${d.getDate()}${scheduled ? ' · ' + scheduled.name : ''}`;
     return `<button type="button" class="ui-day day ${selected === i ? 'selected' : ''}${i < today ? ' tg-past' : ''}${i > today ? ' tg-future' : ''}" data-a="day"${i > today ? ' aria-disabled="true"' : ''} data-v="${i}" aria-pressed="${selected === i}" aria-label="${esc(label)}"${i === today ? ' aria-current="date"' : ''}><small>${DAY_NAMES[i]}</small><strong>${d.getDate()}</strong>${scheduled ? '<span class="tg-day-plan" aria-hidden="true"></span>' : ''}</button>`;
   }).join('')}</div>`;
@@ -140,10 +149,9 @@ function build(state, theme) {
   list += `<button type="button" class="tg-add tg-add-compact tg-add-machine" data-a="open" data-v="0">${plus(16)}<span>Добавить тренажёр</span></button>`;
   const pageClass = theme === 'white' ? 'white-page white-training-overview' : 'black-training-layout black-training-cards';
   const dateLabel = past || theme === 'white' ? text(past ? DAY_FULL[selected] : 'Сегодня', 'micro', past ? 'tg-day-label' : '') : '';
-  const plansLink = !planOn ? planAccess('tg-plan-access') : '';
   return `<div class="rd-approved-training rd-workout" data-tg-filter="${esc(filter)}"><div class="training-overview"><div class="ui-page ta-page ${pageClass}"><div class="ta-overview-content">`
-    + (dateLabel || plansLink ? '<div class="ta-today-line">' + dateLabel + plansLink + '</div>' : '')
-    + calendar + planCard(plan, planItems, { past, skipped, selected, anyPlans: !!state.plans?.length, miniHidden: !!state.planMiniHidden }) + tabs + list + '</div></div></div></div>';
+    + '<div class="ta-today-line">' + dateLabel + planAccess() + '</div>'
+    + calendar + planCard(plan, planItems, { past, skipped, selected, schedule, nextDay, anyPlans: !!state.plans?.length, miniHidden: !!state.planMiniHidden }) + tabs + list + '</div></div></div></div>';
 }
 
 // The native filter action rebuilds the workout, so sample the old pill before it runs.
@@ -253,6 +261,7 @@ document.addEventListener('click', (event) => {
       else window.gymPlanStart();
     }
     else if (act === 'manage' || act === 'new') window.gymOpenPlans?.();
+    else if (act === 'open-saved') window.gymOpenPlans?.(Number(pb.dataset.planId));
     else if (act === 'hide' && window.gymSetPref) { window.gymSetPref('planMiniHidden', true); if (window.gymToast) window.gymToast('Плашка скрыта', () => window.gymSetPref('planMiniHidden', false)); }
     return;
   }

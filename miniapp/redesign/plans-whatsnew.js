@@ -161,7 +161,7 @@ function close() {
   closing.classList.remove('on');
   setTimeout(() => closing.remove(), 220);
   if (screen) screen.inert = wasInert;
-  const target = opener?.isConnected ? opener : document.querySelector('.tg-plan-access, .tg-plan-link, .tg-plan-mini, .proplan-btn');
+  const target = opener?.isConnected ? opener : document.querySelector('.tg-plan-access, .tg-plan-mini, .proplan-btn');
   target?.focus({ preventScroll: true });
   draft = null;
 }
@@ -171,7 +171,7 @@ function newPlan() {
   view = 'edit';
 }
 
-function open() {
+function open(planId) {
   if (box) return;
   opener = document.activeElement;
   screen = document.querySelector('.screen');
@@ -182,8 +182,8 @@ function open() {
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'Мои планы');
-  view = 'list';
-  draft = null;
+  draft = planId ? window.gymPlans().find(plan => plan.id === planId) || null : null;
+  view = draft ? 'edit' : 'list';
   listDays = [];
   box.addEventListener('click', onClick);
   box.addEventListener('input', onInput);
@@ -462,6 +462,26 @@ function onKeyDown(event) {
     (event.shiftKey ? last : first).focus();
   }
 }
+function showSavedPlans(ids, resetDays) {
+  const today = (new Date().getDay() + 6) % 7;
+  const plan = window.gymPlanFor(today);
+  if (plan && ids.includes(plan.id)) {
+    close();
+    window.gymPlanOpenToday();
+    window.gymToast?.('План на сегодня сохранён', null, plan.name);
+    return;
+  }
+  if (resetDays) listDays = [];
+  view = 'list';
+  draft = null;
+  draw(true);
+  const saved = box.querySelector('.rd-plan-row[data-id="' + ids[0] + '"]');
+  if (saved) {
+    saved.focus({ preventScroll: true });
+    saved.scrollIntoView({ block: 'nearest' });
+  }
+}
+
 function onClick(e) {
   if (e.target === box) { close(); return; }
   const t = e.target.closest('button[data-p]');
@@ -531,10 +551,9 @@ function onClick(e) {
       box.querySelector('#rd-plan-name').focus();
       return;
     }
-    if (!window.gymPlanSave(draft)) { err.textContent = 'Добавь хотя бы одно упражнение'; return; }
-    if (!draft.id) listDays = [];
-    back();
-    if (window.gymToast) window.gymToast('План сохранён');
+    const savedId = window.gymPlanSave(draft);
+    if (!savedId) { err.textContent = 'Добавь хотя бы одно упражнение'; return; }
+    showSavedPlans([savedId], !draft.id);
   }
   else if (a === 'delete-review') { view = 'delete'; draw(true); }
   else if (a === 'del') {
@@ -546,11 +565,10 @@ function onClick(e) {
     templateIndex = i; view = 'template'; draw(true);
   }
   else if (a === 'confirm-template' && view === 'template') {
+    const existing = new Set(window.gymPlans().map(plan => plan.id));
     if (!window.gymPlanAddTemplate(templateIndex, listDays)) { draw(); return; }
-    listDays = [];
-    view = 'list';
-    draw(true);
-    if (window.gymToast) window.gymToast('Шаблон добавлен', '', '«' + esc(templates[templateIndex].name) + '»');
+    const savedIds = window.gymPlans().filter(plan => !existing.has(plan.id)).map(plan => plan.id);
+    showSavedPlans(savedIds, true);
   }
 }
 
