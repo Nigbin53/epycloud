@@ -127,7 +127,7 @@
       + (sameName.length ? '<p class="eq-duplicate-note">В твоём списке уже есть такое название. Будет создана отдельная запись; прежние настройки и история сохранятся.</p>' : '')
       + (exercise.type !== 'time' ? '<label class="rd-medit-lbl" for="eq-mode">Как учитывать вес</label><select id="eq-mode" class="rd-medit-input" data-eq-field="loadMode">' + Object.entries(library.modes).filter(([key]) => exercise.type === 'body' ? key === 'additional' : key !== 'none').map(([key, mode]) => '<option value="' + key + '"' + (draft.loadMode === key ? ' selected' : '') + '>' + mode.name + '</option>').join('') + '</select>'
         + '<p class="eq-load-note eq-mode-hint">' + esc(library.modes[draft.loadMode].hint) + '</p>'
-        + '<div class="eq-fields"><label><span class="rd-medit-lbl">Начальное значение, кг</span><input class="rd-medit-input" data-eq-field="weight" type="text" inputmode="decimal" placeholder="Укажи свой вес" value="' + esc(draft.weight) + '"></label><label><span class="rd-medit-lbl">Шаг веса, кг</span><select class="rd-medit-input" data-eq-field="step">' + [1,2,2.5,5,10].map(step => '<option value="' + step + '"' + (Number(draft.step) === step ? ' selected' : '') + '>' + String(step).replace('.', ',') + '</option>').join('') + '</select></label></div>' : '<p class="eq-load-note">Результат этого упражнения записывается в секундах.</p>')
+        + '<div class="eq-fields"><label><span class="rd-medit-lbl">Начальное значение, кг</span><input class="rd-medit-input" data-eq-field="weight" type="text" inputmode="decimal" placeholder="Укажи свой вес" value="' + esc(draft.weight) + '"></label><label><span class="rd-medit-lbl">Шаг веса, кг</span><select class="rd-medit-input" data-eq-field="step">' + library.weightSteps.map(step => '<option value="' + step + '"' + (Number(draft.step) === step ? ' selected' : '') + '>' + String(step).replace('.', ',') + '</option>').join('') + '</select></label></div>' : '<p class="eq-load-note">Результат этого упражнения записывается в секундах.</p>')
       + '<p class="eq-error" role="alert"></p><div class="eq-draft-actions"><button type="button" class="rd-medit-save" data-e="confirm">Добавить отдельную запись</button><button type="button" class="rd-medit-cancel" data-e="back">Назад</button></div>';
   }
   function back() { if (draft) draft = null; else chosen = null; draw(); panel.scrollTop = 0; }
@@ -148,7 +148,7 @@
     else if (action === 'personal') { const id = Number(button.dataset.id); close(); window.gymOpenPersonalMachine(id); }
     else if (action === 'prepare') {
       const exercise = library.getExercise(button.dataset.id);
-      draft = {id:exercise.id, another:button.dataset.another === 'true', name:exercise.name, location:'', weight:'', step:exercise.step, loadMode:exercise.loadMode};
+      draft = {id:exercise.id, another:button.dataset.another === 'true', name:exercise.name, location:'', weight:'', step:library.defaultWeightStep, loadMode:exercise.loadMode};
       draw(); panel.scrollTop = 0;
     }
     else if (action === 'confirm') {

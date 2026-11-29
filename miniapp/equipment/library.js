@@ -7,6 +7,10 @@
   const equipment = new Map(data.equipment.map(item => [item.id, item]));
   const exercises = new Map(data.exercises.map(item => [item.id, item]));
   const legacy = new Map(data.exercises.filter(item => item.legacySeedId).map(item => [item.legacySeedId, item]));
+  const defaultWeightStep = 1;
+  const weightSteps = Object.freeze([1, 2, 2.5, 5, 10]);
+  // Three original seed rows used 5 kg before the catalog defined their steps.
+  const oldSeedWeightSteps = { 2: 5, 4: 5, 6: 5 };
   const modes = Object.freeze({
     stack: {name: 'Вес стека', hint: 'Число на выбранной плитке грузового стека.'},
     plates: {name: 'Блины с двух сторон', hint: 'Общий вес установленных блинов с обеих сторон, без массы каретки.'},
@@ -32,6 +36,24 @@
       changed = true;
     });
     return changed;
+  }
+  function migrateWeightSteps(state) {
+    const hasOldDefaults = !(state.machineWeightStepVersion >= 1);
+    for (const machine of state.m || []) {
+      const step = Number(machine.st);
+      if (!weightSteps.includes(step)) {
+        machine.st = defaultWeightStep;
+      } else if (hasOldDefaults) {
+        const template = machine.origin === 'catalog' ? exercises.get(machine.catalogId) : null;
+        const seedStep = template?.legacySeedId === machine.id ? oldSeedWeightSteps[machine.id] : undefined;
+        const oldDefault = seedStep ?? template?.step ?? 2.5;
+        // Old records stored a single step value, with no distinction between defaults and manual choices.
+        machine.st = step === oldDefault ? defaultWeightStep : step;
+      } else {
+        machine.st = step;
+      }
+    }
+    if (hasOldDefaults) state.machineWeightStepVersion = 1;
   }
   function nextId(state) {
     const occupied = new Set((state.m || []).map(item => item.id));
@@ -64,7 +86,7 @@
       g: template.group, type: template.type, loadMode: template.type === 'time' ? 'none' : template.type === 'body' ? 'additional' : mode,
       location: String(options.location || (options.another ? 'Тренажёр ' + (existing.length + 1) : '')).trim().slice(0, 40),
       w: template.type === 'time' ? 0 : Math.max(0, Math.min(1000, Number(options.weight) || 0)),
-      st: [1, 2, 2.5, 5, 10].includes(Number(options.step)) ? Number(options.step) : template.step,
+      st: weightSteps.includes(Number(options.step)) ? Number(options.step) : defaultWeightStep,
       s: 3, r: template.reps, h: [], d: 0, used: false
     };
     state.m.push(machine);
@@ -124,7 +146,8 @@
     });
   }
   window.GymMachineLibrary = Object.freeze({
-    revision: data.revision, modes, migrate, nextId, create, instances, equipmentFor, modeFor, sourceFor, labelFor, search, normalize,
+    revision: data.revision, modes, defaultWeightStep, weightSteps, migrate, migrateWeightSteps, nextId, create,
+    instances, equipmentFor, modeFor, sourceFor, labelFor, search, normalize,
     photosFor, setPhoto, setPhotosShared,
     equipment: () => copy(data.equipment), exercises: () => copy(data.exercises),
     getEquipment: id => equipment.has(id) ? copy(equipment.get(id)) : null,

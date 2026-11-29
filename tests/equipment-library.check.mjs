@@ -85,6 +85,42 @@ export async function verifyEquipmentLibrary(root = new URL('../miniapp/', impor
     assert.equal(a.w,0); assert.equal(a.used,false); assert.equal(a.h.length,0);
     assert.equal(a.loadMode,'per-dumbbell'); assert.equal(lib.create(model,'exercise:plank').machine.loadMode,'none');
   });
+  check('all catalog exercises start at 1 kg unless the user selects another step', () => {
+    const model = {m:[]};
+    for (const exercise of exercises) assert.equal(lib.create(model, exercise.id).machine.st, 1);
+    assert.equal(lib.create(model, 'exercise:leg-press', {another:true, step:'2.5'}).machine.st, 2.5);
+    assert.equal(lib.create(model, 'exercise:leg-press', {another:true, step:3}).machine.st, 1);
+  });
+  check('previous weight-step defaults update once and different manual values and history are retained', () => {
+    const model = {
+      m:[
+        {id:2, w:8, st:5, h:[{w:8,t:100}]},
+        {id:3, w:10, st:2},
+        {id:5, w:20, st:10},
+        {id:101, origin:'catalog', catalogId:'exercise:chest-press', st:2.5},
+        {id:102, origin:'catalog', catalogId:'exercise:chest-press', st:5},
+        {id:103, origin:'custom', st:2.5},
+        {id:104, origin:'custom', st:5},
+        {id:105, origin:'custom'}
+      ],
+      history:[{mid:2, w:8}],
+      plans:[{items:[2,103]}]
+    };
+    lib.migrate(model);
+    const before = plain(model);
+    lib.migrateWeightSteps(model);
+    assert.equal(model.machineWeightStepVersion, 1);
+    assert.deepEqual(model.m.map(m=>m.st), [1,2,1,1,5,1,5,1]);
+    assert.deepEqual(plain(model.m[0].h), before.m[0].h);
+    assert.equal(model.m[0].w, before.m[0].w);
+    assert.deepEqual(plain(model.history), before.history);
+    assert.deepEqual(plain(model.plans), before.plans);
+    const restored = plain(model);
+    restored.m[0].st = 5;
+    restored.m[5].st = 2.5;
+    lib.migrateWeightSteps(restored);
+    assert.deepEqual(restored.m.map(m=>m.st), [5,2,1,1,5,2.5,5,1]);
+  });
   check('plans and history can display equal names unambiguously', () => {
     const a={id:101,n:'Гакк-присед',origin:'custom'}, b={id:102,n:'Гакк-присед',origin:'catalog',location:'Второй зал'};
     assert.notEqual(lib.labelFor(a,[a,b]),lib.labelFor(b,[a,b]));

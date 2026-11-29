@@ -1728,7 +1728,7 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 <link rel="stylesheet" href="equipment-browser.css?v=1">
 <script src="silver-weight-display.js?v=3"></script>
 <script src="../equipment/library-data.js?v=1"></script>
-<script src="../equipment/library.js?v=2"></script>
+<script src="../equipment/library.js?v=3"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script><script src="../config.js"></script><script src="../tg-sync.js"></script>
 </head>
 <body data-redesign-theme="black">
@@ -1816,16 +1816,17 @@ function toast(msg,undo,sub,o){
 }
 function seed(){
   function hist(vals){return vals.map(function(w,i){return{w:w,t:now-(i+1)*(2+Math.floor(Math.random()*3))*DAY}})}
+  var step=window.GymMachineLibrary.defaultWeightStep;
   return[
-  {id:1,n:"Бабочка",g:"Грудь",w:45,st:2.5,s:3,r:10,h:hist([40,40,35]),d:0},
-  {id:2,n:"Жим в тренажёре",g:"Грудь",w:50,st:5,s:3,r:10,h:hist([45,45,40]),d:0},
-  {id:3,n:"Тяга верхнего блока",g:"Спина",w:55,st:2.5,s:3,r:10,h:hist([52.5,50,47.5]),d:0},
-  {id:4,n:"Гребная тяга",g:"Спина",w:50,st:5,s:3,r:10,h:hist([45]),d:0},
-  {id:5,n:"Жим ногами",g:"Ноги",w:140,st:10,s:4,r:10,h:hist([130,120]),d:0},
-  {id:6,n:"Разгибание ног",g:"Ноги",w:45,st:5,s:3,r:12,h:hist([40]),d:0},
-  {id:7,n:"Сгибание на бицепс",g:"Руки",w:20,st:1,s:3,r:12,h:hist([18,17]),d:0},
-  {id:8,n:"Разгибание на трицепс",g:"Руки",w:25,st:2.5,s:3,r:12,h:hist([22.5]),d:0},
-  {id:9,n:"Жим на плечи",g:"Плечи",w:30,st:2.5,s:3,r:10,h:hist([27.5,25]),d:0}
+  {id:1,n:"Бабочка",g:"Грудь",w:45,st:step,s:3,r:10,h:hist([40,40,35]),d:0},
+  {id:2,n:"Жим в тренажёре",g:"Грудь",w:50,st:step,s:3,r:10,h:hist([45,45,40]),d:0},
+  {id:3,n:"Тяга верхнего блока",g:"Спина",w:55,st:step,s:3,r:10,h:hist([52.5,50,47.5]),d:0},
+  {id:4,n:"Гребная тяга",g:"Спина",w:50,st:step,s:3,r:10,h:hist([45]),d:0},
+  {id:5,n:"Жим ногами",g:"Ноги",w:140,st:step,s:4,r:10,h:hist([130,120]),d:0},
+  {id:6,n:"Разгибание ног",g:"Ноги",w:45,st:step,s:3,r:12,h:hist([40]),d:0},
+  {id:7,n:"Сгибание на бицепс",g:"Руки",w:20,st:step,s:3,r:12,h:hist([18,17]),d:0},
+  {id:8,n:"Разгибание на трицепс",g:"Руки",w:25,st:step,s:3,r:12,h:hist([22.5]),d:0},
+  {id:9,n:"Жим на плечи",g:"Плечи",w:30,st:step,s:3,r:10,h:hist([27.5,25]),d:0}
 ];}
 function seedBW(){
   var base=74,arr=[];
@@ -1874,6 +1875,7 @@ if(S.bgDim==null)S.bgDim=30;
 if(S.bgDimOn==null)S.bgDimOn=false;
 /* Metadata only: personal names, IDs, photos, history and plans are retained. */
 window.GymMachineLibrary.migrate(S);
+window.GymMachineLibrary.migrateWeightSteps(S);
 S.unit="kg";
 if(S.remWorkout==null)S.remWorkout=false;
 if(!S.remDays)S.remDays=[0,2,4];
@@ -1916,7 +1918,7 @@ window.gymMachineEdit=function(id,p){
   });
   if(p.type&&EX_TYPES[p.type]){m.type=p.type;if(p.type==="time"){m.w=0;if(m.r<5)m.r=45}}
   if(p.s!=null&&+p.s>=1&&+p.s<=12)m.s=Math.round(+p.s);
-  if(p.st!=null&&[1,2,2.5,5,10].indexOf(+p.st)>=0)m.st=+p.st;
+  if(p.st!=null&&window.GymMachineLibrary.weightSteps.includes(+p.st))m.st=+p.st;
   if(p.loadMode&&window.GymMachineLibrary.modes[p.loadMode])m.loadMode=p.loadMode;
   if(p.location!==undefined)m.location=String(p.location||"").trim().slice(0,40);
   S.history.forEach(function(e){if(e.mid===m.id){e.n=m.n;e.g=m.g}});
@@ -4854,7 +4856,7 @@ function sheetRender(){
   el.innerHTML=h;
 }
 function open(id,options){
-  if(id===0)cur={id:0,n:"",g:GROUPS.indexOf(S.filter)>=0?S.filter:GROUPS[0],/* группа — из открытой вкладки (Спина → Спина), её можно поменять */w:0,st:2.5,s:3,r:10,ok:false,img:"",type:"machine",loadMode:"stack"};
+  if(id===0)cur={id:0,n:"",g:GROUPS.indexOf(S.filter)>=0?S.filter:GROUPS[0],/* группа — из открытой вкладки (Спина → Спина), её можно поменять */w:0,st:window.GymMachineLibrary.defaultWeightStep,s:3,r:10,ok:false,img:"",type:"machine",loadMode:"stack"};
   else{var m=find(id);cur={id:id,w:m.w,st:m.st,s:m.s,r:m.r,ok:false,type:exType(m)}}
   if(id===0&&options){
     if(GROUPS.includes(options.group))cur.g=options.group;
@@ -5476,7 +5478,7 @@ document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classL
 <script src="nutrition-kit.js?v=water-portion-1"></script>
 <script src="training-kit.js?v=noarc-1"></script>
 <script src="nutrition-presentation.js?v=water-portion-2"></script>
-<script src="training-presentation.js?v=library-10"></script>
+<script src="training-presentation.js?v=library-11"></script>
 <script src="workout-presentation.js?v=library-11"></script>
 <script src="lattice-loader.js?v=1"></script>
 <script src="img-pack.js?v=2"></script>
@@ -5492,6 +5494,6 @@ document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classL
 <script src="silver-icons.js?v=5"></script>
 <script src="silver-weight.js?v=4"></script>
 <script src="silver-nutrition.js?v=3"></script>
-<script src="equipment-browser.js?v=4"></script>
+<script src="equipment-browser.js?v=5"></script>
 </body>
 </html>

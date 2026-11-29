@@ -278,7 +278,7 @@ function openEditor(machine,theme){
  const old=document.querySelector('.rd-medit');if(old)old.remove();
  const library=window.GymMachineLibrary;
  const photos={img:machine.img,cover:machine.cover,photosShared:machine.photosShared,photoTheme:machine.photoTheme,otherPhotos:machine.otherPhotos?{...machine.otherPhotos}:undefined};
- const st={n:machine.n,g:machine.g,type:exTypeOf(machine),s:machine.s||3,step:machine.st||2.5,loadMode:machine.loadMode||(exTypeOf(machine)==='body'?'additional':'total'),location:machine.location||''};
+ const st={n:machine.n,g:machine.g,type:exTypeOf(machine),s:machine.s||3,step:machine.st??library.defaultWeightStep,loadMode:machine.loadMode||(exTypeOf(machine)==='body'?'additional':'total'),location:machine.location||''};
  const photoJobs=new Map();
  let photosChanged=false,closed=false,photoError='';
  const box=document.createElement('div');box.className='rd-medit rd-machine-editor';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Редактировать тренажёр');
@@ -302,7 +302,7 @@ function openEditor(machine,theme){
    +'<div class="rd-medit-lbl">Тип</div><div class="rd-medit-groups" role="group" aria-label="Тип упражнения">'
    +MEDIT_TYPES.map(t=>'<button type="button" class="rd-medit-chip'+(t[0]===st.type?' on':'')+'" data-m="type" data-t="'+t[0]+'" aria-pressed="'+(t[0]===st.type)+'">'+t[1]+'</button>').join('')+'</div>'
    +'<div class="rd-medit-row2"><div><div class="rd-medit-lbl">Подходов</div><div class="rd-medit-step" role="group" aria-label="Подходов"><button type="button"'+stepClass+' data-m="sets" data-d="-1" aria-label="Меньше подходов">'+minus+'</button><b>'+st.s+'</b><button type="button"'+stepClass+' data-m="sets" data-d="1" aria-label="Больше подходов">'+plus+'</button></div></div>'
-   +(st.type==='time'?'':'<div><div class="rd-medit-lbl">Шаг веса, кг</div><div class="rd-medit-groups rd-medit-steps" role="group" aria-label="Шаг веса">'+[1,2,2.5,5,10].map(v=>'<button type="button" class="rd-medit-chip'+(v===st.step?' on':'')+'" data-m="wstep" data-v="'+v+'" aria-pressed="'+(v===st.step)+'">'+String(v).replace('.',',')+'</button>').join('')+'</div></div>')+'</div>'
+   +(st.type==='time'?'':'<div><div class="rd-medit-lbl">Шаг веса, кг</div><div class="rd-medit-groups rd-medit-steps" role="group" aria-label="Шаг веса">'+library.weightSteps.map(v=>'<button type="button" class="rd-medit-chip'+(v===st.step?' on':'')+'" data-m="wstep" data-v="'+v+'" aria-pressed="'+(v===st.step)+'">'+String(v).replace('.',',')+'</button>').join('')+'</div></div>')+'</div>'
    +'<label class="rd-medit-lbl" for="rd-medit-location">Где стоит / пометка</label><input id="rd-medit-location" class="rd-medit-input" maxlength="40" placeholder="Например, зал на первом этаже" value="'+meditEsc(st.location)+'">'
    +(st.type==='time'?'':'<div class="rd-medit-lbl">Как учитывать вес</div><div class="rd-medit-groups" role="group" aria-label="Учёт веса">'+Object.entries(window.GymMachineLibrary.modes).filter(([k])=>k!=='none').map(([k,m])=>'<button type="button" class="rd-medit-chip'+(k===st.loadMode?' on':'')+'" data-m="loadmode" data-v="'+k+'" aria-pressed="'+(k===st.loadMode)+'">'+m.name+'</button>').join('')+'</div><p class="eq-load-note">'+window.GymMachineLibrary.modeFor({type:st.type,loadMode:st.loadMode}).hint+'</p>')
    +'<button type="button" class="rd-medit-sharing" data-m="photosShared" role="switch" aria-label="Общие фото для Silver и Black" aria-checked="'+shared+'" aria-describedby="rd-medit-sharing-note"'+disabled+'>'
