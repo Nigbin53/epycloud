@@ -109,21 +109,11 @@
 .rd-plans-panel .rd-plan-row > svg { flex: none; margin-inline-end: 5px; color: var(--plan-muted) }
 .rd-plans-panel .rd-plan-row,
 .rd-plans-panel .rd-plan-tpl { min-height: 52px; border-radius: 10px }
-.rd-plans .rd-plan-new { margin-top: 14px }
+.rd-plans .rd-plan-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px }
+.rd-plans .rd-plan-choices button { min-width: 0; padding: 0 6px; font-size: 13px }
 .rd-plans .rd-plan-empty { margin: 6px 0 8px }
-.rd-plan-templates { margin-top: 17px; border-top: 1px solid var(--plan-border) }
-.rd-plan-templates summary {
- display: flex;
- align-items: center;
- justify-content: space-between;
- min-height: 48px;
- list-style: none;
- font: 600 14px/1.3 var(--rd-font);
- cursor: pointer;
-}
-.rd-plan-templates summary::-webkit-details-marker { display: none }
-.rd-plan-templates summary svg { color: var(--plan-muted) }
-.rd-plan-templates[open] summary svg { transform: rotate(90deg) }
+.rd-plan-template-days { margin: 0 0 12px }
+.rd-plan-tpl:disabled { opacity: .55; cursor: default }
 .rd-plans-panel .rd-plan-items li { gap: 3px }
 .rd-plans-panel .rd-plan-items b { flex: 0 0 14px }
 .rd-plans-panel .rd-plan-items .rd-plan-item-name { min-width: 0; margin-inline-start: 5px; overflow-wrap: anywhere }

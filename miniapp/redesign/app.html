@@ -1720,8 +1720,8 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 <link rel="stylesheet" href="silver-weight.css?v=9">
 <link rel="stylesheet" href="silver-nutrition.css?v=17">
 <link rel="stylesheet" href="silver-flows.css?v=9">
-<link rel="stylesheet" href="plans-ui.css?v=4">
-<link rel="stylesheet" href="plan-calendar.css?v=2">
+<link rel="stylesheet" href="plans-ui.css?v=5">
+<link rel="stylesheet" href="plan-calendar.css?v=3">
 <link rel="stylesheet" href="plan-covers.css?v=1">
 <link rel="stylesheet" href="plan-focus.css?v=1">
 <link rel="stylesheet" href="silver-displays.css?v=6">
@@ -2011,12 +2011,12 @@ var PUSH_ARMS = /трицепс|француз|брусь/i;
 
 /* готовые шаблоны: план = название + дни + группы мышц (берём упражнения из списка пользователя) */
 var TRAINING_PLAN_TEMPLATES = [
-  { name: 'Фулбади 3 раза в неделю', hint: 'Всё тело за тренировку · Пн, Ср, Пт',
+  { name: 'Фулбади', hint: 'Всё тело за тренировку',
     plans: [{ name: 'Всё тело', days: [0, 2, 4], perGroup: 1 }] },
-  { name: 'Верх / низ', hint: '4 дня · Пн, Чт — верх · Вт, Пт — низ',
+  { name: 'Верх / низ', hint: 'Чередование тренировок на верх и низ',
     plans: [{ name: 'Верх', days: [0, 3], groups: ['Грудь', 'Спина', 'Плечи', 'Руки'] },
             { name: 'Низ', days: [1, 4], groups: ['Ноги', 'Пресс'] }] },
-  { name: 'Тяни / толкай / ноги', hint: '3 дня · Пн — толкай · Ср — тяни · Пт — ноги',
+  { name: 'Тяни / толкай / ноги', hint: 'Толкай, тяни и ноги по очереди',
     plans: [{ name: 'Толкай', days: [0], test: (m) => m.g === 'Грудь' || m.g === 'Плечи' || (m.g === 'Руки' && PUSH_ARMS.test(m.n)) },
             { name: 'Тяни', days: [2], test: (m) => m.g === 'Спина' || (m.g === 'Руки' && !PUSH_ARMS.test(m.n)) },
             { name: 'Ноги', days: [4], groups: ['Ноги', 'Пресс'] }] },
@@ -2054,10 +2054,17 @@ window.gymPlanFor=function(dayIdx){
   var plan=S.plans.find(function(p){return !p.needsReview&&p.days.includes(dayIdx)});
   return plan?JSON.parse(JSON.stringify(plan)):null;
 };
-window.gymPlanTemplates=TRAINING_PLAN_TEMPLATES.map(function(t){return {name:t.name,hint:t.hint}});
-window.gymPlanTemplateDrafts=function(index){
+window.gymPlanTemplates=TRAINING_PLAN_TEMPLATES.map(function(t){return {name:t.name,hint:t.hint,sessions:t.plans.length}});
+window.gymPlanTemplateDrafts=function(index,days){
   var template=TRAINING_PLAN_TEMPLATES[index];
-  return template?template.plans.map(function(p){return {name:p.name,days:p.days.slice(),items:planTemplateItems(p,S.m)}}):[];
+  if(!template)return [];
+  var count=template.plans.length;
+  var chosen=Array.isArray(days)?Array.from(new Set(days.filter(d=>Number.isInteger(d)&&d>=0&&d<7))).sort((a,b)=>a-b):null;
+  if(chosen&&chosen.length<count)return [];
+  return template.plans.map(function(p,i){
+    var scheduled=chosen?chosen.filter((_,position)=>position%count===i):p.days.slice();
+    return {name:p.name,days:scheduled,items:planTemplateItems(p,S.m)};
+  });
 };
 function writePlan(p){
   var name=String(p.name||"").replace(/\s+/g," ").trim().slice(0,30);if(name.length<2)return false;
@@ -2082,8 +2089,10 @@ window.gymPlanSave=function(p){
   if(id){save();render();}
   return id;
 };
-window.gymPlanAddTemplate=function(index){
-  var added=window.gymPlanTemplateDrafts(index).map(writePlan).filter(Boolean);
+window.gymPlanAddTemplate=function(index,days){
+  var drafts=window.gymPlanTemplateDrafts(index,days);
+  if(Array.isArray(days)&&drafts.some(p=>!p.items.length))return 0;
+  var added=drafts.map(writePlan).filter(Boolean);
   if(added.length){save();render();}
   return added.length;
 };
@@ -5479,11 +5488,11 @@ document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classL
 <script src="training-kit.js?v=noarc-1"></script>
 <script src="nutrition-presentation.js?v=water-portion-2"></script>
 <script src="training-presentation.js?v=library-12"></script>
-<script src="workout-presentation.js?v=library-11"></script>
+<script src="workout-presentation.js?v=library-12"></script>
 <script src="lattice-loader.js?v=1"></script>
 <script src="img-pack.js?v=3"></script>
 <script src="paths-bg.js?v=3"></script>
-<script src="plans-whatsnew.js?v=24"></script>
+<script src="plans-whatsnew.js?v=25"></script>
 <script src="gestures.js?v=6"></script>
 <script src="controls-r7.js?v=equipment-library-r1"></script>
 <script src="weight-stats-r7.js?v=weight-reference-r1"></script>

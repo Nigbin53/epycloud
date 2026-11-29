@@ -9,7 +9,7 @@
  place-items: center;
  box-sizing: border-box;
  min-width: 0;
- height: 44px;
+ height: 56px;
  margin: 0;
  padding: 0;
  border: 0;
@@ -25,7 +25,7 @@
 .rd-plan-weekdays > .rd-plan-day:is(.selected, .assigned) { color: var(--plan-ink) }
 .rd-plan-weekdays > .rd-plan-day.selected { background: var(--plan-selected) }
 .rd-plan-day-mark,
-.rd-plan-day.selected:not(.assigned)::after {
+.rd-plan-day.selected::after {
  position: absolute;
  inset-inline-start: 50%;
  inset-block-end: 6px;
@@ -34,22 +34,27 @@
  background: var(--plan-marker);
  pointer-events: none;
 }
-.rd-plan-day-mark { width: 10px; height: 2px }
-.rd-plan-day.selected:not(.assigned)::after { content: ""; width: 4px; height: 4px }
+.rd-plan-day-mark { inset-block-end: 12px; width: 10px; height: 2px }
+.rd-plan-day.selected::after { content: ""; width: 4px; height: 4px }
 .rd-plan-weekdays > .rd-plan-day:active { filter: brightness(.92) }
 .rd-plan-weekdays > .rd-plan-day:focus-visible { outline-offset: 1px }
 
 :root[data-silver] .rd-plan-weekdays { gap: clamp(4px, 2vw, 8px) }
 :root[data-silver] .rd-plan-weekdays > .rd-plan-day {
  border: 1px solid #aaa9;
- border-radius: 18px;
+ height: 62px;
+ border-radius: 23px;
  background: #c9c9c93b;
  box-shadow: inset 0 1px 1px #5555550a;
- font: 500 13px/1.2 Arial, Helvetica, sans-serif;
+ color: #737373;
+ font: 400 8.3px/1.5 Arial, Helvetica, sans-serif;
+ letter-spacing: .1em;
+ text-transform: uppercase;
 }
 :root[data-silver] .rd-plan-weekdays > .rd-plan-day.selected {
  border-color: #a3a3a3;
+ color: #575757;
  background: linear-gradient(145deg, #f0f0f0, #d1d1d1);
  box-shadow: inset 0 1px .5px #fff9, 0 1px 2px #6662;
 }
-:root[data-silver] .rd-plan-day.selected:not(.assigned)::after { background: var(--sl-amber) }
+:root[data-silver] .rd-plan-day.selected::after { background: var(--sl-amber) }

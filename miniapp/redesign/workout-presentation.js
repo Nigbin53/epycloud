@@ -252,8 +252,7 @@ document.addEventListener('click', (event) => {
       if (workout.dataset.tgFilter === 'План') workout.querySelector('.ta-exercise, .tg-empty')?.scrollIntoView({ block: 'start' });
       else window.gymPlanStart();
     }
-    else if (act === 'manage' && window.gymOpenPlans) window.gymOpenPlans();
-    else if (act === 'new' && window.gymOpenPlans) window.gymOpenPlans({ create: true });
+    else if (act === 'manage' || act === 'new') window.gymOpenPlans?.();
     else if (act === 'hide' && window.gymSetPref) { window.gymSetPref('planMiniHidden', true); if (window.gymToast) window.gymToast('Плашка скрыта', () => window.gymSetPref('planMiniHidden', false)); }
     return;
   }
