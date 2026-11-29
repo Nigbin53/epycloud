@@ -73,6 +73,10 @@ function addBlock(machines, favs) {
   return `<div class="tg-add-block">${html}</div>`;
 }
 
+function planAccess(className) {
+  return `<button type="button" class="tg-plan-trigger ${className}" data-plan="manage" aria-haspopup="dialog"><span class="tg-plan-trigger-face">${UI.icon('calendar', 15)}<span>Планы</span></span></button>`;
+}
+
 // карточка плана дня: «Сегодня: Ноги · 5 упражнений», «2 из 5», Начать, × (пропустить только сегодня)
 function planCard(plan, items, o) {
   if (!plan) {
@@ -89,7 +93,7 @@ function planCard(plan, items, o) {
     + (o.past ? '' : `<button type="button" class="tg-plan-x" data-plan="skip" aria-label="Пропустить план на сегодня">×</button>`) + `</div>`
     + `<div class="tg-plan-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>`
     + `<div class="tg-plan-bottom"><span>${done} из ${items.length}${done && done === items.length ? ' · готово 💪' : ''}</span>`
-    + `<span class="tg-plan-acts"><button type="button" class="tg-plan-link" data-plan="manage">Планы</button>`
+    + `<span class="tg-plan-acts">${planAccess('tg-plan-link')}`
     + `<button type="button" class="tg-plan-start" data-plan="start">${done ? 'Продолжить' : 'Начать'}</button></span></div></section>`;
 }
 
@@ -133,7 +137,7 @@ function build(state, theme) {
   list += `<button type="button" class="tg-add tg-add-compact tg-add-machine" data-a="open" data-v="0">${plus(16)}<span>Добавить тренажёр</span></button>`;
   const pageClass = theme === 'white' ? 'white-page white-training-overview' : 'black-training-layout black-training-cards';
   const dateLabel = past || theme === 'white' ? text(past ? DAY_FULL[selected] : 'Сегодня', 'micro', past ? 'tg-day-label' : '') : '';
-  const plansLink = !planOn ? '<button type="button" class="tg-plan-access" data-plan="manage">Планы</button>' : '';
+  const plansLink = !planOn ? planAccess('tg-plan-access') : '';
   return `<div class="rd-approved-training rd-workout" data-tg-filter="${esc(filter)}"><div class="training-overview"><div class="ui-page ta-page ${pageClass}"><div class="ta-overview-content">`
     + (dateLabel || plansLink ? '<div class="ta-today-line">' + dateLabel + plansLink + '</div>' : '')
     + calendar + planCard(plan, planItems, { past, skipped, selected, anyPlans: !!state.plans?.length, miniHidden: !!state.planMiniHidden }) + tabs + list + '</div></div></div></div>';

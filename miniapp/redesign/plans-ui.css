@@ -320,21 +320,53 @@
 :root[data-redesign-theme] #appcontent .rd-workout .ta-today-line {
  align-items: center;
 }
-:root[data-redesign-theme] #appcontent .rd-workout .tg-plan-access {
+:root[data-redesign-theme] #appcontent .rd-workout .tg-plan-trigger {
  display: inline-flex;
  align-items: center;
  justify-content: center;
- gap: 6px;
+ flex: none;
  min-width: 44px;
  min-height: 44px;
- margin-inline-start: auto;
- padding: 0 3px 0 9px;
+ padding: 0;
  border: 0;
+ border-radius: 999px;
  background: transparent;
- color: var(--rd-text);
- font: 600 13px/1.2 var(--rd-font);
+ color: color-mix(in srgb, var(--rd-text) 76%, var(--rd-muted));
+ font: 500 12px/1.2 var(--rd-font);
+ opacity: 1;
  cursor: pointer;
+ touch-action: manipulation;
 }
+:root[data-redesign-theme] #appcontent .rd-workout .tg-plan-access { margin-inline-start: auto }
+.rd-workout .tg-plan-trigger-face {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ min-height: 29px;
+ padding: 0 10px;
+ border: 1px solid var(--rd-line);
+ border-radius: inherit;
+ background: color-mix(in srgb, var(--rd-text) 4%, transparent);
+ white-space: nowrap;
+}
+.rd-workout .tg-plan-trigger-face svg { flex: none; color: var(--rd-muted) }
+:root[data-silver] .rd-workout .tg-plan-trigger-face {
+ border-color: var(--sl-cut);
+ background: linear-gradient(145deg, #ffffff42, #747e7808);
+ box-shadow: inset 0 1px 0 #ffffff66;
+}
+.rd-workout .tg-plan-trigger:active .tg-plan-trigger-face {
+ background: color-mix(in srgb, var(--rd-text) 9%, transparent);
+}
+.rd-workout .tg-plan-trigger:focus-visible {
+ outline: 2px solid var(--rd-accent);
+ outline-offset: 2px;
+}
+.rd-workout .tg-plan-bottom {
+ flex-wrap: wrap;
+ row-gap: 4px;
+}
+.rd-workout .tg-plan-acts { margin-inline-start: auto }
 :root[data-redesign-theme] .rd-workout .tg-day-plan {
  position: absolute;
  bottom: 12px;
