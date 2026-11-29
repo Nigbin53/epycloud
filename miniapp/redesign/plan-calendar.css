@@ -1,90 +1,55 @@
-/* The workout calendar geometry, shared by the two plan sheets. */
-.rd-plans .rd-plan-calendar {
+/* Повторяющееся расписание планов. */
+.rd-plan-weekdays {
  display: grid;
  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
-.rd-plans .rd-plan-calendar > .ui-day {
+.rd-plan-weekdays > .rd-plan-day {
  position: relative;
  display: grid;
- align-content: start;
- justify-items: center;
- gap: 4px;
+ place-items: center;
  box-sizing: border-box;
- width: auto;
  min-width: 0;
- height: 56px;
+ height: 44px;
  margin: 0;
- padding: 5px 0 12px;
+ padding: 0;
  border: 0;
  border-inline-end: 1px solid var(--plan-border);
  border-radius: 0;
  background: transparent;
  color: var(--plan-muted);
- font-family: var(--rd-font);
+ font: 500 13px/1.2 var(--rd-font);
  cursor: pointer;
  touch-action: manipulation;
 }
-.rd-plans .rd-plan-calendar > .ui-day:last-child { border-inline-end: 0 }
-.rd-plan-calendar .ui-day small { font-size: 9px; font-weight: 400; line-height: 1.5 }
-.rd-plan-calendar .ui-day strong {
- color: var(--plan-ink);
- font-size: 12px;
- font-weight: 400;
- font-variant-numeric: tabular-nums;
- line-height: 1.4;
-}
-.rd-plans .rd-plan-calendar > .ui-day.selected {
- background: var(--plan-selected);
- color: var(--plan-ink);
-}
-.rd-plan-calendar .ui-day::after {
- content: "";
+.rd-plan-weekdays > .rd-plan-day:last-child { border-inline-end: 0 }
+.rd-plan-weekdays > .rd-plan-day:is(.selected, .assigned) { color: var(--plan-ink) }
+.rd-plan-weekdays > .rd-plan-day.selected { background: var(--plan-selected) }
+.rd-plan-day-mark,
+.rd-plan-day.selected:not(.assigned)::after {
  position: absolute;
- inset-inline-start: calc(50% - 2px);
+ inset-inline-start: 50%;
  inset-block-end: 6px;
- box-sizing: border-box;
- width: 4px;
- height: 4px;
- border-radius: 50%;
- pointer-events: none;
-}
-.rd-plan-calendar .ui-day.selected::after { background: var(--plan-marker) }
-.rd-plan-calendar .ui-day[aria-current="date"]:not(.selected)::after { border: 1px solid var(--plan-marker) }
-.rd-plan-calendar .rd-plan-day-mark {
- position: absolute;
- inset-inline-start: calc(50% - 5px);
- inset-block-end: 12px;
- width: 10px;
- height: 2px;
+ transform: translateX(-50%);
  border-radius: 2px;
  background: var(--plan-marker);
  pointer-events: none;
 }
-.rd-plans .rd-plan-calendar > .ui-day:active { filter: brightness(.92) }
-.rd-plans .rd-plan-calendar > .ui-day:focus-visible { outline-offset: 1px }
+.rd-plan-day-mark { width: 10px; height: 2px }
+.rd-plan-day.selected:not(.assigned)::after { content: ""; width: 4px; height: 4px }
+.rd-plan-weekdays > .rd-plan-day:active { filter: brightness(.92) }
+.rd-plan-weekdays > .rd-plan-day:focus-visible { outline-offset: 1px }
 
-:root[data-silver] .rd-plans .rd-plan-calendar { gap: clamp(4px, 2vw, 8px) }
-:root[data-silver] .rd-plans .rd-plan-calendar > .ui-day {
- height: 62px;
- gap: 6px;
- padding: 8px 0 12px;
+:root[data-silver] .rd-plan-weekdays { gap: clamp(4px, 2vw, 8px) }
+:root[data-silver] .rd-plan-weekdays > .rd-plan-day {
  border: 1px solid #aaa9;
- border-radius: 23px;
+ border-radius: 18px;
  background: #c9c9c93b;
  box-shadow: inset 0 1px 1px #5555550a;
- color: #737373;
- font-family: Arial, Helvetica, sans-serif;
+ font: 500 13px/1.2 Arial, Helvetica, sans-serif;
 }
-:root[data-silver] .rd-plan-calendar .ui-day small {
- font-size: 8.3px;
- letter-spacing: .1em;
- text-transform: uppercase;
-}
-:root[data-silver] .rd-plan-calendar .ui-day strong { color: inherit; font-size: 17.6px; line-height: 1.2 }
-:root[data-silver] .rd-plans .rd-plan-calendar > .ui-day.selected {
+:root[data-silver] .rd-plan-weekdays > .rd-plan-day.selected {
  border-color: #a3a3a3;
  background: linear-gradient(145deg, #f0f0f0, #d1d1d1);
  box-shadow: inset 0 1px .5px #fff9, 0 1px 2px #6662;
- color: #575757;
 }
-:root[data-silver] .rd-plan-calendar .ui-day.selected::after { background: var(--sl-amber) }
+:root[data-silver] .rd-plan-day.selected:not(.assigned)::after { background: var(--sl-amber) }

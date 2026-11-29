@@ -7,7 +7,6 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': 
 const machines = () => (window.GymRedesignCatalog ? window.GymRedesignCatalog.snapshot().m : []) || [];
 const word = (n) => n % 10 === 1 && n % 100 !== 11 ? 'упражнение' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'упражнения' : 'упражнений';
 const DAY_NAMES = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
-const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
 const templates = window.gymPlanTemplates;
 const assetRoot = new URL('../', document.currentScript.src);
 const upperGroups = ['Грудь', 'Спина', 'Руки', 'Плечи'];
@@ -206,41 +205,19 @@ function assignedDays(plans, excludedId) {
   return assigned;
 }
 
-function currentWeek() {
-  const monday = new Date();
-  const today = (monday.getDay() + 6) % 7;
-  monday.setHours(12, 0, 0, 0);
-  monday.setDate(monday.getDate() - today);
-  const dates = DAYS.map((_, offset) => {
-    const date = new Date(monday);
-    date.setDate(monday.getDate() + offset);
-    return date;
-  });
-  return { dates, today };
-}
-
-function weekRange(dates) {
-  const first = dates[0], last = dates[6];
-  const start = first.getMonth() === last.getMonth() ? first.getDate() : dateFormat.format(first);
-  return start + '–' + dateFormat.format(last);
-}
-
-function renderCalendar(week, schedule, selectedDays) {
+function renderWeekdays(schedule, selectedDays) {
   const editing = selectedDays !== undefined;
-  const cells = week.dates.map((date, day) => {
+  const cells = DAYS.map((name, day) => {
     const plan = schedule.get(day);
-    const current = day === week.today;
-    const selected = editing ? selectedDays.includes(day) : current;
+    const selected = editing && selectedDays.includes(day);
     const action = editing
       ? `data-p="day" data-d="${day}" data-focus-key="day-${day}" aria-pressed="${selected}"`
       : plan ? `data-p="edit" data-id="${plan.id}"` : `data-p="new" data-d="${day}"`;
-    const name = editing ? DAY_NAMES[day] : DAY_NAMES[day] + ', ' + dateFormat.format(date);
-    const label = name + (plan ? ', план «' + plan.name + '»' : editing ? '' : ', назначить план');
-    return `<button type="button" class="ui-day${selected ? ' selected' : ''}" ${action}${current ? ' aria-current="date"' : ''} aria-label="${esc(label)}">
-      <small>${DAYS[day]}</small><strong>${date.getDate()}</strong>${plan ? '<span class="rd-plan-day-mark" aria-hidden="true"></span>' : ''}</button>`;
+    const label = DAY_NAMES[day] + (plan ? ', план «' + plan.name + '»' : editing ? '' : ', назначить план');
+    return `<button type="button" class="rd-plan-day${selected ? ' selected' : ''}${plan ? ' assigned' : ''}" ${action} aria-label="${esc(label)}">${name}${plan ? '<span class="rd-plan-day-mark" aria-hidden="true"></span>' : ''}</button>`;
   }).join('');
   const label = editing ? 'Дни недели' : 'Расписание недели';
-  return `<div class="ui-calendar rd-plan-calendar" role="group" aria-label="${label}">${cells}</div>`;
+  return `<div class="rd-plan-weekdays" role="group" aria-label="${label}">${cells}</div>`;
 }
 
 function header(title, canGoBack) {
@@ -252,7 +229,6 @@ function header(title, canGoBack) {
 
 function renderList(plans, all) {
   const schedule = assignedDays(plans);
-  const week = currentWeek();
   const byId = new Map(all.map(machine => [machine.id, machine]));
   const rows = plans.map(plan => {
     const muscles = plan.focus?.length ? plan.focus : exerciseGroups(plan.items, byId);
@@ -262,8 +238,8 @@ function renderList(plans, all) {
       + ' · ' + countExercises(plan.items, all) + '</small></span>' + UI.icon('next', 16) + '</button>';
   }).join('');
   const suggestions = templates.map((item, i) => '<button type="button" class="rd-plan-tpl" data-p="tpl" data-i="' + i + '"><b>' + esc(item.name) + '</b><small>' + esc(item.hint) + '</small></button>').join('');
-  return '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Расписание недели</h3><span>' + weekRange(week.dates) + '</span></div>'
-    + renderCalendar(week, schedule)
+  return '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Расписание недели</h3><span>Каждую неделю</span></div>'
+    + renderWeekdays(schedule)
     + '<p class="rd-plan-week-note">' + (schedule.size ? 'Чёрточка отмечает дни с планом.' : 'Нажми на день, чтобы назначить план.') + '</p></section>'
     + '<button type="button" class="rd-medit-save rd-plan-new" data-p="new">+ Новый план</button>'
     + (rows ? '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Сохранённые планы</h3></div><div class="rd-plan-rows">' + rows + '</div></section>' : '')
@@ -301,7 +277,7 @@ function renderEditor(plans, all) {
       + '<div class="rd-plan-section"><label class="rd-medit-lbl" for="rd-plan-name">Название</label><input id="rd-plan-name" class="rd-medit-input" maxlength="30" placeholder="'
       + esc(namePlaceholder(focus)) + '" autocomplete="off" value="' + esc(draft.name) + '"></div>'
       + '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Дни недели</h3><span>Каждую неделю</span></div>'
-      + renderCalendar(currentWeek(), assigned, draft.days)
+      + renderWeekdays(assigned, draft.days)
       + (conflicts.length ? '<p class="rd-plan-conflict" role="status">При сохранении дни перейдут в этот план: '
         + conflicts.map(day => DAYS[day] + ' из «' + esc(assigned.get(day).name) + '»').join(', ') + '.</p>'
         : assigned.size ? '<p class="rd-plan-week-note">Черта отмечает дни, занятые другими планами.</p>' : '') + '</section>'
