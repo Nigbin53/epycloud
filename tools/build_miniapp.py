@@ -36,7 +36,8 @@ EQUIPMENT_SKIP = {"server.py", "README-server.md", "uploads"}
 HEAD_INJECT = (
     '<script src="https://telegram.org/js/telegram-web-app.js"></script>'
     '<script src="../config.js"></script>'
-    '<script src="../tg-sync.js"></script>\n</head>'
+    '<script src="../sync-decide.js"></script>'
+    '<script src="../tg-sync.js?v=2"></script>\n</head>'
 )
 
 

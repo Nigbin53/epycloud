@@ -163,9 +163,11 @@
   var ready = false;
   try { ready = sessionStorage.getItem(READY) === 'ok'; } catch (e) {}
   var timer = null, inFlight = false, failed = 0, stopped = false, seq = 0;
+  var pulling = false, pullAfterPush = false, authExpired = false;
+  var editorObserver = null, retry = null, checks = 0;
 
   function push() {
-    if (!ready || stopped) return;
+    if (!ready || stopped || pulling || editorObserver) return;
     var meta = readMeta();
     if (!meta.dirty) return;
     if (inFlight) { schedule(); return; }
@@ -179,7 +181,8 @@
       headers: headers(true),
       body: '{"state":' + body + '}'
     }).then(function (r) {
-      if (r.status === 401 || r.status === 413) { stopped = true; return Promise.reject(r.status); }
+      if (r.status === 401) authExpired = true;
+      if (authExpired || r.status === 413) { stopped = true; return Promise.reject(r.status); }
       return r.ok ? r.json() : Promise.reject(r.status);
     }).then(function (res) {
       failed = 0;
@@ -192,7 +195,13 @@
     }).catch(function () {
       failed++;
       if (!stopped && failed < 8) schedule(Math.min(60000, 2000 * failed * failed));
-    }).then(function () { inFlight = false; });
+    }).finally(function () {
+      inFlight = false;
+      if (pullAfterPush) {
+        pullAfterPush = false;
+        reconcile();
+      }
+    });
   }
   function schedule(delay) {
     clearTimeout(timer);
@@ -215,37 +224,58 @@
     schedule();
   };
 
-  // Загрузчик не дождался сервера: сверяемся в фоне и ничего не отправляем, пока не сверимся
-  var checks = 0;
+  function editorOpen() {
+    return document.querySelector('#ov.on, #scrov.on, #obov.on, .rd-medit[aria-modal="true"]:not([inert]):not([hidden])');
+  }
+  function waitForEditor() {
+    editorObserver = new MutationObserver(function () {
+      if (editorOpen()) return;
+      editorObserver.disconnect();
+      editorObserver = null;
+      reconcile();
+    });
+    editorObserver.observe(document.documentElement, {
+      subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'inert', 'hidden']
+    });
+  }
+  // Recheck on iOS/desktop resume as well as when the loader timed out.
   function reconcile() {
-    if (ready) return;
-    fetch(url, { method: 'GET', headers: headers(false) }).then(function (r) {
+    if (pulling || editorObserver || authExpired || document.visibilityState === 'hidden') return;
+    if (inFlight) { pullAfterPush = true; return; }
+    clearTimeout(retry);
+    var reloading = false;
+    pulling = true;
+    fetch(url, { method: 'GET', cache: 'no-store', headers: headers(false) }).then(function (r) {
       return r.ok ? r.json() : Promise.reject(r.status);
     }).then(function (res) {
       var decision = window.GymSyncDecide(res, localStorage.getItem(KEY) != null, readMeta(), userId);
-      try { sessionStorage.setItem(READY, 'ok'); } catch (e) {}
+      if (decision === 'remote' && editorOpen()) { waitForEditor(); return; }
       if (decision === 'remote') {
         nativeSet.call(localStorage, KEY, JSON.stringify(res.state));
         writeMeta({ updated_at: res.updated_at, user: userId, dirty: false });
-        location.reload(); // открыть приложение уже с данными с сервера
-        return;
       }
+      try { sessionStorage.setItem(READY, 'ok'); } catch (e) {}
+      checks = 0;
       ready = true;
+      if (decision === 'remote') { reloading = true; location.reload(); return; }
       if (decision === 'push') { var m = readMeta(); m.dirty = true; writeMeta(m); }
-      push();
     }).catch(function (status) {
-      if (status === 401) return;
-      checks++;
-      setTimeout(reconcile, Math.min(30000, 3000 * checks));
+      if (status === 401) { authExpired = true; stopped = true; return; }
+      if (!ready) retry = setTimeout(reconcile, Math.min(30000, 3000 * ++checks));
+    }).finally(function () {
+      pulling = false;
+      if (!reloading) push();
     });
   }
 
   function flush() { clearTimeout(timer); push(); }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flush();
-    else if (!ready) reconcile();
+    else reconcile();
   });
   window.addEventListener('pagehide', flush);
+  window.addEventListener('pageshow', function (event) { if (event.persisted) reconcile(); });
+  try { tg.onEvent('activated', reconcile); tg.onEvent('deactivated', flush); } catch (e) {}
 
   if (ready) { if (readMeta().dirty) schedule(300); } // досылаем то, что не успело уйти в прошлый раз
   else reconcile();
