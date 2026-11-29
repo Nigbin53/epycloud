@@ -22,6 +22,8 @@ let box = null, view = 'list', draft = null, query = '', templateIndex = -1;
 let pickerGroup = 'Все';
 let listDays = [];
 let deleteReturn = 'list';
+let pickerReturn = 'edit';
+const inlineDrafts = new Map();
 let editorScrollTop = 0;
 let opener = null, screen = null, wasInert = false;
 
@@ -186,6 +188,7 @@ function open(planId) {
   draft = planId ? window.gymPlans().find(plan => plan.id === planId) || null : null;
   view = draft ? 'edit' : 'list';
   listDays = [];
+  inlineDrafts.clear();
   box.addEventListener('click', onClick);
   box.addEventListener('input', onInput);
   box.addEventListener('keydown', onKeyDown);
@@ -210,12 +213,12 @@ function assignedDays(plans, excludedId) {
   return assigned;
 }
 
-function renderWeekdays(schedule, selectedDays, label, lockAssigned = false) {
+function renderWeekdays(schedule, selectedDays, label, action = 'day') {
   const cells = DAYS.map((name, day) => {
     const plan = schedule.get(day);
     const selected = selectedDays.includes(day);
     const dayLabel = DAY_NAMES[day] + (plan ? ', план «' + plan.name + '»' : '');
-    return `<button type="button" class="rd-plan-day${selected ? ' selected' : ''}${plan ? ' assigned' : ''}" data-p="day" data-d="${day}" data-focus-key="day-${day}" aria-pressed="${selected}" aria-label="${esc(dayLabel)}"${lockAssigned && plan ? ' disabled' : ''}>${name}${plan ? '<span class="rd-plan-day-mark" aria-hidden="true"></span>' : ''}</button>`;
+    return `<button type="button" class="rd-plan-day${selected ? ' selected' : ''}${plan ? ' assigned' : ''}" data-p="${action}" data-d="${day}" data-focus-key="${action}-${day}" aria-pressed="${selected}" aria-label="${esc(dayLabel)}"${action === 'day' && plan ? ' disabled' : ''}>${name}${plan ? '<span class="rd-plan-day-mark" aria-hidden="true"></span>' : ''}</button>`;
   }).join('');
   return `<div class="rd-plan-weekdays" role="group" aria-label="${label}">${cells}</div>`;
 }
@@ -227,21 +230,25 @@ function header(title, canGoBack) {
     + '<button type="button" class="rd-medit-x" data-p="close" aria-label="Закрыть">×</button></div>';
 }
 
-function dayActions(plan) {
-  if (plan) {
-    return '<div class="rd-plan-assignment"><b>' + esc(plan.name) + '</b><small>' + daySummary(plan.days) + '</small></div>'
-      + '<div class="rd-medit-actions rd-plan-choices"><button type="button" class="rd-medit-save" data-p="edit" data-id="' + plan.id + '">Изменить</button>'
-      + '<button type="button" class="rd-medit-cancel rd-plan-del" data-p="delete-review" data-id="' + plan.id + '">Удалить</button></div>';
-  }
-  if (!listDays.length) return '<p class="rd-plan-week-note">Выбери день в расписании.</p>';
-  return '<div class="rd-medit-actions rd-plan-choices"><button type="button" class="rd-medit-save" data-p="new">Новый план</button>'
-    + '<button type="button" class="rd-medit-cancel" data-p="templates">Выбрать шаблон</button></div>';
+function renderSchedule(plans) {
+  const schedule = assignedDays(plans);
+  return '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Расписание недели</h3><span>Каждую неделю</span></div>'
+    + renderWeekdays(schedule, listDays, 'Расписание недели', 'schedule-day') + '</section>';
 }
 
 function renderList(plans) {
-  const schedule = assignedDays(plans);
-  return '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Расписание недели</h3><span>Каждую неделю</span></div>'
-    + renderWeekdays(schedule, listDays, 'Расписание недели') + dayActions(schedule.get(listDays[0])) + '</section>';
+  return renderSchedule(plans) + (listDays.length
+    ? '<div class="rd-medit-actions rd-plan-choices"><button type="button" class="rd-medit-save" data-p="new">Новый план</button>'
+      + '<button type="button" class="rd-medit-cancel" data-p="templates">Выбрать шаблон</button></div>'
+    : '<p class="rd-plan-week-note">Выбери день в расписании.</p>');
+}
+
+function selectSchedule(plans = window.gymPlans()) {
+  const plan = assignedDays(plans).get(listDays[0]);
+  draft = plan ? (inlineDrafts.get(plan.id) || plan) : null;
+  if (draft) inlineDrafts.set(draft.id, draft);
+  view = draft ? 'inline' : 'list';
+  draw();
 }
 
 function renderTemplates(plans, all) {
@@ -287,16 +294,20 @@ function renderEditor(plans, all) {
       + '<button type="button" data-p="down" data-i="' + index + '" aria-label="' + esc('Ниже: ' + name) + '"' + (index < draft.items.length - 1 ? '' : ' disabled') + '>↓</button>'
       + '<button type="button" data-p="rm" data-i="' + index + '" aria-label="' + esc('Убрать: ' + name) + '">×</button></li>';
   }).join('');
+  const name = '<div class="rd-plan-section"><label class="rd-medit-lbl" for="rd-plan-name">Название</label>'
+    + '<input id="rd-plan-name" class="rd-medit-input" maxlength="30" placeholder="'
+    + esc(namePlaceholder(focus)) + '" autocomplete="off" value="' + esc(draft.name) + '"></div>';
+  const days = '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Дни недели</h3><span>Каждую неделю</span></div>'
+    + renderWeekdays(assigned, draft.days, 'Дни недели') + '</section>';
+  const exercises = '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3 id="rd-plan-exercises-title" tabindex="-1">Упражнения по порядку</h3>'
+    + '<span>' + countExercises(draft.items, all) + '</span></div>' + (items ? '<ol class="rd-plan-items">' + items + '</ol>' : '')
+    + '<div class="rd-plan-recommendations">' + recommendedExercises(all) + '</div>'
+    + '<button type="button" class="rd-plan-addbtn" data-p="pick" data-focus-key="picker">+ Добавить упражнения</button></section>';
+  const muscles = renderPlanFocus(focus);
+  const inline = view === 'inline';
   return {
-    body: '<div class="rd-plan-form">' + renderPlanFocus(focus)
-      + '<div class="rd-plan-section"><label class="rd-medit-lbl" for="rd-plan-name">Название</label><input id="rd-plan-name" class="rd-medit-input" maxlength="30" placeholder="'
-      + esc(namePlaceholder(focus)) + '" autocomplete="off" value="' + esc(draft.name) + '"></div>'
-      + '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3>Дни недели</h3><span>Каждую неделю</span></div>'
-      + renderWeekdays(assigned, draft.days, 'Дни недели', true) + '</section>'
-      + '<section class="rd-plan-section"><div class="rd-plan-section-head"><h3 id="rd-plan-exercises-title" tabindex="-1">Упражнения по порядку</h3><span>' + countExercises(draft.items, all) + '</span></div>'
-      + (items ? '<ol class="rd-plan-items">' + items + '</ol>' : '')
-      + '<div class="rd-plan-recommendations">' + recommendedExercises(all) + '</div>'
-      + '<button type="button" class="rd-plan-addbtn" data-p="pick" data-focus-key="picker">+ Добавить упражнения</button></section></div>',
+    body: (inline ? renderSchedule(plans) : '') + '<div class="rd-plan-form' + (inline ? ' rd-plan-inline' : '') + '">'
+      + (inline ? name + exercises + muscles + days : muscles + name + days + exercises) + '</div>',
     footer: '<p class="rd-plan-summary">' + (draft.needsReview ? 'Черновик · ' : '') + daySummary(draft.days) + '</p>'
       + '<p class="rd-medit-err" role="alert"></p><div class="rd-medit-actions">'
       + (draft.id ? '<button type="button" class="rd-medit-cancel rd-plan-del" data-p="delete-review">Удалить</button>'
@@ -410,8 +421,8 @@ function draw(resetScroll = false) {
   } else if (view === 'template') {
     title = templates[templateIndex].name;
     ({ body, footer } = renderTemplate());
-  } else if (view === 'edit') {
-    title = draft.id ? 'Редактировать план' : 'Новый план';
+  } else if (view === 'edit' || view === 'inline') {
+    if (view === 'edit') title = draft.id ? 'Редактировать план' : 'Новый план';
     ({ body, footer } = renderEditor(plans, all));
   } else if (view === 'picker') {
     title = 'Выбрать упражнения';
@@ -425,7 +436,7 @@ function draw(resetScroll = false) {
   } else {
     body = renderList(plans);
   }
-  box.innerHTML = '<div class="rd-medit-panel rd-plans-panel">' + header(title, view !== 'list') + '<div class="rd-plan-body">' + body + '</div>'
+  box.innerHTML = '<div class="rd-medit-panel rd-plans-panel">' + header(title, view !== 'list' && view !== 'inline') + '<div class="rd-plan-body">' + body + '</div>'
     + (footer ? '<div class="rd-plan-footer">' + footer + '</div>' : '') + '</div>';
   box.querySelector('.rd-plan-body').scrollTop = scrollTop;
   const target = resetScroll ? box.querySelector('h2')
@@ -435,7 +446,7 @@ function draw(resetScroll = false) {
 
 function back() {
   const returnFromPicker = view === 'picker';
-  if (returnFromPicker) view = 'edit';
+  if (returnFromPicker) view = pickerReturn;
   else if (view === 'delete') {
     view = deleteReturn;
     if (view === 'list') draft = null;
@@ -462,7 +473,7 @@ function onKeyDown(event) {
   if (event.key === 'Escape') {
     event.preventDefault();
     event.stopPropagation();
-    if (view === 'list') close(); else back();
+    if (view === 'list' || view === 'inline') close(); else back();
     return;
   }
   const buttons = [...box.querySelectorAll('button:not(:disabled), input:not(:disabled), summary')].filter(el => el.getClientRects().length);
@@ -473,6 +484,7 @@ function onKeyDown(event) {
   }
 }
 function showSavedPlans(ids) {
+  ids.forEach(id => inlineDrafts.delete(id));
   const today = (new Date().getDay() + 6) % 7;
   const plan = window.gymPlanFor(today);
   if (plan && ids.includes(plan.id)) {
@@ -484,17 +496,13 @@ function showSavedPlans(ids) {
   const scheduled = window.gymPlans().filter(saved => ids.includes(saved.id)).flatMap(saved => saved.days);
   const day = listDays.find(day => scheduled.includes(day)) ?? scheduled[0];
   listDays = day === undefined ? [] : [day];
-  view = 'list';
-  draft = null;
-  draw(true);
+  selectSchedule();
 }
 
 function hasFreeSelection() {
   if (listDays.length && listDays.every(day => !window.gymPlanFor(day))) return true;
   listDays = listDays.slice(0, 1);
-  view = 'list';
-  draft = null;
-  draw(true);
+  selectSchedule();
   return false;
 }
 
@@ -518,10 +526,6 @@ function onClick(e) {
     if (savedId) showSavedPlans([savedId]);
     else back();
   }
-  else if (a === 'edit') {
-    const plan = window.gymPlans().find(x => x.id === id);
-    if (plan) { draft = plan; view = 'edit'; draw(true); }
-  }
   else if (a === 'back') back();
   else if (a === 'plan-focus') togglePlanFocus(i);
   else if (a === 'recommendations') {
@@ -529,14 +533,18 @@ function onClick(e) {
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ block: 'start' });
   }
+  else if (a === 'schedule-day') {
+    const day = +t.dataset.d;
+    const plans = window.gymPlans();
+    const schedule = assignedDays(plans);
+    if (listDays.includes(day)) listDays = listDays.filter(selected => selected !== day);
+    else if (schedule.has(day)) listDays = [day];
+    else listDays = listDays.filter(selected => !schedule.has(selected)).concat(day);
+    selectSchedule(plans);
+  }
   else if (a === 'day') {
     const day = +t.dataset.d;
-    const days = view === 'list' ? listDays : draft.days;
-    const next = days.includes(day) ? days.filter(d => d !== day) : days.concat(day);
-    if (view === 'list') {
-      if (window.gymPlanFor(day)) listDays = listDays.includes(day) ? [] : [day];
-      else listDays = next.filter(value => !window.gymPlanFor(value));
-    } else draft.days = next;
+    draft.days = draft.days.includes(day) ? draft.days.filter(selected => selected !== day) : draft.days.concat(day);
     draw();
   }
   else if (a === 'pick') {
@@ -544,6 +552,7 @@ function onClick(e) {
     editorScrollTop = box.querySelector('.rd-plan-body').scrollTop;
     query = '';
     pickerGroup = focus.length === 1 ? focus[0] : focus.length > 1 && focus.length < GROUPS.length ? focusFilter : 'Все';
+    pickerReturn = view;
     view = 'picker';
     draw(true);
   }
@@ -559,7 +568,7 @@ function onClick(e) {
   else if (a === 'toggle-item') {
     const selected = draft.items.includes(id);
     draft.items = selected ? draft.items.filter(item => item !== id) : draft.items.concat(id);
-    if (view === 'edit') draw();
+    if (view !== 'picker') draw();
     else {
       t.setAttribute('aria-pressed', String(!selected));
       box.querySelector('.rd-plan-picker-count').textContent = countExercises(draft.items, machines());
@@ -592,14 +601,13 @@ function onClick(e) {
   }
   else if (a === 'delete-review') {
     deleteReturn = view;
-    if (view === 'list') draft = window.gymPlans().find(plan => plan.id === id);
-    if (draft) { view = 'delete'; draw(true); }
+    view = 'delete';
+    draw(true);
   }
   else if (a === 'del') {
     window.gymPlanDelete(draft.id);
-    view = 'list';
-    draft = null;
-    draw(true);
+    inlineDrafts.delete(draft.id);
+    selectSchedule();
   }
   else if (a === 'tpl' && view === 'templates' && listDays.length >= templates[i]?.sessions) {
     templateIndex = i; view = 'template'; draw(true);
