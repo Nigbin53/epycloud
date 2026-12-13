@@ -29,8 +29,10 @@ function update(page,data,white){
  const signature=JSON.stringify(data);if(page.dataset.nutritionState===signature)return;
  page.dataset.nutritionState=signature;
  const balance=Math.round(data.goal.k-data.totals.k);
- page.querySelector('.na-calorie-reading .ui-micro').textContent=balance<0?'ПЕРЕБОР':'ОСТАЛОСЬ';
- page.querySelector('.na-calorie-reading .ui-value').textContent=number(Math.abs(balance));
+ const reading=page.querySelector('.na-calorie-reading');
+ reading.querySelector('.ui-micro').textContent=data.past?'СЪЕДЕНО':balance<0?'ПЕРЕБОР':'ОСТАЛОСЬ';
+ reading.querySelector('.ui-value').textContent=number(data.past?data.totals.k:Math.abs(balance));
+ if(data.past)reading.lastElementChild.textContent='из '+number(data.goal.k)+' ккал';
  ring(page,data.goal.k>0?data.totals.k/data.goal.k:0,balance<0);
  const fields=['p','c','f'];
  page.querySelectorAll('.na-macros>div').forEach((item,i)=>{
@@ -44,6 +46,8 @@ function update(page,data,white){
  water.querySelector('[data-water-ml]').textContent=number(data.water*250)+' мл';
  water.querySelector('.water-fill').style.width=Math.min(100,data.water/8*100)+'%';
  const waterMinus=water.querySelector('[data-a="kbw"][data-v="-1"]');if(waterMinus)waterMinus.disabled=data.water===0;
+ // Не подставляем бюджет текущей недели в старую запись из истории.
+ if(!data.week){page.querySelector('.na-budget')?.remove();return;}
  const weekly=[Math.max(0,data.week.budget-data.week.used),data.week.used,Math.max(0,data.week.sunday)];
  page.querySelectorAll('.na-budget-metrics .ui-metric').forEach((el,i)=>el.textContent=number(weekly[i]));
 }
@@ -67,9 +71,19 @@ function present(){
  });
  const header=page.querySelector('.na-header');
  header.querySelector('.ui-caption').textContent=data.date;
- // «Сегодня · дата» целиком кликабельно → шторка «Неделя» (kweek в движке)
+ // По дате можно снова открыть календарь, в том числе с прошедшего дня.
  const head=header.firstElementChild;if(head){head.classList.add('rd-nutrition-week');head.dataset.a='kweek';head.setAttribute('role','button');head.tabIndex=0;head.setAttribute('aria-label','Неделя питания — '+data.date);}
- const goal=document.createElement('button');goal.type='button';goal.className='rd-nutrition-goal';goal.innerHTML=UI.icon('pencil',20);nativeButton(goal,'kbopen','kbGoals','Изменить дневную цель');header.append(goal);
+ const action=document.createElement('button');action.type='button';
+ if(data.past){
+  header.querySelector('.ui-title').textContent='Итог дня';
+  action.className='rd-nutrition-today';
+  action.innerHTML='Сегодня'+UI.icon('next',16);
+  nativeButton(action,'kday',data.today,'Вернуться к сегодняшнему дню');
+ }else{
+  action.className='rd-nutrition-goal';action.innerHTML=UI.icon('pencil',20);
+  nativeButton(action,'kbopen','kbGoals','Изменить дневную цель');
+ }
+ header.append(action);
  nativeButton(page.querySelector('.na-favorite-action button'),'kbopen','kbFav','Избранное');
  nativeButton(page.querySelector('.na-camera-action button'),'kbopen','kbCamera','Сфотографировать еду или штрихкод');
  nativeButton(page.querySelector('.na-manual-action button'),'kbopen','kbManual','Вручную');
@@ -90,5 +104,5 @@ function present(){
 }
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(present);}
 const shell=document.querySelector('.screen');if(shell)new MutationObserver(schedule).observe(shell,{subtree:true,childList:true});
-window.addEventListener('gym-redesign:view',schedule);schedule();
+window.addEventListener('gym-redesign:view',schedule);present();
 })();

@@ -41,10 +41,10 @@
 :root[data-redesign-theme] :is(.km-guess,.ks-warn,.km-errt,.kf-code) { color:var(--rd-flow-danger); }
 
 /* Numerical hierarchy remains thin in Black and precise/bold in White. */
-:root[data-redesign-theme] :is(.num,.prnum,.wval,.wscell b,.wsmeta b,.wsrow b,.wsmon .r b,.km-itk,.km-sumt b,.kv-ptl b,.ks-gl input,.kr-pn,.kr-pst b,.kr-pg b,.kg-big,.kg-rr>div,.kg-mk,.kg-mac b,.kg-mm div,.kg-pkg,.kg-stv,.kg-npres b,.ki-tdee,.ki-ct b,.ki-stats b,.ki-sg b,.ki-wr input,.achring .in b,.obwnum,.obtarget .info b,.kn-arcnum,.kn-sumn,.kn-streak .kn-n) {
+:root[data-redesign-theme] :is(.num,.prnum,.wval,.wscell b,.wsmeta b,.wsrow b,.wsmon .r b,.km-itk,.km-sumt b,.kv-ptl b,.ks-gl input,.kr-pn,.kr-pst b,.kr-pg b,.kg-big,.kg-rr>div,.kg-mk,.kg-mac b,.kg-mm div,.kg-pkg,.kg-stv,.kg-npres b,.ki-tdee,.ki-ct b,.ki-stats b,.ki-sg b,.ki-wr input,.achring .in b,.obwnum,.obtarget .info b,.kn-arcnum,.kn-streak .kn-n) {
   font-family:var(--rd-number-font);font-weight:var(--rd-number-weight);font-variant-numeric:tabular-nums;letter-spacing:-.035em;
 }
-:root[data-redesign-theme] :is(.num,.prnum,.wval,.km-sumt b,.kv-ptl b,.kr-pst b,.kg-big,.kg-mk,.kg-npres b,.ki-tdee,.obwnum,.kn-arcnum,.kn-sumn) { color:var(--rd-flow-number); }
+:root[data-redesign-theme] :is(.num,.prnum,.wval,.km-sumt b,.kv-ptl b,.kr-pst b,.kg-big,.kg-mk,.kg-npres b,.ki-tdee,.obwnum,.kn-arcnum) { color:var(--rd-flow-number); }
 :root[data-redesign-theme] :is(.num small,.prnum small,.wval small,.wscell b small,.wsrow b small,.wsmon .r b small,.km-itk small,.km-sumt b small,.kv-ptl small,.kg-big small,.kg-mk small,.kg-npres small,.ki-tdee small,.ki-ct small,.obwnum small,.obtarget .info b small) {
   font-family:var(--rd-font);font-size:12px;font-weight:400;letter-spacing:.03em;color:var(--rd-muted);margin-left:4px;
 }
@@ -232,14 +232,6 @@
 :root[data-redesign-theme] .kn-empty p { font-size:12px;line-height:1.65; }
 :root[data-redesign-theme] .kn-glasses path { stroke:var(--rd-line); }
 :root[data-redesign-theme] .kn-glasses path.on { fill:var(--rd-accent);stroke:var(--rd-accent); }
-:root[data-redesign-theme] .kn-pasth { gap:12px; }
-:root[data-redesign-theme] .kn-pasth b { font-size:21px;line-height:1.25;font-weight:600; }
-:root[data-redesign-theme] .kn-pasth span { font-size:11px;line-height:1.5; }
-:root[data-redesign-theme] .kn-sumr { gap:12px; }
-:root[data-redesign-theme] .kn-sumn { font-size:56px;line-height:1; }
-:root[data-redesign-theme] .kn-summ>div { padding:12px 8px;font-size:10px;border-radius:10px;background:var(--rd-recess); }
-:root[data-redesign-theme] .kn-summ b { font-family:var(--rd-number-font);font-size:24px;font-weight:var(--rd-number-weight); }
-:root[data-redesign-theme] .kn-verd { max-width:140px;height:auto;min-height:32px;padding:6px 12px;font-size:11px;line-height:1.5;text-align:center; }
 
 /* Camera modes: restrained viewfinder, equal chrome, physical shutter. */
 :root[data-redesign-theme] .scrpage.kc { padding:0;display:block;overflow:hidden;background:var(--rd-bg);color:var(--rd-text); }

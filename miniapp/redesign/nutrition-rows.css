@@ -69,12 +69,12 @@
 :root[data-redesign-theme] .kn-rowacts{margin:-5px 0 -5px 6px} /* верх звезды = верх названия, низ корзины = низ плашек */
 /* ккал всегда по центру между правым краем плашки «Жиры» и значками:
    1-я колонка = ширина плашек (название подстраивается под неё и не раздвигает колонку), 2-я — остаток, ккал в её центре */
-:root[data-redesign-theme] .kn-rowb{grid-template-columns:max-content minmax(48px,1fr);column-gap:0}
+:root[data-redesign-theme] .kn-rowb{grid-template-columns:minmax(0,max-content) minmax(60px,1fr);column-gap:0}
 :root[data-redesign-theme] .kn-rowi{width:0;min-width:100%}
-:root[data-redesign-theme] .kn-rowk{justify-self:center}
+:root[data-redesign-theme] .kn-rowk{justify-self:center;max-width:calc(100% - 10px)}
 :root[data-redesign-theme] .kn-rowk{margin-left:10px} /* компенсация внутреннего поля кнопок справа */
 /* 15.10 позже: цифра ккал крупнее */
-:root[data-redesign-theme] .kn-kc{height:46px}
+:root[data-redesign-theme] .kn-kc{height:46px;max-width:100%}
 :root[data-redesign-theme] .kn-rowk small{font-size:11px}
 :root[data-redesign-theme] .kn-row{padding-right:6px}
 :root[data-redesign-theme] .kn-rowacts{margin:-6px 0 -6px 6px}
@@ -84,3 +84,9 @@
 /* «ккал» — по центру высоты серых плашек; цифра над ней */
 :root[data-redesign-theme] .kn-rowk{padding-bottom:12px}
 :root[data-redesign-theme] .kn-rowk{padding-bottom:13px}
+
+/* В узкой карточке ужимаем поля плашек, оставляя место цифре и кнопкам. */
+@media (max-width:380px){
+  :root[data-redesign-theme] .kn-rowk{margin-left:0;max-width:calc(100% - 6px)}
+  :root[data-redesign-theme] .kn-mc{flex:1 1 auto;min-width:0;padding-inline:5px}
+}

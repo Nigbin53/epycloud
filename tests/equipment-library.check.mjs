@@ -14,13 +14,13 @@ export async function verifyEquipmentLibrary(root = new URL('../miniapp/', impor
   const passed = [];
   function check(name, fn) { fn(); passed.push(name); }
   const catalog = plain(lib.equipment()), exercises = plain(lib.exercises());
-  check('30 equipment types, 60 distinct exercise templates, all references valid', () => {
-    assert.equal(catalog.length, 30); assert.equal(exercises.length, 60);
-    assert.equal(new Set(catalog.map(x=>x.id)).size, 30);
-    assert.equal(new Set(exercises.map(x=>x.id)).size, 60);
+  check('13 equipment types, 22 distinct exercise templates, all references valid', () => {
+    assert.equal(catalog.length, 13); assert.equal(exercises.length, 22);
+    assert.equal(new Set(catalog.map(x=>x.id)).size, 13);
+    assert.equal(new Set(exercises.map(x=>x.id)).size, 22);
     exercises.forEach(x => { assert(catalog.some(eq=>eq.id===x.equipmentId)); assert(lib.modes[x.loadMode]); });
   });
-  const personal = {id:1700000000000,n:'Жим ногами',g:'Ноги',w:147.5,st:2.5,s:4,r:9,img:'data:image/png;base64,personal',cover:'private-cover',h:[{w:140,t:100}],favorite:true,d:1};
+  const personal = {id:1700000000000,n:'Жим ногами под углом',g:'Ноги',w:147.5,st:2.5,s:4,r:9,img:'data:image/png;base64,personal',cover:'private-cover',h:[{w:140,t:100}],favorite:true,d:1};
   const original = plain(personal);
   const history = [{mid:personal.id,n:personal.n,g:'Ноги',w:147.5,r:9,s:4,t:200,sets:[{w:147.5,r:9}]}];
   const plans = [{id:500,name:'Ноги',days:[0],items:[personal.id]}];
@@ -70,9 +70,9 @@ export async function verifyEquipmentLibrary(root = new URL('../miniapp/', impor
     }
   });
   check('search handles Russian aliases, English aliases, yo/e, and muscle filters', () => {
-    assert(lib.search('хаммер','Грудь').some(x=>x.id==='equipment:plate-chest-press'));
+    assert(lib.search('хаммер','Спина').some(x=>x.id==='equipment:plate-row'));
     assert(lib.search('lat pulldown').some(x=>x.id==='equipment:lat-pulldown'));
-    assert(lib.search('лежа').some(x=>x.id==='equipment:lying-leg-curl'));
+    assert(lib.search('лежа').some(x=>x.id==='equipment:smith'));
     assert(lib.search('смит','Ноги').some(x=>x.id==='equipment:smith'));
     assert.equal(lib.search('несуществующий qwerty').length,0);
   });
@@ -81,9 +81,12 @@ export async function verifyEquipmentLibrary(root = new URL('../miniapp/', impor
     assert.equal(lib.equipmentFor({...added.machine,equipmentId:'equipment:smith'}),null);
   });
   check('new entries start without invented working weights or progress', () => {
-    const model={m:[],history:[]}; const a=lib.create(model,'exercise:dumbbell-bench').machine;
+    const model={m:[],history:[]}; const a=lib.create(model,'exercise:leg-press').machine;
     assert.equal(a.w,0); assert.equal(a.used,false); assert.equal(a.h.length,0);
-    assert.equal(a.loadMode,'per-dumbbell'); assert.equal(lib.create(model,'exercise:plank').machine.loadMode,'none');
+    assert.equal(a.loadMode,'plates');
+    assert.equal(lib.create(model,'exercise:plank'),null);
+    assert.equal(lib.getExercise('exercise:dumbbell-bench').loadMode,'per-dumbbell');
+    assert.equal(lib.getExercise('exercise:plank').loadMode,'none');
   });
   check('all catalog exercises start at 1 kg unless the user selects another step', () => {
     const model = {m:[]};
@@ -131,6 +134,74 @@ export async function verifyEquipmentLibrary(root = new URL('../miniapp/', impor
   assert.deepEqual(plain(context.window.GymMachineLibraryData),canonical);
   passed.push('browser data matches the canonical catalog');
   const appHtml=await read('redesign/app.html');
+  const factory = vm.runInNewContext(appHtml.slice(appHtml.indexOf('function legacyStarters()'),appHtml.indexOf('function seedBW()'))+';legacyStarters()', {window:context.window});
+  check('only untouched factory templates retire, and only once', () => {
+    const blank={m:plain(factory)};
+    lib.migrate(blank); lib.migrateWeightSteps(blank); lib.upgradeStarters(blank,factory);
+    assert.equal(blank.m.length,catalog.length);
+    assert.deepEqual(blank.m.map(m=>m.equipmentId).sort(),catalog.map(m=>m.id).sort());
+    assert(!blank.m.some(m=>lib.equipmentFor(m).retired));
+    blank.m.pop();
+    const before=plain(blank);lib.upgradeStarters(blank,factory);assert.deepEqual(plain(blank),before);
+    assert.equal(lib.create(blank,'exercise:butterfly'),null);
+    assert.equal(lib.search('Бабочка').length,0);
+  });
+  check('keep used or edited retired items, namesakes, photos, plans and logs', () => {
+    const custom={...personal,n:'Бабочка'};
+    const old={m:[...plain(factory),custom],history:[{mid:1,w:40}],plans:[{items:[2,custom.id]}]};
+    old.m[3].cover='my-cover';old.m[7].favorite=true;
+    lib.migrate(old);
+    const before=plain(old);
+    lib.upgradeStarters(old,factory);
+    for(const i of [0,1,3,7,9])assert.deepEqual(old.m[i],before.m[i]);
+    assert.deepEqual(old.history,before.history);assert.deepEqual(old.plans,before.plans);
+    const partial={m:[...plain(factory),custom]};
+    lib.migrate(partial);lib.upgradeStarters(partial,factory);
+    assert.equal(partial.m.length,6);
+    assert.equal(partial.m.find(m=>m.n==='Бабочка'),custom);
+  });
+  check('conservative photo suggestions accept aliases, spacing, typos and ignore unrelated equipment', () => {
+    const match=(n,g='Ноги')=>lib.photoSuggestion({...personal,n,g},'white')?.id;
+    for(const item of catalog)assert.equal(match(item.name,item.group),item.id);
+    assert.equal(match('  ЖИМ   Ногами № 2 '),'equipment:leg-press');
+    assert.equal(match('ТЯГА ВЕРХНЕГО БЛОКА','Спина'),'equipment:lat-pulldown');
+    assert.equal(match('Тяга верхнего блока широким хватом','Спина'),'equipment:lat-pulldown');
+    assert.equal(match('Жим в тренажере','Грудь'),'equipment:incline-chest-press');
+    assert.equal(match('Разгибанние ног'),'equipment:leg-extension');
+    assert.equal(lib.photoSuggestion({...personal,n:'Гравитрон',type:'body'},'black').id,'equipment:gravitron');
+    assert.equal(match('Тяга'),undefined);assert.equal(match('Сгибание ног'),undefined);
+    assert.equal(match('Приседания со штангой'),undefined);
+  });
+  check('accepting, declining and changing theme cannot modify user media or another namesake', () => {
+    const m=plain(personal), peer={...personal,id:80000000001};
+    const photo='../equipment/silver/leg-press.webp', id='equipment:leg-press';
+    const before=plain(m);
+    assert.equal(lib.choosePhoto(m,'white','equipment:smith',true),false);
+    assert.deepEqual(m,before);
+    assert.equal(lib.choosePhoto(m,'white',id,false),true);
+    assert.equal(lib.photoSuggestion(plain(m),'white'),null);
+    assert.equal(lib.photosFor(m,'white').img,before.img);
+    assert.equal(lib.photoSuggestion(peer,'white').id,id);
+    assert.equal(lib.choosePhoto(m,'white',id,true),true);
+    assert.deepEqual(plain(lib.photosFor(plain(m),'black')),{img:photo,cover:photo});
+    assert.equal(lib.photoSuggestion(m,'white'),null);
+    assert.equal(lib.equipmentFor(m),null);
+    const {photoChoice,...rest}=m;
+    assert.deepEqual(rest,before);
+    assert.equal(lib.photosFor(peer,'black').cover,before.cover);
+    lib.setPhotosShared(m,'white',false);
+    lib.setPhoto(m,'black','cover','my-black-cover');
+    assert.equal(lib.photosFor(m,'white').cover,photo);
+    assert.equal(lib.photosFor(m,'black').cover,'my-black-cover');
+    lib.setPhotosShared(m,'black',true);
+    assert.equal(lib.photosFor(m,'white').cover,'my-black-cover');
+    lib.setPhotosShared(m,'black',false);
+    assert.equal(lib.photosFor(m,'white').cover,photo);
+    lib.setPhoto(m,'white','img','other-upload');
+    assert.deepEqual(plain(lib.photosFor(m,'white')),{img:'other-upload',cover:photo});
+    assert.equal(m.otherPhotos.cover,before.cover);
+    assert.equal(lib.photosFor(m,'black').cover,'my-black-cover');
+  });
   const deletionCode=appHtml.slice(appHtml.indexOf('function isOwnMachine(m)'),appHtml.indexOf('function screenSettings()'));
   const deletionState={m:[{id:5,origin:'catalog',n:'Жим ногами'},{id:8000000000000000,origin:'catalog',n:'Жим ногами'},{id:1700000000000,origin:'custom',n:'Жим ногами',img:'my-photo'}],history:[{mid:1700000000000,w:100}],plans:[{items:[1700000000000,5]}]};
   const deletionBefore=plain(deletionState);
@@ -146,6 +217,8 @@ export async function verifyEquipmentLibrary(root = new URL('../miniapp/', impor
   const slots=JSON.parse(await read('equipment/catalog.json')).slots;
   for(const item of catalog) for(const screen of ['overview','detail']) for(const theme of ['black','white']) {
     const slot=slots.find(x=>x.key===`${item.slug}/${screen}/${theme}`);
+    assert.equal(slot?.defaultUrl,'equipment/silver/'+item.slug+'.webp');
+    assert.equal(slot.mime,'image/webp');
     assert(slot?.defaultUrl,`Missing picture: ${item.slug}/${screen}/${theme}`);
     const bytes=await fs.readFile(new URL(slot.defaultUrl,root)); assert(bytes.length>100);
   }

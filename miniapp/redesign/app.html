@@ -860,7 +860,7 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .pegoals{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pegoal{height:48px;border-radius:16px;font-size:14px;font-weight:800;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:transparent;color:var(--ink)}
 .pegoal.on{background:var(--acc-grad);color:var(--on-acc);border-color:transparent}
-/* ===== Питание (КБЖУ) — новый раздел, 1:1 с холстом «КБЖУ — было / стало» (Main / EmptyDay / PastDay) ===== */
+/* ===== Питание (КБЖУ) ===== */
 .kn{display:flex;flex-direction:column;gap:20px;color:var(--ink)}
 .kn button{font-family:inherit}
 .kn .top{gap:12px}
@@ -868,7 +868,6 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .kn .wdays{align-items:flex-start}
 .kn .wday.lk{height:66px}
 .kn .wday.tdy{height:67px}
-.kpst .wday:not(.tdy) .ddot.has{background:currentColor}
 .kn-streak{height:38px;padding:0 12px;border-radius:999px;background:rgba(252,252,252,.05);border:1px solid rgba(252,252,252,.08);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);flex:none}
 .kn-streak svg{color:var(--acc)}
 .kn-streak .kn-n{font-family:var(--num);font-size:17px;font-weight:700}
@@ -926,7 +925,6 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .kn-mic .bar{height:4px;border-radius:2px;background:var(--ktrack)}
 .kn-mic .bar i{display:block;height:4px;border-radius:2px;background:var(--muted)}
 .kn-meals{display:flex;flex-direction:column;gap:12px}
-.kn-meals.past{gap:10px}
 .kn-tip{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 14px;border-radius:18px;background:rgba(var(--a2),.08);border:1px solid rgba(var(--a2),.22)}
 .kn-tip>div{flex-grow:1;display:flex;flex-direction:column;gap:2px}
 .kn-tip .t{font-size:12px;color:var(--acc2);font-weight:700}
@@ -946,10 +944,8 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .kn-undo button{min-height:44px;padding:0 12px;border-radius:12px;color:var(--acc);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
 .kn-undobar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);opacity:.5;animation:knUndo 5s linear forwards}
 @keyframes knUndo{from{width:100%}to{width:0}}
-.kn-undo.past .kn-undot{display:block;font-size:13px;font-weight:600}
 .kn-meal{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:22px;background:rgba(252,252,252,.035);border:1px solid rgba(252,252,252,.07)}
 .kn-mealh{display:flex;align-items:center;gap:10px;padding-left:4px}
-.kn-meals.past .kn-mealh{min-height:22px}
 .kn-mealt{flex-grow:1;display:flex;align-items:baseline;gap:8px}
 .kn-mealt span{font-size:16px;font-weight:800}
 .kn-mealt em{font-style:normal;font-size:13px;color:var(--muted)}
@@ -971,7 +967,6 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .kn-pen{flex-shrink:0;color:var(--muted)}
 .kn-rowdel{width:44px;height:44px;flex-shrink:0;border-radius:12px;color:var(--muted)!important;display:flex;align-items:center;justify-content:center;padding:0}
 .kn-ed{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;background:rgba(252,252,252,.03);border:1px solid rgba(var(--a),.35)}
-.kn-ed.past{gap:6px}
 .kn-edh{display:flex;align-items:center;gap:10px}
 .kn-edh>span{flex-grow:1;font-size:13px;color:var(--muted);font-weight:600}
 .kn-edf{height:46px;padding:0 12px;border-radius:14px;background:var(--bg);border:1px solid rgba(252,252,252,.10);display:flex;align-items:center;gap:4px}
@@ -1060,28 +1055,6 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .kn-wmini span{font-size:12px;color:var(--muted)}
 .kn-wmini button{height:44px;padding:0 16px;border-radius:999px;background:rgba(var(--a),.14);color:var(--acc)!important;font-size:13px;font-weight:800}
 .kn-wmini button.m{width:44px;padding:0;background:transparent;border:1px solid rgba(252,252,252,.10)!important;color:var(--ink)!important;font-size:20px}
-.kn-pasth{display:flex;align-items:center;gap:10px}
-.kn-pasth>div{flex-grow:1;display:flex;flex-direction:column}
-.kn-pasth span{color:var(--muted);font-size:13px}
-.kn-pasth b{font-weight:800;font-size:19px}
-.kn-todaybtn{height:44px;padding:0 16px;border-radius:999px;background:var(--acc);color:var(--bg)!important;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
-.kn-sum{gap:14px;padding:20px}
-.kn-type{height:28px;padding:0 10px;border-radius:999px;background:rgba(var(--a),.12);color:var(--acc)!important;font-size:12px;font-weight:700;display:flex;align-items:center}
-.kn-sumr{display:flex;align-items:flex-end;justify-content:space-between}
-.kn-sumr>div{display:flex;flex-direction:column;gap:2px}
-.kn-sumn{font-family:var(--num);font-size:52px;font-weight:700;line-height:.9}
-.kn-sums{font-size:13px;color:var(--muted)}
-.kn-verd{height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;display:flex;align-items:center}
-.kn-verd.a{color:var(--acc);background:rgba(var(--a),.12)}
-.kn-verd.w{color:var(--warn);background:rgba(255,138,107,.12)}
-.kn-verd.o{color:#FFB86B;background:rgba(255,184,107,.12)}
-.kn-verd.mu{color:var(--muted);background:rgba(252,252,252,.06)}
-.kn-summ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.kn-summ>div{padding:10px 12px;border-radius:16px;background:var(--surface);font-size:12px;color:var(--muted)}
-.kn-summ b{font-size:15px;color:var(--ink)}
-.kn-addday{height:54px;border-radius:999px;border:1px solid rgba(var(--a),.45)!important;color:var(--acc)!important;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
-.kn-foot{margin:0;font-size:12px;color:var(--muted);text-align:center;line-height:1.4}
-.app-bg.kpast .bg-layer{opacity:.55}
 .kn-ph{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:40px;padding:28px 20px;border-radius:24px;border:1px dashed rgba(252,252,252,.16);text-align:center;color:var(--acc)}
 .kn-ph b{font-size:17px;font-weight:800;color:var(--ink)}
 .kn-ph p{margin:0;font-size:13px;color:var(--muted)}
@@ -1678,7 +1651,7 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
   50%{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.25),0 0 0 15px rgba(255,255,255,.13),0 0 0 28px rgba(255,255,255,.07),0 0 0 41px rgba(255,255,255,.025),0 14px 40px rgba(0,0,0,.45)}
 }
 @media (prefers-reduced-motion:reduce){:root[data-theme="b"] .kn-cam{animation:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.25),0 14px 40px rgba(0,0,0,.45)}}
-:root[data-theme="b"] .kn-edok,:root[data-theme="b"] .kn-todaybtn{background:linear-gradient(160deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.16) 100%);color:#fff!important;border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 5px rgba(0,0,0,.28),0 8px 22px rgba(0,0,0,.45)}
+:root[data-theme="b"] .kn-edok{background:linear-gradient(160deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.16) 100%);color:#fff!important;border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 5px rgba(0,0,0,.28),0 8px 22px rgba(0,0,0,.45)}
 /* Питание — этап B, Clear: выбранные чипы и основные кнопки — стекло (решение пользователя) */
 :root[data-theme="b"] .km-meal.on,:root[data-theme="b"] .km-sz.on,:root[data-theme="b"] .kc-tab.on,
 :root[data-theme="b"] .km-parse,:root[data-theme="b"] .km-rec,:root[data-theme="b"] .km-cfa,:root[data-theme="b"] .km-retry,
@@ -1697,8 +1670,8 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 </style>
 <link rel="stylesheet" href="tokens.css?v=equipment-library-r1">
 <link rel="stylesheet" href="shell.css?v=black-gear-r1">
-<link rel="stylesheet" href="flows.css?v=edf-1">
-<link rel="stylesheet" href="nutrition-kit.css?v=water-portion-1">
+<link rel="stylesheet" href="flows.css?v=diary-day-1">
+<link rel="stylesheet" href="nutrition-kit.css?v=diary-day-1">
 <link rel="stylesheet" href="anatomy.css?v=equipment-library-r1">
 <link rel="stylesheet" href="insights.css?v=equipment-library-r1">
 <link rel="stylesheet" href="training-kit.css?v=noarc-4">
@@ -1712,7 +1685,7 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 <link rel="stylesheet" href="features-r10.css?v=22">
 <link rel="stylesheet" href="lattice-loader.css?v=1">
 <link rel="stylesheet" href="fuse-round.css?v=8">
-<link rel="stylesheet" href="nutrition-rows.css?v=15">
+<link rel="stylesheet" href="nutrition-rows.css?v=diary-day-1">
 <link rel="stylesheet" href="backgrounds.css?v=6">
 <link rel="stylesheet" href="measurements.css?v=3">
 <link rel="stylesheet" href="silver-core.css?v=16">
@@ -1725,10 +1698,10 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 <link rel="stylesheet" href="plan-covers.css?v=1">
 <link rel="stylesheet" href="plan-focus.css?v=1">
 <link rel="stylesheet" href="silver-displays.css?v=6">
-<link rel="stylesheet" href="equipment-browser.css?v=1">
+<link rel="stylesheet" href="equipment-browser.css?v=2">
 <script src="silver-weight-display.js?v=3"></script>
-<script src="../equipment/library-data.js?v=1"></script>
-<script src="../equipment/library.js?v=3"></script>
+<script src="../equipment/library-data.js?v=2"></script>
+<script src="../equipment/library.js?v=4"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script><script src="../config.js"></script><script src="../sync-decide.js"></script><script src="../tg-sync.js?v=2"></script>
 </head>
 <body data-redesign-theme="black">
@@ -1814,20 +1787,24 @@ function toast(msg,undo,sub,o){
   if(cd)toastI=setInterval(function(){secs=Math.max(0,secs-1);var ic=el.querySelector(".ticon"),em=el.querySelector(".ttxt em");if(ic)ic.textContent=secs;if(em)em.innerHTML=subTxt();if(!secs)clearInterval(toastI)},1000);
   el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove("on");clearInterval(toastI);undoFn=null},dur);
 }
-function seed(){
-  function hist(vals){return vals.map(function(w,i){return{w:w,t:now-(i+1)*(2+Math.floor(Math.random()*3))*DAY}})}
+function legacyStarters(){
   var step=window.GymMachineLibrary.defaultWeightStep;
   return[
-  {id:1,n:"Бабочка",g:"Грудь",w:45,st:step,s:3,r:10,h:hist([40,40,35]),d:0},
-  {id:2,n:"Жим в тренажёре",g:"Грудь",w:50,st:step,s:3,r:10,h:hist([45,45,40]),d:0},
-  {id:3,n:"Тяга верхнего блока",g:"Спина",w:55,st:step,s:3,r:10,h:hist([52.5,50,47.5]),d:0},
-  {id:4,n:"Гребная тяга",g:"Спина",w:50,st:step,s:3,r:10,h:hist([45]),d:0},
-  {id:5,n:"Жим ногами",g:"Ноги",w:140,st:step,s:4,r:10,h:hist([130,120]),d:0},
-  {id:6,n:"Разгибание ног",g:"Ноги",w:45,st:step,s:3,r:12,h:hist([40]),d:0},
-  {id:7,n:"Сгибание на бицепс",g:"Руки",w:20,st:step,s:3,r:12,h:hist([18,17]),d:0},
-  {id:8,n:"Разгибание на трицепс",g:"Руки",w:25,st:step,s:3,r:12,h:hist([22.5]),d:0},
-  {id:9,n:"Жим на плечи",g:"Плечи",w:30,st:step,s:3,r:10,h:hist([27.5,25]),d:0}
+  {id:1,n:"Бабочка",g:"Грудь",w:45,st:step,s:3,r:10,h:[],d:0},
+  {id:2,n:"Жим в тренажёре",g:"Грудь",w:50,st:step,s:3,r:10,h:[],d:0},
+  {id:3,n:"Тяга верхнего блока",g:"Спина",w:55,st:step,s:3,r:10,h:[],d:0},
+  {id:4,n:"Гребная тяга",g:"Спина",w:50,st:step,s:3,r:10,h:[],d:0},
+  {id:5,n:"Жим ногами",g:"Ноги",w:140,st:step,s:4,r:10,h:[],d:0},
+  {id:6,n:"Разгибание ног",g:"Ноги",w:45,st:step,s:3,r:12,h:[],d:0},
+  {id:7,n:"Сгибание на бицепс",g:"Руки",w:20,st:step,s:3,r:12,h:[],d:0},
+  {id:8,n:"Разгибание на трицепс",g:"Руки",w:25,st:step,s:3,r:12,h:[],d:0},
+  {id:9,n:"Жим на плечи",g:"Плечи",w:30,st:step,s:3,r:10,h:[],d:0}
 ];}
+function seed(){
+  var state={m:[]};
+  window.GymMachineLibrary.addStarters(state);
+  return state.m;
+}
 function seedBW(){
   var base=74,arr=[];
   for(var i=150;i>=0;i-=3)arr.push({t:now-i*DAY,w:Math.round((base+Math.sin(i/14)*1.1+(150-i)*0.012)*10)/10});
@@ -1843,8 +1820,7 @@ var S=null,isNewUser=false;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 /* Новый пользователь: каталог тренажёров без выдуманной истории, без примеров веса и еды.
    Примеры остаются только в предпросмотре Карты экранов (catalog=1). */
-function cleanStart(){return seed().map(function(m){m.h=[];m.d=0;return m})}
-if(!S||!S.m){S={tab:"workout",m:CATALOG_PREVIEW?seed():cleanStart(),bw:CATALOG_PREVIEW?seedBW():[],day:new Date().getDay()===0?6:new Date().getDay()-1,filter:"Все",bwStep:0.5,history:[],food:CATALOG_PREVIEW?seedFood():[],kcalGoal:2200,pGoal:140,fGoal:70,cGoal:250};isNewUser=true}
+if(!S||!S.m){S={tab:"workout",m:seed(),silverStartersVersion:1,bw:CATALOG_PREVIEW?seedBW():[],day:new Date().getDay()===0?6:new Date().getDay()-1,filter:"Грудь",bwStep:0.5,history:[],food:CATALOG_PREVIEW?seedFood():[],kcalGoal:2200,pGoal:140,fGoal:70,cGoal:250};isNewUser=true}
 if(S.onboarded==null)S.onboarded=!isNewUser;
 if(!S.gender)S.gender="";
 if(!S.goalType)S.goalType="lose";
@@ -1909,11 +1885,32 @@ function machineWorkingPhoto(machine){
   return cur.img===undefined?(window.GymMachineLibrary.photosFor(machine,redesignTheme).img||""):cur.img;
 }
 /* редактирование тренажёра со страницы тренажёра: название, группа, квадратное фото (img), заставка в списке (cover) */
+window.gymChooseMachinePhoto=function(id,theme,equipmentId,accept){
+  var m=find(id),lib=window.GymMachineLibrary;
+  if(!m||theme!==redesignTheme)return false;
+  var previous=lib.photoPair(m,theme).photoChoice;
+  if(!lib.choosePhoto(m,theme,equipmentId,accept))return false;
+  var choice=lib.photoPair(m,theme).photoChoice;
+  function refresh(){
+    save();render();
+    if(cur&&cur.id===id){delete cur.img;sheet()}
+  }
+  refresh();
+  toast(accept?"Фото и заставка обновлены":"Предложение скрыто",function(){
+    if(find(id)!==m)return;
+    var pair=lib.photoPair(m,theme);
+    if(pair.photoChoice!==choice)return;
+    if(previous)pair.photoChoice=previous;else delete pair.photoChoice;
+    refresh();
+  },"",{btn:"Отменить"});
+  return true;
+};
 window.gymMachineEdit=function(id,p){
   var m=find(id);if(!m||!p)return false;
+  var previousName=m.n,previousGroup=m.g;
   if(p.n!=null){var nm=String(p.n).replace(/\s+/g," ").trim();if(nm.length<2)return false;m.n=nm.slice(0,40)}
   if(p.g&&GROUPS.indexOf(p.g)>=0)m.g=p.g;
-  if(p.photos)["img","cover","photoTheme","photosShared","otherPhotos"].forEach(function(key){
+  if(p.photos)["img","cover","photoTheme","photosShared","otherPhotos","photoChoice"].forEach(function(key){
     if(p.photos[key]===undefined)delete m[key];else m[key]=p.photos[key];
   });
   if(p.type&&EX_TYPES[p.type]){m.type=p.type;if(p.type==="time"){m.w=0;if(m.r<5)m.r=45}}
@@ -1921,7 +1918,7 @@ window.gymMachineEdit=function(id,p){
   if(p.st!=null&&window.GymMachineLibrary.weightSteps.includes(+p.st))m.st=+p.st;
   if(p.loadMode&&window.GymMachineLibrary.modes[p.loadMode])m.loadMode=p.loadMode;
   if(p.location!==undefined)m.location=String(p.location||"").trim().slice(0,40);
-  S.history.forEach(function(e){if(e.mid===m.id){e.n=m.n;e.g=m.g}});
+  if(m.n!==previousName||m.g!==previousGroup)S.history.forEach(function(e){if(e.mid===m.id){e.n=m.n;e.g=m.g}});
   if(cur&&cur.id===m.id){cur.n=m.n;cur.g=m.g;if(p.photos)delete cur.img;cur.type=exType(m);cur.s=m.s;cur.st=m.st;if(cur.type==="time"){cur.w=0;cur.r=m.r}}
   save();render();if(cur&&cur.id===m.id)sheet();
   return true;
@@ -2049,6 +2046,7 @@ S.plans.forEach(function(plan){
     });
   });
 });
+window.GymMachineLibrary.upgradeStarters(S,legacyStarters());
 window.gymPlans=function(){return JSON.parse(JSON.stringify(S.plans))};
 window.gymPlanFor=function(dayIdx){
   var plan=S.plans.find(function(p){return !p.needsReview&&p.days.includes(dayIdx)});
@@ -2257,10 +2255,10 @@ function achList(){
     {id:"g10",cat:"Прогрессия веса",title:"+10% от старта",desc:"На любом тренажёре",dm:"+10%",pm:function(c){return c+"%"},suf:"%",cur:gain,max:function(){return 10}},
     {id:"g25",cat:"Прогрессия веса",title:"+25% от старта",desc:"На любом тренажёре",dm:"+25%",pm:function(c){return c+"%"},suf:"%",cur:gain,max:function(){return 25}},
     {id:"g50",cat:"Прогрессия веса",title:"+50% от старта",desc:"Серьёзный прогресс на тренажёре",dm:"+50%",pm:function(c){return c+"%"},suf:"%",cur:gain,max:function(){return 50}},
-    {id:"mnew",cat:"Разнообразие",title:"Новый тренажёр",desc:"Добавь первый свой тренажёр",dm:"NEW",pm:val,cur:function(){return S.m.length>9?1:0},max:function(){return 1}},
-    {id:"m5",cat:"Разнообразие",title:"5 разных тренажёров",desc:"Попробуй 5 разных тренажёров",dm:"5",pm:val,cur:function(){return S.m.length},max:function(){return 5}},
+    {id:"mnew",cat:"Разнообразие",title:"Новый тренажёр",desc:"Добавь первый свой тренажёр",dm:"NEW",pm:val,cur:function(){return S.m.some(function(m){return m.origin==="custom"})?1:0},max:function(){return 1}},
+    {id:"m5",cat:"Разнообразие",title:"5 разных тренажёров",desc:"Попробуй 5 разных тренажёров",dm:"5",pm:val,cur:function(){return S.m.filter(mUsed).length},max:function(){return 5}},
     {id:"grp",cat:"Разнообразие",title:"Все группы мышц",desc:"Закрой все "+GROUPS.length+" групп за неделю",dm:GROUPS.length+"/"+GROUPS.length,pm:function(c,m){return c+"/"+m},cur:grpN,max:function(){return GROUPS.length}},
-    {id:"m10",cat:"Разнообразие",title:"10-й тренажёр",desc:"Добавь 10-й тренажёр в список",dm:"10",pm:val,cur:function(){return S.m.length},max:function(){return 10}},
+    {id:"m10",cat:"Разнообразие",title:"10-й тренажёр",desc:"Добавь 10-й тренажёр в список",dm:"10",pm:val,cur:function(){return S.m.filter(function(m){return !m.starter||mUsed(m)}).length},max:function(){return 10}},
     {id:"goal",cat:"Вес тела и КБЖУ",title:"Цель по весу",desc:"Достигни заданной цели по весу",dm:"ЦЕЛЬ",hide:function(){return S.goalWeight==null||!S.bw.length},
       pm:function(c){return f(Math.round(c*10)/10)},txt:function(c,m){return f(Math.round(c*10)/10)+" из "+f(Math.round(m*10)/10)+" кг"},
       cur:function(){var start=S.bw[0].w,curW=S.bw[S.bw.length-1].w,total=Math.abs(S.goalWeight-start);if(total<0.1)return 1;return Math.min(Math.abs(curW-start),total)},
@@ -2944,13 +2942,12 @@ function kbDelete(id){
 }
 function kbDropUndo(seq){var n=kbUndo.length;kbUndo=kbUndo.filter(function(u){return u.seq!==seq});if(kbUndo.length!==n)kbPaintUndo()}
 function kbRestore(){var u=kbUndo.pop();if(!u)return;S.food.splice(Math.min(u.i,S.food.length),0,u.e);save();render()}
-function kbPaintUndo(){var el=document.getElementById("kbundo");if(el)el.outerHTML=kbUndoHtml(el.getAttribute("data-mode"))}
-function kbUndoHtml(mode){
-  var u=kbUndo[kbUndo.length-1];mode=mode||"main";
-  if(!u)return '<div id="kbundo" data-mode="'+mode+'" hidden></div>';
-  if(mode==="past")return '<div id="kbundo" data-mode="past" class="kn-undo past" role="status"><span class="kn-undot">Удалено: '+esc(u.e.name)+(kbUndo.length>1?' <em>· ещё '+(kbUndo.length-1)+'</em>':'')+'</span><button data-a="kbundo">Вернуть</button></div>';
+function kbPaintUndo(){var el=document.getElementById("kbundo");if(el)el.outerHTML=kbUndoHtml()}
+function kbUndoHtml(){
+  var u=kbUndo[kbUndo.length-1];
+  if(!u)return '<div id="kbundo" hidden></div>';
   var el=Math.min(5000,Date.now()-u.at);
-  return '<div id="kbundo" data-mode="main" class="kn-undo" role="status">'
+  return '<div id="kbundo" class="kn-undo" role="status">'
     +'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="kn-undoic"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg>'
     +'<span class="kn-undot"><b>'+esc(u.e.name)+'</b><em>удалено из '+MEAL_FROM[u.meal]+(kbUndo.length>1?' · ещё '+(kbUndo.length-1)+' можно вернуть':'')+'</em></span>'
     +'<button data-a="kbundo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>Вернуть</button>'
@@ -3056,7 +3053,7 @@ var KI={
 function kic(n,sz,sw,extra){return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(extra||'')+'>'+KI[n]+'</svg>'}
 function kbStrip(mode){
   var tk=kbToday(),has={},first=!S.food.length;S.food.forEach(function(e){has[dateKey(e.t)]=1});
-  return '<div class="wdays'+(mode==="past"?' kpst':'')+'">'+WEEK_T.map(function(t,i){
+  return '<div class="wdays">'+WEEK_T.map(function(t,i){
     var k=dateKey(t),isT=k===tk,fut=t>Date.now()&&!isT,sel=k===kbjuSel,dis=fut||(first&&!isT);
     var cls="wday"+(sel?" on":"")+(fut?" fut":"")+(first&&!isT&&!fut?" dis":"")+(!sel&&isT?" tdy":"")+(mode==="main"&&!dis&&!isT?" lk":"");
     var lbl=DAYS[i]+" "+DAY_NUM[i]+" "+MON_GEN[new Date(t).getMonth()]+(isT?", сегодня":fut?", ещё не наступил":(first?", нет записей":""))+(sel&&!isT?", выбран":"");
@@ -3088,13 +3085,13 @@ function kbArc(k,goal,muted){
     +(pct>0?'<path d="M 24 158 A 126 126 0 0 1 276 158" fill="none" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="'+pct.toFixed(1)+' 100" style="stroke:'+(over?'var(--warn)':'var(--acc)')+'"></path>':'')
     +'</svg><div class="kn-arcmid"><div class="kn-arcnum'+(muted?' mu':'')+'">'+thous(k)+'</div><div class="kn-arcsub">из '+thous(goal)+' ккал</div></div></div>';
 }
-function kbEditor(e,past){
+function kbEditor(e){
   var b=kbBase(e),g=numv(e.g)||b.g,g0=b.g,max=Math.max(200,Math.ceil(g0*2.5/50)*50);if(g>max)max=Math.ceil(g/50)*50;
-  var step=past?5:(max>600?10:5),pct=Math.min(100,g/max*100).toFixed(1),bp=Math.min(88,Math.max(12,g0/max*100)).toFixed(1);
-  return '<div class="kn-ed'+(past?' past':'')+'" data-ed="'+e.id+'"><div class="kn-edh"><span>Вес порции</span><label class="kn-edf"><input data-k="kbgin" data-id="'+e.id+'" value="'+g+'" inputmode="numeric" aria-label="'+esc(e.name)+', граммы"><span>г</span></label></div>'
+  var step=max>600?10:5,pct=Math.min(100,g/max*100).toFixed(1),bp=Math.min(88,Math.max(12,g0/max*100)).toFixed(1);
+  return '<div class="kn-ed" data-ed="'+e.id+'"><div class="kn-edh"><span>Вес порции</span><label class="kn-edf"><input data-k="kbgin" data-id="'+e.id+'" value="'+g+'" inputmode="numeric" aria-label="'+esc(e.name)+', граммы"><span>г</span></label></div>'
     +'<input class="gscale" type="range" min="0" max="'+max+'" step="'+step+'" value="'+g+'" data-k="kbrange" data-id="'+e.id+'" aria-label="'+esc(e.name)+', граммы" style="--p:'+pct+'%">'
-    +(past?'':'<div class="kn-edsc"><span style="left:0">0</span><span class="b" style="left:'+bp+'%">было '+g0+'</span><span style="right:0">'+max+'</span></div>')
-    +'<div class="kn-edb">'+(past?'':'<button class="kn-eddel" data-a="kbdel" data-v="'+e.id+'">Удалить</button>')+'<button class="kn-edok" data-a="kbsel" data-v="'+e.id+'">Готово</button></div></div>';
+    +'<div class="kn-edsc"><span style="left:0">0</span><span class="b" style="left:'+bp+'%">было '+g0+'</span><span style="right:0">'+max+'</span></div>'
+    +'<div class="kn-edb"><button class="kn-eddel" data-a="kbdel" data-v="'+e.id+'">Удалить</button><button class="kn-edok" data-a="kbsel" data-v="'+e.id+'">Готово</button></div></div>';
 }
 function kbRowSub(e){return 'Б '+Math.round(numv(e.p))+' · У '+Math.round(numv(e.c))+' · Ж '+Math.round(numv(e.f))}
 var KB_MI={p:KI.dumb,
@@ -3130,20 +3127,20 @@ function kbKcalNum(k){
   W=Math.round(W*10)/10;H=Math.round(H*10)/10;f=Math.round(f*10)/10;
   return '<svg class="kn-kc" width="'+W+'" height="'+H+'" style="height:'+H+'px" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="'+t+' ккал"><text x="'+(W/2)+'" y="'+H+'" text-anchor="middle" font-size="'+f+'" textLength="'+W+'" lengthAdjust="spacingAndGlyphs">'+t+'</text></svg>';
 }
-function kbRow(e,past){
+function kbRow(e){
   var o=kbSel===e.id,fv=!!kbEntryFav(e),nm=esc(e.name),g=Math.round(numv(e.g));
   return '<div class="kn-row'+(kbFuse["del:"+e.id]?' fz-del':'')+'" id="kn-row-'+e.id+'" data-live="1"><button class="kn-rowb" data-a="kbsel" data-v="'+e.id+'" aria-expanded="'+o+'" aria-label="Изменить: '+nm+'">'
     +'<span class="kn-rowi"><span class="n">'+nm+'</span><span class="s">'+(g?g+' г · ':'')+timeLabel(e.t)+'</span></span>'
     +(e.q?'<span class="kn-mcs s q">ждёт отправки · учтено в итогах дня</span>':'<span class="kn-mcs'+(Math.max(numv(e.p),numv(e.c),numv(e.f))>=99.5?' wide':'')+'">'+kbMacChip("p","Белки",e.p)+kbMacChip("c","Углеводы",e.c)+kbMacChip("f","Жиры",e.f)+'</span>')
     +'<span class="kn-rowk">'+kbKcalNum(numv(e.kcal))+'<small>ккал</small></span></button>'
     +'<span class="kn-rowacts">'+kbFzBtn("fav",e,kic("star",17,2),(fv?'Убрать из избранного: ':'В избранное: ')+e.name,fv)
-    +(past?'':'<button class="kb-ic kn-rowedit" data-a="kbsel" data-v="'+e.id+'" aria-label="Изменить: '+nm+'">'+kic("pen",17,2)+'</button>')
+    +'<button class="kb-ic kn-rowedit" data-a="kbsel" data-v="'+e.id+'" aria-label="Изменить: '+nm+'">'+kic("pen",17,2)+'</button>'
     +kbFzBtn("del",e,kic("trash",17,2),'Удалить: '+e.name,false)+'</span></div>'
-    +(o?kbEditor(e,past):'');
+    +(o?kbEditor(e):'');
 }
 function kbFzEl(key){var p=key.split(":"),row=document.getElementById("kn-row-"+p[1]);return row?row.querySelector('.kb-fz[data-k="'+p[0]+'"]'):null}
 /* избранное внизу экрана — обновить на месте, без перерисовки всей страницы (иначе оборвётся анимация кнопки) */
-function kbPaintFavs(){var el=document.querySelector(".kn-favs");if(!el||S.tab!=="kbju"||kbjuSel!==kbToday()||!S.food.length)return;
+function kbPaintFavs(){var el=document.querySelector(".kn-favs");if(!el||S.tab!=="kbju"||!S.food.length)return;
   var tmp=document.createElement("div");tmp.innerHTML=kbMainHtml();var nw=tmp.querySelector(".kn-favs");if(nw)el.innerHTML=nw.innerHTML}
 function kbFzArm(key){
   if(kbFuse[key])return;var p=key.split(":"),kind=p[0],id=+p[1],e=kbFind(id);if(!e)return;
@@ -3175,7 +3172,7 @@ function kbMealsFor(key,past){
     if(past&&!list.length)return "";
     var h='<div class="kn-meal"><div class="kn-mealh" id="kn-mh-'+mi+'" data-live="1"><div class="kn-mealt"><span>'+m+'</span><em>'+thous(sum)+' ккал'+(list.length?' · '+Math.round(TT.p)+' г белка':'')+'</em></div>'+kbMealIc(m)+'';
     h+='</div>';
-    h+=list.map(function(e){return kbRow(e,past)}).join("");
+    h+=list.map(function(e){return kbRow(e)}).join("");
     if(!past&&!list.length){var y=mealItems(keyShift(key,-1),m);
       if(y.length){var yk=kbTotals(y).k;h+='<button class="kn-repeat" data-a="kbrepeat" data-v="'+m+'">'+kic("repeat",20,2)+'<span><b>Повторить вчерашний</b><em>'+esc(y.map(function(e){return e.name}).join(" + "))+' · '+thous(yk)+' ккал</em></span></button>'}}
     return h+'</div>';
@@ -3207,18 +3204,18 @@ function kbInsightsCard(){
     +'<p class="kn-txt">'+txt+'</p></button>';
 }
 function kbMainHtml(){
-  var key=kbjuSel,tk=kbToday(),items=dayItems(key),T=kbTotals(items),G=kbGoalFor(key),st=kbStreak(),NOW=mealForNow();
+  var key=kbjuSel,past=key!==kbToday(),items=dayItems(key),T=kbTotals(items),G=kbGoalFor(key),st=kbStreak(),NOW=mealForNow();
   var pill=st>0?'<button class="kn-streak" data-a="kbopen" data-v="kbInsights" aria-label="Серия: '+st+' '+plural(st,"день","дня","дней")+' подряд с записями еды">'+kic("flame",16,2)+'<span class="kn-n">'+st+'</span> дн. подряд</button>':'';
   var h='<div class="kn">'+header().replace(/<\/div>$/,pill+'</div>')+kbStrip("main")+kbNetBanner();
   var rk=Math.round(G.k-T.k),rp=Math.max(0,Math.round(G.p-T.p)),over=rk<0;
   function mt(v,g,n){return '<div class="kn-mt"><div class="v"><b>'+Math.round(v)+'г</b> / '+g+'г</div><div class="bar"><i style="width:'+Math.min(100,g?v/g*100:0).toFixed(0)+'%"></i></div><div class="l">'+n+'</div></div>'}
-  h+='<section class="kn-card kn-today" id="kn-today" data-live="1" aria-label="Прогресс дня"><div class="kn-th"><div class="kn-thl"><h2>Сегодня</h2>'
+  h+='<section class="kn-card kn-today" id="kn-today" data-live="1" aria-label="Прогресс дня"><div class="kn-th"><div class="kn-thl"><h2>'+(past?'Итог дня':'Сегодня')+'</h2>'
     +(G.delta?'<div class="kn-daychip">'+kic(G.train?"dumb":"moon",14,2.2)+(G.train?'День тренировки · +150 ккал':'День отдыха · −100 ккал')+'</div>':'')
     +'</div><button class="kn-goalbtn" data-a="kbopen" data-v="kbGoals" aria-label="Изменить дневную цель">'+kic("pen",16,2)+'Цель</button></div>'
     +kbArc(Math.round(T.k),G.k)
     +'<div class="kn-mts">'+mt(T.p,G.p,"Белки")+mt(T.c,G.c,"Углеводы")+mt(T.f,G.f,"Жиры")+'</div>'
     +'<div class="kn-rem"><span class="l">'+(over?'Перебор':'Осталось')+'</span><span class="n" style="color:'+(over?'var(--warn)':'var(--acc)')+'">'+thous(Math.abs(rk))+'</span><span class="u">ккал</span><i></i><span class="n a2">'+rp+'</span><span class="u">г белка</span></div>'
-    +(rp<=20?'<div class="kn-pdone">Белок на сегодня закрыт</div>':'')+'</section>';
+    +(!past&&rp<=20?'<div class="kn-pdone">Белок на сегодня закрыт</div>':'')+'</section>';
   h+='<section class="kn-add" aria-label="Добавить еду"><button class="kn-cam" data-a="kbopen" data-v="kbCamera" aria-label="Сфотографировать еду или штрихкод">'+kic("cam",40,1.9)+'</button>'
     +'<div class="kn-camcap">Сфотографируй блюдо или штрихкод — посчитаем КБЖУ</div>'
     +'<div class="kn-tiles"><button data-a="kbopen" data-v="kbFav">'+kic("star",22,1.9)+'Избранное</button><button data-a="kbopen" data-v="kbManual">'+kic("pen",22,1.9)+'Вручную</button></div>';
@@ -3226,11 +3223,13 @@ function kbMainHtml(){
     h+='<div class="kn-mic" id="kn-mic" data-live="1">'+mic.map(function(x){var v=Math.round(x[1]*10)/10;return '<div><div class="h"><span>'+x[0]+'</span><b>'+(x[2]<10?kbFmt1(v):Math.round(v))+'/'+x[2]+'</b></div><div class="bar"><i style="width:'+Math.min(100,x[1]/x[2]*100).toFixed(0)+'%"></i></div></div>'}).join("")+'</div>'}
   h+='</section>';
   h+='<section class="kn-meals" aria-label="Приёмы пищи">';
-  if(rp>20)h+='<div class="kn-tip"><div><span class="t">Добери белок</span><b>'+esc(KB_TIP.name)+'</b><em>+'+KB_TIP.p+' г белка · '+KB_TIP.kcal+' ккал → '+MEAL_IN[NOW]+'</em></div>'
+  if(!past&&rp>20)h+='<div class="kn-tip"><div><span class="t">Добери белок</span><b>'+esc(KB_TIP.name)+'</b><em>+'+KB_TIP.p+' г белка · '+KB_TIP.kcal+' ккал → '+MEAL_IN[NOW]+'</em></div>'
     +'<button type="button" class="sl-tactile-button" data-a="kbtip" aria-label="Добавить творог">'+kic("plus",20,2.4)
     +silverTactileFace("protein-tip",true)+'</button></div>';
   h+='<div class="kn-sech"><h2>Приёмы пищи</h2><span id="kn-cnt" data-live="1">'+T.n+' '+plural(T.n,"запись","записи","записей")+' · '+thous(T.k)+' ккал</span></div>';
-  h+=kbUndoHtml("main")+kbMealsFor(key,false)+'</section>';
+  h+=kbUndoHtml()+kbMealsFor(key,past);
+  if(past&&!items.length)h+='<div class="kn-favempty">В этот день записей нет.</div>';
+  h+='</section>';
   var ff=kbFavFilter||NOW,favs=kbFavAll().filter(function(f){return (f.when||[]).indexOf(ff)>=0}).slice(0,3);
   h+='<section class="kn-favs" aria-label="Мои блюда"><div class="kn-favh"><h3>Избранное</h3><span><button class="kn-ffbtn'+(kbMenuOpen?' on':'')+'" data-a="kbmenu" aria-haspopup="menu" aria-expanded="'+kbMenuOpen+'" aria-label="Показать избранное для: '+ff+'">'+ff+kic("chev",12,2.6)+'</button><button class="kn-all" data-a="kbopen" data-v="kbFav">Все ›</button></span>'
     +(kbMenuOpen?'<div class="kn-menu" role="menu" aria-label="Какие избранные показать">'+MEALS.map(function(m){var on=m===ff;return '<button role="menuitemradio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="kbff" data-v="'+m+'"><span>'+m+'</span>'+(on?kic("check",16,2.6):'')+'</button>'}).join("")+'</div>':'')
@@ -3264,31 +3263,29 @@ function kbEmptyHtml(){
   h+='<section class="kn-wmini" aria-label="Вода"><div><b>Вода</b><span>'+kbLiters(w)+' из 2 л</span></div>'+(w?'<button class="m" data-a="kbw" data-v="-1" aria-label="Убрать стакан">−</button>':'')+'<button data-a="kbw" data-v="1">+ Стакан 250 мл</button></section>';
   return h+'</div>';
 }
-function kbPastHtml(key){
-  var d=new Date(keyTime(key)),wi=(d.getDay()+6)%7,items=dayItems(key),T=kbTotals(items),G=kbGoalFor(key),tk=kbToday();
-  var h='<div class="kn"><div class="kn-pasth"><div><span>Прошлый день</span><b>'+WD_FULL[wi]+', '+d.getDate()+' '+MON_GEN[d.getMonth()]+'</b></div><button class="kn-todaybtn" data-a="kday" data-v="'+tk+'">'+kic("back",16,2.4)+'Сегодня</button></div>'+kbStrip("past");
-  var tot=Math.round(T.k),diff=tot-G.k,pc=G.k?Math.abs(diff)/G.k*100:0;
-  var verdict=!items.length?'нет записей':diff===0?'ровно в цель':(diff>0?'+':'−')+thous(Math.abs(diff))+' ккал'+(pc<=5?' · в пределах 5%':'');
-  var tone=!items.length?'mu':pc<=5?(diff>0?'w':'a'):(diff>0?'w':'o');
-  var fill=G.k?Math.min(100,tot/G.k*100):0,overP=diff>0?Math.min(100,G.k/tot*100):100;
-  h+='<section class="kn-card kn-sum" id="kn-sum" data-live="1" aria-label="Итог дня"><div class="kn-cardh c"><h2>Итог дня</h2><span class="kn-type">'+(kbIsTrain(key)?'День тренировки':'День отдыха')+'</span></div>'
-    +'<div class="kn-sumr"><div><span class="kn-sumn">'+thous(tot)+'</span><span class="kn-sums">из '+thous(G.k)+' ккал</span></div><span class="kn-verd '+tone+'">'+verdict+'</span></div>'
-    +'<div class="kn-bbar"><i style="width:'+fill.toFixed(1)+'%;background:'+(diff>0?'linear-gradient(90deg,var(--acc) 0 '+overP.toFixed(1)+'%,var(--warn) '+overP.toFixed(1)+'% 100%)':'var(--acc)')+'"></i></div>'
-    +'<div class="kn-summ"><div>Белки<br><b>'+Math.round(T.p)+'</b> / '+G.p+' г</div><div>Углеводы<br><b>'+Math.round(T.c)+'</b> / '+G.c+' г</div><div>Жиры<br><b>'+Math.round(T.f)+'</b> / '+G.f+' г</div></div></section>';
-  h+='<section class="kn-meals past" aria-label="Приёмы пищи"><div class="kn-sech"><h2>Приёмы пищи</h2><span id="kn-cnt" data-live="1">'+T.n+' '+plural(T.n,"запись","записи","записей")+'</span></div>'
-    +kbMealsFor(key,true)+(items.length?'':'<div class="kn-favempty">В этот день записей нет.</div>')+kbUndoHtml("past")
-    +'<button class="kn-addday" data-a="kbaddday">'+kic("plus",18,2.2)+'Добавить в '+DAYS[wi].toLowerCase()+', '+d.getDate()+' '+MON_GEN[d.getMonth()]+'</button>'
-    +'<p class="kn-foot">Записи прошлых дней можно менять — итоги недели пересчитаются.</p></section>';
-  return h+'</div>';
+/* Дата дневника хранится в том же местном формате, что и еда и вода.
+   В старых сохранениях был только экран nutrition-past без конкретной даты. */
+function kbSelectedDay(key){
+  var today=kbToday();
+  if(typeof key!=="string"||!/^\d{4}-\d{1,2}-\d{1,2}$/.test(key))return today;
+  var time=keyTime(key);
+  return dateKey(time)===key&&time<keyTime(today)?key:today;
 }
 function viewKbju(){
-  var tk=kbToday();if(!kbjuSel||keyTime(kbjuSel,"00:00")>Date.now())kbjuSel=tk;
-  document.getElementById("appcontent").innerHTML=kbjuSel!==tk?kbPastHtml(kbjuSel):(!S.food.length?kbEmptyHtml():kbMainHtml());
+  kbjuSel=kbSelectedDay(kbjuSel);
+  kbTargetDay=kbjuSel===kbToday()?null:kbjuSel;
+  // Два разных прошлых дня имеют один маршрут. Запоминаем смену даты сразу.
+  if(!CATALOG_PREVIEW&&(S.redesignNutritionDay||null)!==kbTargetDay){
+    S.redesignNutritionDay=kbTargetDay;
+    S.redesignLastView=catalogCurrentView();
+    save();
+  }
+  document.getElementById("appcontent").innerHTML=!kbTargetDay&&!S.food.length?kbEmptyHtml():kbMainHtml();
 }
 /* живое обновление при перетаскивании ползунка / вводе граммов (без перерисовки редактора) */
 function kbLive(id,g,src){
   var e=kbFind(id);if(!e)return;kbSetPortion(e,g);save();
-  var tmp=document.createElement("div");tmp.innerHTML=kbjuSel!==kbToday()?kbPastHtml(kbjuSel):kbMainHtml();
+  var tmp=document.createElement("div");tmp.innerHTML=kbMainHtml();
   tmp.querySelectorAll("[data-live]").forEach(function(n){var o=document.getElementById(n.id);if(o&&o.outerHTML!==n.outerHTML)o.outerHTML=n.outerHTML});
   var ed=document.querySelector('[data-ed="'+id+'"]');if(!ed)return;
   var nw=tmp.querySelector('[data-ed="'+id+'"]'),rg=ed.querySelector(".gscale"),nrg=nw&&nw.querySelector(".gscale"),inp=ed.querySelector("input[data-k=kbgin]");
@@ -4755,7 +4752,6 @@ function scrollSnap(root){
 }
 function scrollRestore(root,snap){if(!root||!snap||!snap.length)return;function go(){snap.forEach(function(x){var n=x[0]===":root"?root:root.querySelector(x[0]);if(n){if(n.scrollTop!==x[1])n.scrollTop=x[1];if(n.scrollLeft!==x[2])n.scrollLeft=x[2]}})}go();requestAnimationFrame(function(){go();requestAnimationFrame(go)});setTimeout(go,60);setTimeout(go,220)}
 function render(){
-  var abg=document.getElementById("appbg");if(abg)abg.classList.toggle("kpast",S.tab==="kbju"&&!!kbjuSel&&kbjuSel!==kbToday());
   var appEl=document.getElementById("app");if(appEl)appEl.classList.toggle("kbsec",S.tab==="kbju");
   var switchedTab=lastRenderTab!==null&&lastRenderTab!==S.tab,dir=0;
   if(switchedTab){
@@ -4827,7 +4823,7 @@ function boxes(extra){
     +'<div class="box'+(extra?' cm':'')+'"><em>Подходы</em><div class="ctl">'+machineStepButton("ds",-1,"Меньше подходов","mini",extra)+'<b>'+cur.s+'</b>'+machineStepButton("ds",1,"Больше подходов","mini",extra)+'</div></div>'
     +'<div class="box'+(extra?' cm':'')+'"><em>Повторы</em><div class="ctl">'+machineStepButton("dr",-1,"Меньше повторов","mini",extra)+'<b>'+cur.r+'</b>'+machineStepButton("dr",1,"Больше повторов","mini",extra)+'</div></div></div>';
 }
-var ADD_SUGG=["Жим в тренажёре","Тяга верхнего блока","Разгибание ног"];
+var ADD_SUGG=["Жим от груди под наклоном","Вертикальная тяга","Разгибание ног"];
 function sheet(){
   var el=document.getElementById("sheet"),ov=document.getElementById("ov");
   var same=ov&&ov.classList.contains("on")&&el.dataset.cid===String(cur.id);
@@ -4845,7 +4841,7 @@ function sheetRender(){
     h+='<label class="addphoto">'+(cur.img?'<img class="apimg" alt="" src="'+cur.img+'">':'')+'<input type="file" id="pf" accept="image/*" hidden><span class="apic">'+SVG_CAM(24)+'</span><b>'+(cur.img?'Заменить фото':'Добавить фото тренажёра')+'</b><em>необязательно · поможет найти в зале</em></label>';
     h+='<span class="addlbl">Тип</span><div class="addsugg extypes" role="group" aria-label="Тип упражнения">'+Object.keys(EX_TYPES).map(function(t){return '<button class="catchip'+((cur.type||"machine")===t?' on':'')+'" data-a="extype" data-v="'+t+'" aria-pressed="'+((cur.type||"machine")===t)+'">'+EX_TYPES[t]+'</button>'}).join('')+'</div>';
     if(!customMachineFinish)h+='<button type="button" class="addlbl addcat-toggle" data-library-open><span>Выбрать из каталога</span><em>'+window.GymMachineLibrary.equipment().length+' типов оборудования</em></button>';
-    h+='<label class="addname"><span>Название</span><input id="nn" class="'+(ok?'ok':'')+'" value="'+esc(cur.n)+'" maxlength="40" placeholder="Например, Жим в тренажёре" autocomplete="off"></label>';
+    h+='<label class="addname"><span>Название</span><input id="nn" class="'+(ok?'ok':'')+'" value="'+esc(cur.n)+'" maxlength="40" placeholder="Например, Вертикальная тяга" autocomplete="off"></label>';
     h+='<div class="addsugg">'+ADD_SUGG.map(function(t){return '<button data-a="sugg" data-v="'+esc(t)+'">'+esc(t)+'</button>'}).join("")+'</div>';
     h+='<span class="addlbl">Группа мышц</span><div class="addgrp" role="group" aria-label="Группа мышц">'+GROUPS.map(function(g){
       return '<button class="grpbtn'+(cur.g===g?' on':'')+'" data-a="grp" data-v="'+g+'" aria-pressed="'+(cur.g===g)+'">'+muscleIcon(g,false)+'<span>'+g+'</span></button>'}).join("")+'</div>';
@@ -5050,8 +5046,7 @@ document.addEventListener("click",function(e){
   else if(a==="kweekgo"){close();kbjuSel=v;kbSel=null;kbMenuOpen=false;render();var ap3=document.getElementById("app");if(ap3)ap3.scrollTop=0}
   else if(a==="kday"){kbjuSel=v;kbSel=null;kbMenuOpen=false;render();var ap2=document.getElementById("app");if(ap2)ap2.scrollTop=0}
   else if(a==="kbopen"){kbTargetDay=kbjuSel&&kbjuSel!==kbToday()?kbjuSel:null;kbTargetMeal=null;openScreen(v)}
-  else if(a==="kbaddday"){kbTargetDay=kbjuSel;kbTargetMeal=null;openScreen("kbManual")}
-  else if(a==="kbfavsaved"){kbFavFocus=v;kbTargetDay=null;openScreen("kbFavSaved")}
+  else if(a==="kbfavsaved"){kbFavFocus=v;openScreen("kbFavSaved")}
   else if(a==="kbsel"){var se=+v;kbSel=kbSel===se?null:se;render()}
   else if(a==="kbdel"){kbDelete(+v)}
   else if(a==="kbfz"){kbFzArm(v)}
@@ -5061,7 +5056,7 @@ document.addEventListener("click",function(e){
   else if(a==="kbtip"){
     if(t.disabled)return;
     var feedback=window.gymSilverTactileFeedback?.(t),tm=mealForNow();
-    kbAddedToast(addEntries([KB_TIP],tm,kbToday(),"tip"),tm,KB_TIP.name);buzz();
+    kbAddedToast(addEntries([KB_TIP],tm,kbjuSel,"tip"),tm,KB_TIP.name);buzz();
     if(!feedback){render();return}
     // The suggestion can disappear after adding the portion. Let the face finish first.
     t.disabled=true;
@@ -5274,7 +5269,8 @@ function catalogShow(view){
   if(view==="history-workout")histF="w";
   if(view==="history-weight")histF="b";
   if(view==="history-food")histF="f";
-  if(view==="nutrition-past")kbjuSel=keyShift(kbToday(),-1);
+  if(CATALOG_PREVIEW&&view==="nutrition-past")kbjuSel=keyShift(kbToday(),-1);
+  else if(!CATALOG_PREVIEW&&S.tab==="kbju"&&view!=="nutrition"&&view!=="nutrition-empty")kbjuSel=S.redesignNutritionDay;
   lastRenderTab=null;render();
   /* Просмотр конкретного тренажёра в списке: фильтр его группы и прокрутка к плитке. */
   var previewMachine=REDESIGN_QUERY.get("machine");
@@ -5287,7 +5283,7 @@ function catalogShow(view){
     var wantedMachine=REDESIGN_QUERY.get("machine");
     /* после перезагрузки — тот же тренажёр, на котором был человек (раньше открывался «Жим ногами» из примеров каталога) */
     var selectedMachine=(wantedMachine&&S.m.filter(function(m){return m.n===wantedMachine;})[0])
-      ||(!CATALOG_PREVIEW?(S.redesignLastMachine!=null?find(S.redesignLastMachine):null):(S.m.filter(function(m){return m.n==="Жим ногами";})[0]||S.m[0]));
+      ||(!CATALOG_PREVIEW?(S.redesignLastMachine!=null?find(S.redesignLastMachine):null):(S.m.filter(function(m){return m.catalogId==="exercise:leg-press";})[0]||S.m[0]));
     if(selectedMachine){open(selectedMachine.id);if(view==="record"){cur.ok=true;sheet();}}
   }else if(view==="machine-new")open(0);
   else if(view==="weight-log"){
@@ -5449,8 +5445,11 @@ window.GymRedesignCatalog=Object.freeze({
     return JSON.parse(JSON.stringify({days:days,goalK:kbR50(sum/days.length)}));
   },
   nutritionData:function(){
-    var day=kbToday(),d=new Date(keyTime(day)),T=kbTotals(dayItems(day));
-    return JSON.parse(JSON.stringify({day:day,date:WD_FULL[(d.getDay()+6)%7]+', '+d.getDate()+' '+MON_GEN[d.getMonth()],goal:kbGoalFor(day),totals:T,water:kbWaterGet(day),liters:kbLiters(kbWaterGet(day)),week:kbWeek()}));
+    var today=kbToday(),day=kbjuSel||today,d=new Date(keyTime(day)),water=kbWaterGet(day);
+    return {day:day,today:today,past:day!==today,
+      date:WD_FULL[(d.getDay()+6)%7]+', '+d.getDate()+' '+MON_GEN[d.getMonth()],
+      goal:kbGoalFor(day),totals:kbTotals(dayItems(day)),water:water,liters:kbLiters(water),
+      week:WEEK_T.some(function(t){return dateKey(t)===day})?kbWeek():null};
   },
   lastDownload:function(){return redesignLastDownload?Object.assign({},redesignLastDownload):null;}
 });
@@ -5497,29 +5496,30 @@ try{
 /* Тумблер «Неделя / Месяц» (White): нажатие на саму дорожку переключает на другой вариант */
 document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classList||!sg.classList.contains("seg"))return;var off=sg.querySelector("button:not(.on)");if(off)off.click()});
 </script>
-<script src="../equipment/store.js?v=equipment-library-r2"></script>
-<script src="presentation.js?v=equipment-library-r2"></script>
+<script src="../equipment/store.js?v=equipment-library-r3"></script>
+<script src="presentation.js?v=equipment-library-r3"></script>
 <script src="anatomy.js?v=equipment-library-r1"></script>
 <script src="insights.js?v=equipment-library-r1"></script>
 <script src="nutrition-kit.js?v=water-portion-1"></script>
 <script src="training-kit.js?v=noarc-1"></script>
-<script src="nutrition-presentation.js?v=water-portion-2"></script>
-<script src="training-presentation.js?v=library-12"></script>
-<script src="workout-presentation.js?v=library-13"></script>
+<script src="nutrition-presentation.js?v=diary-day-1"></script>
+<script src="equipment-offer.js?v=1"></script>
+<script src="training-presentation.js?v=library-14"></script>
+<script src="workout-presentation.js?v=library-15"></script>
 <script src="lattice-loader.js?v=1"></script>
 <script src="img-pack.js?v=3"></script>
 <script src="paths-bg.js?v=3"></script>
-<script src="plans-whatsnew.js?v=30"></script>
+<script src="plans-whatsnew.js?v=32"></script>
 <script src="gestures.js?v=6"></script>
 <script src="controls-r7.js?v=equipment-library-r1"></script>
 <script src="weight-stats-r7.js?v=weight-reference-r1"></script>
 <script src="avatar-r8.js?v=equipment-library-r1"></script>
-<script src="../equipment/runtime.js?v=equipment-library-r2"></script>
+<script src="../equipment/runtime.js?v=equipment-library-r3"></script>
 <script src="food-ai.js?v=1"></script>
 <script src="silver-motion.js?v=18"></script>
 <script src="silver-icons.js?v=5"></script>
 <script src="silver-weight.js?v=4"></script>
 <script src="silver-nutrition.js?v=3"></script>
-<script src="equipment-browser.js?v=5"></script>
+<script src="equipment-browser.js?v=6"></script>
 </body>
 </html>

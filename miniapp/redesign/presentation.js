@@ -25,7 +25,7 @@ function present(){
   const reference=window.GymMachineLibrary.equipmentFor(record)?.id||'';
   const key=store?.ownKey(reference,'detail',theme);
   const photo=image(key?store.resolve(key):placeholder(),'rd-equipment');photo.dataset.equipmentRef=reference;
-  el.replaceChildren(photo);hero.classList.add('rd-equipment-frame');
+  hero.replaceChildren(photo);hero.classList.add('rd-equipment-frame');
  }
  // Explicit catalog references only. Personal uploads never enter this binding.
  shell.querySelectorAll('img.rd-equipment').forEach(el=>{

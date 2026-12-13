@@ -11,8 +11,13 @@
   let box = null, panel = null, tab = 'catalog', query = '', group = 'Все', chosen = null, draft = null, trigger = null;
   let screen = null, wasInert = false;
   function picture(equipment) {
+    if (equipment.photo) return new URL(equipment.photo, base).href;
     const key = window.GymEquipment?.ownKey(equipment.id, 'overview', theme());
     return key ? window.GymEquipment.resolve(key) : new URL('equipment/illustrations/' + equipment.slug + '-' + theme() + '.svg?v=2', base).href;
+  }
+  function exerciseWord(n) {
+    return n % 10 === 1 && n % 100 !== 11 ? 'упражнение'
+      : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? 'упражнения' : 'упражнений';
   }
   function source(machine, all) { return library.sourceFor(machine, all); }
   function close() {
@@ -81,11 +86,11 @@
     const state = snapshot();
     if (tab === 'catalog') {
       const matches = library.search(query, group);
-      host.innerHTML = '<p class="eq-count">' + matches.length + ' из ' + totalEquipment + ' типов оборудования · ' + totalExercises + ' упражнений</p>'
+      host.innerHTML = '<p class="eq-count">' + matches.length + ' из ' + totalEquipment + ' типов оборудования · ' + totalExercises + ' ' + exerciseWord(totalExercises) + '</p>'
         + matches.map(equipment => {
           const count = state.m.filter(machine => library.equipmentFor(machine)?.id === equipment.id).length;
           return '<button type="button" class="eq-catalog-row" data-e="equipment" data-id="' + equipment.id + '">'
-            + '<img src="' + esc(picture(equipment)) + '" alt="" loading="lazy"><span class="eq-row-copy"><small>' + esc(equipment.group) + '</small><b>' + esc(equipment.name) + '</b><span>' + equipment.exerciseIds.length + ' ' + (equipment.exerciseIds.length === 1 ? 'упражнение' : equipment.exerciseIds.length < 5 ? 'упражнения' : 'упражнений') + (count ? ' · в моих: ' + count : '') + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
+            + '<img src="' + esc(picture(equipment)) + '" alt="" loading="lazy"><span class="eq-row-copy"><small>' + esc(equipment.group) + '</small><b>' + esc(equipment.name) + '</b><span>' + equipment.exerciseIds.length + ' ' + exerciseWord(equipment.exerciseIds.length) + (count ? ' · в моих: ' + count : '') + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
         }).join('')
         + (!matches.length ? '<div class="eq-empty"><b>Ничего не найдено</b><p>Попробуй другое название или создай свой тренажёр.</p></div>' : '');
     } else {

@@ -45,3 +45,58 @@
 .eq-custom-short{display:block;min-height:44px;margin:6px 0 0 auto;padding:6px 0;border:0;background:transparent;font:500 12px/1.4 var(--rd-font);color:var(--rd-accent)}
 
 .eq-browser :is(.rd-medit-save,.rd-medit-cancel){border-radius:999px;min-height:48px;padding:10px 20px;font:500 14px/1.4 var(--rd-font);cursor:pointer}
+
+/* Silver series photos share one wide frame, from the catalog to the workout. */
+.eq-browser :is(.eq-catalog-row,.eq-detail-image) img[src*="/equipment/silver/"],
+.rd-medit-pick:has(img[src*="/equipment/silver/"]){
+  height:auto!important;aspect-ratio:1822/863!important;object-fit:contain;
+}
+:root[data-redesign-theme] #appcontent .rd-workout .tg-machine-photo:has(>img[src*="/equipment/silver/"]){
+  aspect-ratio:1822/863!important;height:auto!important;
+}
+:root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[src*="/equipment/silver/"]){
+  --photo-bleed:20px;
+  width:calc(100% + 2 * var(--photo-bleed))!important;margin-inline:calc(-1 * var(--photo-bleed))!important;
+  height:auto!important;aspect-ratio:1822/863;margin-bottom:28px!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+}
+:root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[src*="/equipment/silver/"]{
+  top:0!important;height:100%!important;aspect-ratio:auto!important;transform:none!important;object-fit:contain!important;
+}
+:root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-content>.ui-header{height:auto!important;min-height:76px}
+:root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-title,
+:root[data-redesign-theme] #appcontent .rd-workout .ta-exercise-title{
+  overflow-wrap:anywhere;white-space:normal;text-wrap:pretty;
+}
+:root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-title.eq-long-name{font-size:clamp(18px,5.1vw,23px)!important;line-height:1.15!important}
+.eq-photo-offer{color:var(--rd-text);font:500 13px/1.4 var(--rd-font);margin:6px 0 -6px}
+#sheet .eq-photo-offer{margin:0 0 28px}
+.eq-photo-offer summary{
+  cursor:pointer;display:flex;align-items:center;gap:9px;min-height:44px;list-style:none;
+}
+.eq-photo-offer summary::-webkit-details-marker{display:none}
+.eq-photo-offer summary span{color:var(--rd-accent);display:flex}
+.eq-photo-offer summary>svg{margin-left:auto;color:var(--rd-muted)}
+.eq-photo-offer[open] summary>svg{transform:rotate(90deg)}
+.eq-offer-content{padding:3px 0 9px}
+.eq-offer-content img{display:block;width:100%;aspect-ratio:1822/863;border-radius:9px;margin-bottom:12px}
+.eq-offer-content b{display:block;font:600 15px/1.3 var(--rd-font)}
+.eq-offer-content p{color:var(--rd-muted);font:400 12px/1.5 var(--rd-font);margin:5px 0 14px}
+.eq-offer-content>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eq-offer-content button,.rd-machine-editor .eq-offer-reset{
+  cursor:pointer;min-height:44px;background:none;color:var(--rd-text);font:500 12px/1.35 var(--rd-font);
+  border:none;padding:6px 8px;touch-action:manipulation;
+}
+.eq-offer-content button{flex:1 0 auto}
+.eq-offer-content [data-photo-decision="accept"]{
+  background:var(--rd-control-fill);border:1px solid var(--rd-rim);border-radius:999px;
+}
+:root[data-silver] .eq-offer-content [data-photo-decision="accept"]{
+  background:var(--sl-amber);border-color:#986219;color:#231907;box-shadow:inset 0 1px 1px #fff8;
+}
+.eq-offer-content button:active,.eq-photo-offer summary:active{opacity:.72}
+.rd-machine-editor .eq-offer-reset{padding-left:0;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:360px){
+  :root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[src*="/equipment/silver/"]){--photo-bleed:16px}
+}

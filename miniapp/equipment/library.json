@@ -1,7 +1,352 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "equipment": [
+    {
+      "id": "equipment:incline-chest-press",
+      "slug": "incline-chest-press",
+      "name": "Жим от груди под наклоном",
+      "group": "Грудь",
+      "loadMode": "stack",
+      "aliases": [
+        "Наклонный жим",
+        "Жим под углом",
+        "Жим в тренажёре под наклоном",
+        "Жим в тренажёре",
+        "Наклонный жим в тренажёре",
+        "Жим от груди",
+        "Incline chest press",
+        "Incline press"
+      ],
+      "muscles": [
+        "Грудные мышцы",
+        "Трицепс",
+        "Передняя дельта"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:incline-chest-press"
+      ],
+      "photo": "equipment/silver/incline-chest-press.webp"
+    },
+    {
+      "id": "equipment:lat-pulldown",
+      "slug": "lat-pulldown",
+      "name": "Вертикальная тяга",
+      "group": "Спина",
+      "loadMode": "stack",
+      "aliases": [
+        "Тяга верхнего блока",
+        "Тяга верхнего блока к груди",
+        "Тяга вертикального блока",
+        "Верхний блок",
+        "Lat pulldown",
+        "Lat pull down"
+      ],
+      "muscles": [
+        "Широчайшие",
+        "Бицепс"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:lat-pulldown"
+      ],
+      "photo": "equipment/silver/lat-pulldown.webp"
+    },
+    {
+      "id": "equipment:plate-row",
+      "slug": "plate-row",
+      "name": "Горизонтальная тяга с упором в грудь",
+      "group": "Спина",
+      "loadMode": "plates",
+      "aliases": [
+        "Горизонтальная тяга",
+        "Тяга с упором в грудь",
+        "Тяга с упором грудью",
+        "Рычажная горизонтальная тяга",
+        "Гребная тяга",
+        "Тяга горизонтального блока",
+        "Рычажная тяга",
+        "Хаммер на спину",
+        "Plate loaded row",
+        "Chest supported row",
+        "Seated row"
+      ],
+      "muscles": [
+        "Широчайшие",
+        "Ромбовидные",
+        "Бицепс"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:plate-row"
+      ],
+      "photo": "equipment/silver/plate-row.webp"
+    },
+    {
+      "id": "equipment:plate-pulldown",
+      "slug": "plate-pulldown",
+      "name": "Рычажная верхняя тяга",
+      "group": "Спина",
+      "loadMode": "plates",
+      "aliases": [
+        "Верхняя рычажная тяга",
+        "Рычажная вертикальная тяга",
+        "Вертикальная рычажная тяга",
+        "Верхняя тяга в хаммере",
+        "Тяга сверху в хаммере",
+        "Plate loaded pulldown",
+        "High row"
+      ],
+      "muscles": [
+        "Широчайшие",
+        "Большие круглые мышцы",
+        "Бицепс"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:plate-pulldown"
+      ],
+      "photo": "equipment/silver/plate-pulldown.webp"
+    },
+    {
+      "id": "equipment:gravitron",
+      "slug": "gravitron",
+      "name": "Гравитрон",
+      "group": "Спина",
+      "loadMode": "stack",
+      "aliases": [
+        "Гравитон",
+        "Подтягивания в гравитроне",
+        "Подтягивания с противовесом",
+        "Подтягивания с помощью",
+        "Gravitron",
+        "Assisted pull up",
+        "Assisted pullup"
+      ],
+      "muscles": [
+        "Широчайшие",
+        "Бицепс"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:gravitron"
+      ],
+      "photo": "equipment/silver/gravitron.webp"
+    },
+    {
+      "id": "equipment:leg-press",
+      "slug": "leg-press",
+      "name": "Жим ногами под углом",
+      "group": "Ноги",
+      "loadMode": "plates",
+      "aliases": [
+        "Жим ногами",
+        "Жим ногами 45°",
+        "Наклонный жим ногами",
+        "Жим платформы ногами",
+        "Leg press",
+        "45 degree leg press"
+      ],
+      "muscles": [
+        "Квадрицепсы",
+        "Ягодичные"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:leg-press"
+      ],
+      "photo": "equipment/silver/leg-press.webp"
+    },
+    {
+      "id": "equipment:hack-squat",
+      "slug": "hack-squat",
+      "name": "Гакк-приседания",
+      "group": "Ноги",
+      "loadMode": "plates",
+      "aliases": [
+        "Гакк-присед",
+        "Гак присед",
+        "Гак приседания",
+        "Приседания в гакке",
+        "Гаккеншмидт",
+        "Гак машина",
+        "Гакк машина",
+        "Hack squat"
+      ],
+      "muscles": [
+        "Квадрицепсы",
+        "Ягодичные"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:hack-squat"
+      ],
+      "photo": "equipment/silver/hack-squat.webp"
+    },
+    {
+      "id": "equipment:leg-extension",
+      "slug": "leg-extension",
+      "name": "Разгибание ног",
+      "group": "Ноги",
+      "loadMode": "stack",
+      "aliases": [
+        "Разгибания ног",
+        "Разгибание ног сидя",
+        "Разгибания ног сидя",
+        "Разгибание голени",
+        "Leg extension"
+      ],
+      "muscles": [
+        "Квадрицепсы"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:leg-extension"
+      ],
+      "photo": "equipment/silver/leg-extension.webp"
+    },
+    {
+      "id": "equipment:hip-adduction-abduction",
+      "slug": "hip-adduction-abduction",
+      "name": "Сведение и разведение ног",
+      "group": "Ноги",
+      "loadMode": "stack",
+      "aliases": [
+        "Разведение и сведение ног",
+        "Сведение ног",
+        "Разведение ног",
+        "Сведение бёдер",
+        "Разведение бёдер",
+        "Отведение бедра",
+        "Приведение бедра",
+        "Hip abduction",
+        "Hip adduction"
+      ],
+      "muscles": [
+        "Приводящие мышцы бедра",
+        "Средние ягодичные мышцы"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:hip-adduction-abduction"
+      ],
+      "photo": "equipment/silver/hip-adduction-abduction.webp"
+    },
+    {
+      "id": "equipment:shoulder-press",
+      "slug": "shoulder-press",
+      "name": "Жим вверх сидя",
+      "group": "Плечи",
+      "loadMode": "stack",
+      "aliases": [
+        "Жим на плечи",
+        "Жим вверх",
+        "Жим от плеч",
+        "Жим вверх в тренажёре",
+        "Жим сидя на плечи",
+        "Плечевой жим",
+        "Shoulder press"
+      ],
+      "muscles": [
+        "Дельтовидные",
+        "Трицепс"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:shoulder-press"
+      ],
+      "photo": "equipment/silver/shoulder-press.webp"
+    },
+    {
+      "id": "equipment:biceps-curl",
+      "slug": "biceps-curl",
+      "name": "Сгибание рук на скамье Скотта",
+      "group": "Руки",
+      "loadMode": "stack",
+      "aliases": [
+        "Скамья Скотта",
+        "Парта Скотта",
+        "Скамья Скотта на бицепс",
+        "Сгибание на скамье Скотта",
+        "Сгибание на бицепс",
+        "Сгибание рук на бицепс",
+        "Бицепс-машина",
+        "Preacher curl",
+        "Biceps curl"
+      ],
+      "muscles": [
+        "Бицепс",
+        "Плечевая мышца"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:biceps-curl"
+      ],
+      "photo": "equipment/silver/biceps-curl.webp"
+    },
+    {
+      "id": "equipment:smith",
+      "slug": "smith",
+      "name": "Машина Смита",
+      "group": "Универсальное",
+      "loadMode": "total",
+      "aliases": [
+        "Смит",
+        "Смита",
+        "Тренажёр Смита",
+        "Смит машина",
+        "Smith machine"
+      ],
+      "muscles": [
+        "Грудь",
+        "Спина",
+        "Ноги",
+        "Плечи"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:smith",
+        "exercise:smith-bench",
+        "exercise:smith-incline",
+        "exercise:smith-squat",
+        "exercise:smith-shoulder"
+      ],
+      "photo": "equipment/silver/smith.webp"
+    },
+    {
+      "id": "equipment:cable-crossover",
+      "slug": "cable-crossover",
+      "name": "Кроссовер с двумя рукоятями",
+      "group": "Универсальное",
+      "loadMode": "stack",
+      "aliases": [
+        "Кроссовер",
+        "Кросовер",
+        "Кроссовер с двумя ручками",
+        "Двойной кроссовер",
+        "Блочная рама",
+        "Кабельный тренажёр",
+        "Cable crossover"
+      ],
+      "muscles": [
+        "Грудь",
+        "Спина",
+        "Руки",
+        "Плечи",
+        "Пресс"
+      ],
+      "imageKind": "photo",
+      "exerciseIds": [
+        "exercise:cable-crossover",
+        "exercise:cable-fly",
+        "exercise:cable-triceps",
+        "exercise:cable-biceps",
+        "exercise:cable-face-pull",
+        "exercise:cable-crunch"
+      ],
+      "photo": "equipment/silver/cable-crossover.webp"
+    },
     {
       "id": "equipment:butterfly",
       "slug": "butterfly",
@@ -20,7 +365,8 @@
       "exerciseIds": [
         "exercise:butterfly",
         "exercise:reverse-fly"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:chest-press",
@@ -40,27 +386,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:chest-press"
-      ]
-    },
-    {
-      "id": "equipment:incline-chest-press",
-      "slug": "incline-chest-press",
-      "name": "Наклонный жим",
-      "group": "Грудь",
-      "loadMode": "plates",
-      "aliases": [
-        "Жим вверх",
-        "Incline press"
       ],
-      "muscles": [
-        "Грудные мышцы",
-        "Трицепс",
-        "Передняя дельта"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:incline-chest-press"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:plate-chest-press",
@@ -80,27 +407,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:plate-chest-press"
-      ]
-    },
-    {
-      "id": "equipment:lat-pulldown",
-      "slug": "lat-pulldown",
-      "name": "Тяга верхнего блока",
-      "group": "Спина",
-      "loadMode": "stack",
-      "aliases": [
-        "Вертикальная тяга",
-        "Lat pulldown",
-        "Верхний блок"
       ],
-      "muscles": [
-        "Широчайшие",
-        "Бицепс"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:lat-pulldown"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:seated-row",
@@ -121,28 +429,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:seated-row"
-      ]
-    },
-    {
-      "id": "equipment:plate-row",
-      "slug": "plate-row",
-      "name": "Рычажная тяга",
-      "group": "Спина",
-      "loadMode": "plates",
-      "aliases": [
-        "Хаммер на спину",
-        "Тяга с упором в грудь",
-        "Plate loaded row"
       ],
-      "muscles": [
-        "Широчайшие",
-        "Ромбовидные",
-        "Бицепс"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:plate-row"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:pullover",
@@ -160,7 +448,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:pullover"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:back-extension",
@@ -180,27 +469,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:back-extension"
-      ]
-    },
-    {
-      "id": "equipment:leg-press",
-      "slug": "leg-press",
-      "name": "Жим ногами",
-      "group": "Ноги",
-      "loadMode": "plates",
-      "aliases": [
-        "Жим ногами 45°",
-        "Наклонный жим ногами",
-        "Leg press"
       ],
-      "muscles": [
-        "Квадрицепсы",
-        "Ягодичные"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:leg-press"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:seated-leg-press",
@@ -219,45 +489,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:seated-leg-press"
-      ]
-    },
-    {
-      "id": "equipment:hack-squat",
-      "slug": "hack-squat",
-      "name": "Гакк-присед",
-      "group": "Ноги",
-      "loadMode": "plates",
-      "aliases": [
-        "Гаккеншмидт",
-        "Гак машина",
-        "Hack squat"
       ],
-      "muscles": [
-        "Квадрицепсы",
-        "Ягодичные"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:hack-squat"
-      ]
-    },
-    {
-      "id": "equipment:leg-extension",
-      "slug": "leg-extension",
-      "name": "Разгибание ног",
-      "group": "Ноги",
-      "loadMode": "stack",
-      "aliases": [
-        "Разгибания ног сидя",
-        "Leg extension"
-      ],
-      "muscles": [
-        "Квадрицепсы"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:leg-extension"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:lying-leg-curl",
@@ -275,7 +508,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:lying-leg-curl"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:seated-leg-curl",
@@ -293,7 +527,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:seated-leg-curl"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:standing-calf",
@@ -311,7 +546,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:standing-calf"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:seated-calf",
@@ -330,26 +566,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:seated-calf"
-      ]
-    },
-    {
-      "id": "equipment:shoulder-press",
-      "slug": "shoulder-press",
-      "name": "Жим на плечи",
-      "group": "Плечи",
-      "loadMode": "stack",
-      "aliases": [
-        "Жим вверх сидя",
-        "Shoulder press"
       ],
-      "muscles": [
-        "Дельтовидные",
-        "Трицепс"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:shoulder-press"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:lateral-raise",
@@ -368,26 +586,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:lateral-raise"
-      ]
-    },
-    {
-      "id": "equipment:biceps-curl",
-      "slug": "biceps-curl",
-      "name": "Сгибание на бицепс",
-      "group": "Руки",
-      "loadMode": "stack",
-      "aliases": [
-        "Бицепс-машина",
-        "Biceps curl"
       ],
-      "muscles": [
-        "Бицепс",
-        "Плечевая мышца"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:biceps-curl"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:preacher-bench",
@@ -407,7 +607,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:preacher-curl"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:triceps-extension",
@@ -425,7 +626,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:triceps-extension"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:abdominal-crunch",
@@ -443,7 +645,8 @@
       "imageKind": "illustration",
       "exerciseIds": [
         "exercise:abdominal-crunch"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:knee-raise-station",
@@ -467,58 +670,8 @@
       "exerciseIds": [
         "exercise:knee-raise",
         "exercise:dips"
-      ]
-    },
-    {
-      "id": "equipment:smith",
-      "slug": "smith",
-      "name": "Машина Смита",
-      "group": "Универсальное",
-      "loadMode": "total",
-      "aliases": [
-        "Смит",
-        "Smith machine"
       ],
-      "muscles": [
-        "Грудь",
-        "Спина",
-        "Ноги",
-        "Плечи"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:smith-bench",
-        "exercise:smith-incline",
-        "exercise:smith-squat",
-        "exercise:smith-shoulder"
-      ]
-    },
-    {
-      "id": "equipment:cable-crossover",
-      "slug": "cable-crossover",
-      "name": "Кроссовер",
-      "group": "Универсальное",
-      "loadMode": "stack",
-      "aliases": [
-        "Блочная рама",
-        "Кабельный тренажёр",
-        "Cable crossover"
-      ],
-      "muscles": [
-        "Грудь",
-        "Спина",
-        "Руки",
-        "Плечи",
-        "Пресс"
-      ],
-      "imageKind": "illustration",
-      "exerciseIds": [
-        "exercise:cable-fly",
-        "exercise:cable-triceps",
-        "exercise:cable-biceps",
-        "exercise:cable-face-pull",
-        "exercise:cable-crunch"
-      ]
+      "retired": true
     },
     {
       "id": "equipment:power-rack",
@@ -549,7 +702,8 @@
         "exercise:pull-up",
         "exercise:hanging-leg-raise",
         "exercise:dead-hang"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:adjustable-bench",
@@ -575,7 +729,8 @@
         "exercise:dumbbell-row",
         "exercise:french-press",
         "exercise:dumbbell-shoulder"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:dumbbells",
@@ -599,7 +754,8 @@
         "exercise:dumbbell-lunge",
         "exercise:hammer-curl",
         "exercise:dumbbell-lateral"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "equipment:floor",
@@ -628,78 +784,20 @@
         "exercise:plank",
         "exercise:side-plank",
         "exercise:wall-sit"
-      ]
+      ],
+      "retired": true
     }
   ],
   "exercises": [
     {
-      "id": "exercise:butterfly",
-      "name": "Бабочка",
-      "group": "Грудь",
-      "equipmentId": "equipment:butterfly",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Pectoral fly",
-        "Pec deck"
-      ],
-      "step": 2.5,
-      "reps": 10,
-      "sets": 3,
-      "muscles": [
-        "Грудные мышцы"
-      ],
-      "legacySeedId": 1
-    },
-    {
-      "id": "exercise:reverse-fly",
-      "name": "Обратная бабочка",
-      "group": "Плечи",
-      "equipmentId": "equipment:butterfly",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Задняя дельта",
-        "Reverse fly",
-        "Rear delt fly"
-      ],
-      "step": 2.5,
-      "reps": 10,
-      "sets": 3,
-      "muscles": [
-        "Задняя дельта",
-        "Ромбовидные"
-      ]
-    },
-    {
-      "id": "exercise:chest-press",
-      "name": "Жим в тренажёре",
-      "group": "Грудь",
-      "equipmentId": "equipment:chest-press",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Жим сидя",
-        "Chest press"
-      ],
-      "step": 2.5,
-      "reps": 10,
-      "sets": 3,
-      "muscles": [
-        "Грудные мышцы",
-        "Трицепс",
-        "Передняя дельта"
-      ],
-      "legacySeedId": 2
-    },
-    {
       "id": "exercise:incline-chest-press",
-      "name": "Наклонный жим в тренажёре",
+      "name": "Жим от груди под наклоном",
       "group": "Грудь",
       "equipmentId": "equipment:incline-chest-press",
-      "loadMode": "plates",
+      "loadMode": "stack",
       "type": "machine",
       "aliases": [
+        "Наклонный жим в тренажёре",
         "Incline chest press"
       ],
       "step": 2.5,
@@ -712,32 +810,14 @@
       ]
     },
     {
-      "id": "exercise:plate-chest-press",
-      "name": "Рычажный жим на грудь",
-      "group": "Грудь",
-      "equipmentId": "equipment:plate-chest-press",
-      "loadMode": "plates",
-      "type": "machine",
-      "aliases": [
-        "Plate loaded chest press"
-      ],
-      "step": 2.5,
-      "reps": 10,
-      "sets": 3,
-      "muscles": [
-        "Грудные мышцы",
-        "Трицепс",
-        "Передняя дельта"
-      ]
-    },
-    {
       "id": "exercise:lat-pulldown",
-      "name": "Тяга верхнего блока",
+      "name": "Вертикальная тяга",
       "group": "Спина",
       "equipmentId": "equipment:lat-pulldown",
       "loadMode": "stack",
       "type": "machine",
       "aliases": [
+        "Тяга верхнего блока",
         "Вертикальная тяга",
         "Lat pulldown"
       ],
@@ -751,36 +831,14 @@
       "legacySeedId": 3
     },
     {
-      "id": "exercise:seated-row",
-      "name": "Гребная тяга",
-      "group": "Спина",
-      "equipmentId": "equipment:seated-row",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Горизонтальная тяга",
-        "Нижний блок",
-        "Seated row",
-        "Low row"
-      ],
-      "step": 2.5,
-      "reps": 10,
-      "sets": 3,
-      "muscles": [
-        "Широчайшие",
-        "Ромбовидные",
-        "Бицепс"
-      ],
-      "legacySeedId": 4
-    },
-    {
       "id": "exercise:plate-row",
-      "name": "Рычажная тяга",
+      "name": "Горизонтальная тяга с упором в грудь",
       "group": "Спина",
       "equipmentId": "equipment:plate-row",
       "loadMode": "plates",
       "type": "machine",
       "aliases": [
+        "Рычажная тяга",
         "Plate loaded row"
       ],
       "step": 2.5,
@@ -793,50 +851,47 @@
       ]
     },
     {
-      "id": "exercise:pullover",
-      "name": "Пуловер в тренажёре",
+      "id": "exercise:plate-pulldown",
+      "name": "Рычажная верхняя тяга",
       "group": "Спина",
-      "equipmentId": "equipment:pullover",
-      "loadMode": "stack",
+      "equipmentId": "equipment:plate-pulldown",
+      "loadMode": "plates",
       "type": "machine",
-      "aliases": [
-        "Pullover machine"
-      ],
-      "step": 2.5,
+      "aliases": [],
+      "step": 1,
       "reps": 10,
       "sets": 3,
       "muscles": [
-        "Широчайшие"
+        "Широчайшие",
+        "Большие круглые мышцы",
+        "Бицепс"
       ]
     },
     {
-      "id": "exercise:back-extension",
-      "name": "Гиперэкстензия",
+      "id": "exercise:gravitron",
+      "name": "Гравитрон",
       "group": "Спина",
-      "equipmentId": "equipment:back-extension",
-      "loadMode": "additional",
-      "type": "body",
-      "aliases": [
-        "Back extension",
-        "Hyperextension"
-      ],
-      "step": 2.5,
-      "reps": 12,
+      "equipmentId": "equipment:gravitron",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [],
+      "step": 1,
+      "reps": 10,
       "sets": 3,
       "muscles": [
-        "Разгибатели спины",
-        "Задняя поверхность бедра",
-        "Ягодичные"
+        "Широчайшие",
+        "Бицепс"
       ]
     },
     {
       "id": "exercise:leg-press",
-      "name": "Жим ногами",
+      "name": "Жим ногами под углом",
       "group": "Ноги",
       "equipmentId": "equipment:leg-press",
       "loadMode": "plates",
       "type": "machine",
       "aliases": [
+        "Жим ногами",
         "45 degree leg press"
       ],
       "step": 10,
@@ -849,32 +904,14 @@
       "legacySeedId": 5
     },
     {
-      "id": "exercise:seated-leg-press",
-      "name": "Горизонтальный жим ногами",
-      "group": "Ноги",
-      "equipmentId": "equipment:seated-leg-press",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Seated leg press",
-        "Horizontal leg press"
-      ],
-      "step": 5,
-      "reps": 10,
-      "sets": 3,
-      "muscles": [
-        "Квадрицепсы",
-        "Ягодичные"
-      ]
-    },
-    {
       "id": "exercise:hack-squat",
-      "name": "Гакк-присед",
+      "name": "Гакк-приседания",
       "group": "Ноги",
       "equipmentId": "equipment:hack-squat",
       "loadMode": "plates",
       "type": "machine",
       "aliases": [
+        "Гакк-присед",
         "Hack squat"
       ],
       "step": 5,
@@ -904,82 +941,30 @@
       "legacySeedId": 6
     },
     {
-      "id": "exercise:lying-leg-curl",
-      "name": "Сгибание ног лёжа",
+      "id": "exercise:hip-adduction-abduction",
+      "name": "Сведение и разведение ног",
       "group": "Ноги",
-      "equipmentId": "equipment:lying-leg-curl",
+      "equipmentId": "equipment:hip-adduction-abduction",
       "loadMode": "stack",
       "type": "machine",
-      "aliases": [
-        "Lying leg curl"
-      ],
-      "step": 2.5,
+      "aliases": [],
+      "step": 1,
       "reps": 12,
       "sets": 3,
       "muscles": [
-        "Задняя поверхность бедра"
-      ]
-    },
-    {
-      "id": "exercise:seated-leg-curl",
-      "name": "Сгибание ног сидя",
-      "group": "Ноги",
-      "equipmentId": "equipment:seated-leg-curl",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Seated leg curl"
-      ],
-      "step": 2.5,
-      "reps": 12,
-      "sets": 3,
-      "muscles": [
-        "Задняя поверхность бедра"
-      ]
-    },
-    {
-      "id": "exercise:standing-calf",
-      "name": "Подъём на носки стоя",
-      "group": "Ноги",
-      "equipmentId": "equipment:standing-calf",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Standing calf raise"
-      ],
-      "step": 2.5,
-      "reps": 15,
-      "sets": 3,
-      "muscles": [
-        "Икроножные"
-      ]
-    },
-    {
-      "id": "exercise:seated-calf",
-      "name": "Подъём на носки сидя",
-      "group": "Ноги",
-      "equipmentId": "equipment:seated-calf",
-      "loadMode": "plates",
-      "type": "machine",
-      "aliases": [
-        "Seated calf raise"
-      ],
-      "step": 2.5,
-      "reps": 15,
-      "sets": 3,
-      "muscles": [
-        "Камбаловидные",
-        "Икроножные"
+        "Приводящие мышцы бедра",
+        "Средние ягодичные мышцы"
       ]
     },
     {
       "id": "exercise:shoulder-press",
-      "name": "Жим на плечи",
+      "name": "Жим вверх сидя",
       "group": "Плечи",
       "equipmentId": "equipment:shoulder-press",
       "loadMode": "stack",
       "type": "machine",
       "aliases": [
+        "Жим на плечи",
         "Shoulder press"
       ],
       "step": 2.5,
@@ -992,30 +977,14 @@
       "legacySeedId": 9
     },
     {
-      "id": "exercise:lateral-raise",
-      "name": "Махи в стороны в тренажёре",
-      "group": "Плечи",
-      "equipmentId": "equipment:lateral-raise",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Machine lateral raise"
-      ],
-      "step": 1,
-      "reps": 12,
-      "sets": 3,
-      "muscles": [
-        "Средняя дельта"
-      ]
-    },
-    {
       "id": "exercise:biceps-curl",
-      "name": "Сгибание на бицепс",
+      "name": "Сгибание рук на скамье Скотта",
       "group": "Руки",
       "equipmentId": "equipment:biceps-curl",
       "loadMode": "stack",
       "type": "machine",
       "aliases": [
+        "Сгибание на бицепс",
         "Biceps curl machine"
       ],
       "step": 1,
@@ -1028,93 +997,21 @@
       "legacySeedId": 7
     },
     {
-      "id": "exercise:preacher-curl",
-      "name": "Сгибание на скамье Скотта",
-      "group": "Руки",
-      "equipmentId": "equipment:preacher-bench",
+      "id": "exercise:smith",
+      "name": "Машина Смита",
+      "group": "Ноги",
+      "equipmentId": "equipment:smith",
       "loadMode": "total",
       "type": "free",
-      "aliases": [
-        "Preacher curl"
-      ],
-      "step": 2.5,
-      "reps": 12,
-      "sets": 3,
-      "muscles": [
-        "Бицепс",
-        "Плечевая мышца"
-      ]
-    },
-    {
-      "id": "exercise:triceps-extension",
-      "name": "Разгибание на трицепс",
-      "group": "Руки",
-      "equipmentId": "equipment:triceps-extension",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Triceps extension machine"
-      ],
-      "step": 2.5,
-      "reps": 12,
-      "sets": 3,
-      "muscles": [
-        "Трицепс"
-      ],
-      "legacySeedId": 8
-    },
-    {
-      "id": "exercise:abdominal-crunch",
-      "name": "Скручивания в тренажёре",
-      "group": "Пресс",
-      "equipmentId": "equipment:abdominal-crunch",
-      "loadMode": "stack",
-      "type": "machine",
-      "aliases": [
-        "Abdominal crunch machine"
-      ],
-      "step": 2.5,
-      "reps": 15,
-      "sets": 3,
-      "muscles": [
-        "Прямая мышца живота"
-      ]
-    },
-    {
-      "id": "exercise:knee-raise",
-      "name": "Подъём ног в упоре",
-      "group": "Пресс",
-      "equipmentId": "equipment:knee-raise-station",
-      "loadMode": "additional",
-      "type": "body",
-      "aliases": [
-        "Vertical knee raise"
-      ],
-      "step": 2.5,
-      "reps": 12,
-      "sets": 3,
-      "muscles": [
-        "Мышцы живота",
-        "Сгибатели бедра"
-      ]
-    },
-    {
-      "id": "exercise:dips",
-      "name": "Отжимания на брусьях",
-      "group": "Руки",
-      "equipmentId": "equipment:knee-raise-station",
-      "loadMode": "additional",
-      "type": "body",
-      "aliases": [
-        "Dips"
-      ],
-      "step": 2.5,
+      "aliases": [],
+      "step": 1,
       "reps": 10,
       "sets": 3,
       "muscles": [
-        "Трицепс",
-        "Грудные мышцы",
-        "Передняя дельта"
+        "Грудь",
+        "Спина",
+        "Ноги",
+        "Плечи"
       ]
     },
     {
@@ -1189,6 +1086,25 @@
       "muscles": [
         "Дельтовидные",
         "Трицепс"
+      ]
+    },
+    {
+      "id": "exercise:cable-crossover",
+      "name": "Кроссовер с двумя рукоятями",
+      "group": "Грудь",
+      "equipmentId": "equipment:cable-crossover",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [],
+      "step": 1,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Грудь",
+        "Спина",
+        "Руки",
+        "Плечи",
+        "Пресс"
       ]
     },
     {
@@ -1281,6 +1197,358 @@
       ]
     },
     {
+      "id": "exercise:butterfly",
+      "name": "Бабочка",
+      "group": "Грудь",
+      "equipmentId": "equipment:butterfly",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Pectoral fly",
+        "Pec deck"
+      ],
+      "step": 2.5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Грудные мышцы"
+      ],
+      "legacySeedId": 1,
+      "retired": true
+    },
+    {
+      "id": "exercise:reverse-fly",
+      "name": "Обратная бабочка",
+      "group": "Плечи",
+      "equipmentId": "equipment:butterfly",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Задняя дельта",
+        "Reverse fly",
+        "Rear delt fly"
+      ],
+      "step": 2.5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Задняя дельта",
+        "Ромбовидные"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:chest-press",
+      "name": "Жим в тренажёре",
+      "group": "Грудь",
+      "equipmentId": "equipment:chest-press",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Жим сидя",
+        "Chest press"
+      ],
+      "step": 2.5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Грудные мышцы",
+        "Трицепс",
+        "Передняя дельта"
+      ],
+      "legacySeedId": 2,
+      "retired": true
+    },
+    {
+      "id": "exercise:plate-chest-press",
+      "name": "Рычажный жим на грудь",
+      "group": "Грудь",
+      "equipmentId": "equipment:plate-chest-press",
+      "loadMode": "plates",
+      "type": "machine",
+      "aliases": [
+        "Plate loaded chest press"
+      ],
+      "step": 2.5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Грудные мышцы",
+        "Трицепс",
+        "Передняя дельта"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:seated-row",
+      "name": "Гребная тяга",
+      "group": "Спина",
+      "equipmentId": "equipment:seated-row",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Горизонтальная тяга",
+        "Нижний блок",
+        "Seated row",
+        "Low row"
+      ],
+      "step": 2.5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Широчайшие",
+        "Ромбовидные",
+        "Бицепс"
+      ],
+      "legacySeedId": 4,
+      "retired": true
+    },
+    {
+      "id": "exercise:pullover",
+      "name": "Пуловер в тренажёре",
+      "group": "Спина",
+      "equipmentId": "equipment:pullover",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Pullover machine"
+      ],
+      "step": 2.5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Широчайшие"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:back-extension",
+      "name": "Гиперэкстензия",
+      "group": "Спина",
+      "equipmentId": "equipment:back-extension",
+      "loadMode": "additional",
+      "type": "body",
+      "aliases": [
+        "Back extension",
+        "Hyperextension"
+      ],
+      "step": 2.5,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Разгибатели спины",
+        "Задняя поверхность бедра",
+        "Ягодичные"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:seated-leg-press",
+      "name": "Горизонтальный жим ногами",
+      "group": "Ноги",
+      "equipmentId": "equipment:seated-leg-press",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Seated leg press",
+        "Horizontal leg press"
+      ],
+      "step": 5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Квадрицепсы",
+        "Ягодичные"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:lying-leg-curl",
+      "name": "Сгибание ног лёжа",
+      "group": "Ноги",
+      "equipmentId": "equipment:lying-leg-curl",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Lying leg curl"
+      ],
+      "step": 2.5,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Задняя поверхность бедра"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:seated-leg-curl",
+      "name": "Сгибание ног сидя",
+      "group": "Ноги",
+      "equipmentId": "equipment:seated-leg-curl",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Seated leg curl"
+      ],
+      "step": 2.5,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Задняя поверхность бедра"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:standing-calf",
+      "name": "Подъём на носки стоя",
+      "group": "Ноги",
+      "equipmentId": "equipment:standing-calf",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Standing calf raise"
+      ],
+      "step": 2.5,
+      "reps": 15,
+      "sets": 3,
+      "muscles": [
+        "Икроножные"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:seated-calf",
+      "name": "Подъём на носки сидя",
+      "group": "Ноги",
+      "equipmentId": "equipment:seated-calf",
+      "loadMode": "plates",
+      "type": "machine",
+      "aliases": [
+        "Seated calf raise"
+      ],
+      "step": 2.5,
+      "reps": 15,
+      "sets": 3,
+      "muscles": [
+        "Камбаловидные",
+        "Икроножные"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:lateral-raise",
+      "name": "Махи в стороны в тренажёре",
+      "group": "Плечи",
+      "equipmentId": "equipment:lateral-raise",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Machine lateral raise"
+      ],
+      "step": 1,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Средняя дельта"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:preacher-curl",
+      "name": "Сгибание на скамье Скотта",
+      "group": "Руки",
+      "equipmentId": "equipment:preacher-bench",
+      "loadMode": "total",
+      "type": "free",
+      "aliases": [
+        "Preacher curl"
+      ],
+      "step": 2.5,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Бицепс",
+        "Плечевая мышца"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:triceps-extension",
+      "name": "Разгибание на трицепс",
+      "group": "Руки",
+      "equipmentId": "equipment:triceps-extension",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Triceps extension machine"
+      ],
+      "step": 2.5,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Трицепс"
+      ],
+      "legacySeedId": 8,
+      "retired": true
+    },
+    {
+      "id": "exercise:abdominal-crunch",
+      "name": "Скручивания в тренажёре",
+      "group": "Пресс",
+      "equipmentId": "equipment:abdominal-crunch",
+      "loadMode": "stack",
+      "type": "machine",
+      "aliases": [
+        "Abdominal crunch machine"
+      ],
+      "step": 2.5,
+      "reps": 15,
+      "sets": 3,
+      "muscles": [
+        "Прямая мышца живота"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:knee-raise",
+      "name": "Подъём ног в упоре",
+      "group": "Пресс",
+      "equipmentId": "equipment:knee-raise-station",
+      "loadMode": "additional",
+      "type": "body",
+      "aliases": [
+        "Vertical knee raise"
+      ],
+      "step": 2.5,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Мышцы живота",
+        "Сгибатели бедра"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:dips",
+      "name": "Отжимания на брусьях",
+      "group": "Руки",
+      "equipmentId": "equipment:knee-raise-station",
+      "loadMode": "additional",
+      "type": "body",
+      "aliases": [
+        "Dips"
+      ],
+      "step": 2.5,
+      "reps": 10,
+      "sets": 3,
+      "muscles": [
+        "Трицепс",
+        "Грудные мышцы",
+        "Передняя дельта"
+      ],
+      "retired": true
+    },
+    {
       "id": "exercise:barbell-bench",
       "name": "Жим штанги лёжа",
       "group": "Грудь",
@@ -1297,7 +1565,8 @@
         "Грудные мышцы",
         "Трицепс",
         "Передняя дельта"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:barbell-row",
@@ -1317,7 +1586,8 @@
         "Широчайшие",
         "Ромбовидные",
         "Бицепс"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:deadlift",
@@ -1336,7 +1606,8 @@
         "Ягодичные",
         "Задняя поверхность бедра",
         "Разгибатели спины"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:barbell-squat",
@@ -1354,7 +1625,8 @@
       "muscles": [
         "Квадрицепсы",
         "Ягодичные"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:romanian-deadlift",
@@ -1373,7 +1645,8 @@
       "muscles": [
         "Задняя поверхность бедра",
         "Ягодичные"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:barbell-curl",
@@ -1391,7 +1664,8 @@
       "muscles": [
         "Бицепс",
         "Плечевая мышца"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:overhead-press",
@@ -1410,7 +1684,8 @@
       "muscles": [
         "Дельтовидные",
         "Трицепс"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:pull-up",
@@ -1429,7 +1704,46 @@
       "muscles": [
         "Широчайшие",
         "Бицепс"
-      ]
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:hanging-leg-raise",
+      "name": "Подъём ног в висе",
+      "group": "Пресс",
+      "equipmentId": "equipment:power-rack",
+      "loadMode": "additional",
+      "type": "body",
+      "aliases": [
+        "Hanging leg raise"
+      ],
+      "step": 2.5,
+      "reps": 12,
+      "sets": 3,
+      "muscles": [
+        "Мышцы живота",
+        "Сгибатели бедра"
+      ],
+      "retired": true
+    },
+    {
+      "id": "exercise:dead-hang",
+      "name": "Вис на турнике",
+      "group": "Спина",
+      "equipmentId": "equipment:power-rack",
+      "loadMode": "none",
+      "type": "time",
+      "aliases": [
+        "Dead hang"
+      ],
+      "step": 1,
+      "reps": 30,
+      "sets": 3,
+      "muscles": [
+        "Мышцы предплечий",
+        "Мышцы спины"
+      ],
+      "retired": true
     },
     {
       "id": "exercise:dumbbell-bench",
@@ -1448,7 +1762,8 @@
         "Грудные мышцы",
         "Трицепс",
         "Передняя дельта"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:dumbbell-fly",
@@ -1465,7 +1780,8 @@
       "sets": 3,
       "muscles": [
         "Грудные мышцы"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:dumbbell-row",
@@ -1484,7 +1800,8 @@
         "Широчайшие",
         "Ромбовидные",
         "Бицепс"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:french-press",
@@ -1502,7 +1819,8 @@
       "sets": 3,
       "muscles": [
         "Трицепс"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:dumbbell-shoulder",
@@ -1520,7 +1838,8 @@
       "muscles": [
         "Дельтовидные",
         "Трицепс"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:dumbbell-lunge",
@@ -1538,7 +1857,8 @@
       "muscles": [
         "Квадрицепсы",
         "Ягодичные"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:hammer-curl",
@@ -1557,7 +1877,8 @@
         "Плечевая мышца",
         "Плечелучевая мышца",
         "Бицепс"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:dumbbell-lateral",
@@ -1574,7 +1895,8 @@
       "sets": 3,
       "muscles": [
         "Средняя дельта"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:push-up",
@@ -1593,7 +1915,8 @@
         "Грудные мышцы",
         "Трицепс",
         "Передняя дельта"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:body-squat",
@@ -1611,7 +1934,8 @@
       "muscles": [
         "Квадрицепсы",
         "Ягодичные"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:body-lunge",
@@ -1629,7 +1953,8 @@
       "muscles": [
         "Квадрицепсы",
         "Ягодичные"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:crunch",
@@ -1646,25 +1971,8 @@
       "sets": 3,
       "muscles": [
         "Мышцы живота"
-      ]
-    },
-    {
-      "id": "exercise:hanging-leg-raise",
-      "name": "Подъём ног в висе",
-      "group": "Пресс",
-      "equipmentId": "equipment:power-rack",
-      "loadMode": "additional",
-      "type": "body",
-      "aliases": [
-        "Hanging leg raise"
       ],
-      "step": 2.5,
-      "reps": 12,
-      "sets": 3,
-      "muscles": [
-        "Мышцы живота",
-        "Сгибатели бедра"
-      ]
+      "retired": true
     },
     {
       "id": "exercise:plank",
@@ -1682,7 +1990,8 @@
       "muscles": [
         "Мышцы живота",
         "Мышцы корпуса"
-      ]
+      ],
+      "retired": true
     },
     {
       "id": "exercise:side-plank",
@@ -1700,25 +2009,8 @@
       "muscles": [
         "Косые мышцы живота",
         "Мышцы корпуса"
-      ]
-    },
-    {
-      "id": "exercise:dead-hang",
-      "name": "Вис на турнике",
-      "group": "Спина",
-      "equipmentId": "equipment:power-rack",
-      "loadMode": "none",
-      "type": "time",
-      "aliases": [
-        "Dead hang"
       ],
-      "step": 1,
-      "reps": 30,
-      "sets": 3,
-      "muscles": [
-        "Мышцы предплечий",
-        "Мышцы спины"
-      ]
+      "retired": true
     },
     {
       "id": "exercise:wall-sit",
@@ -1736,7 +2028,8 @@
       "muscles": [
         "Квадрицепсы",
         "Ягодичные"
-      ]
+      ],
+      "retired": true
     }
   ],
   "references": [

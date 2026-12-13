@@ -40,17 +40,26 @@
     return fetching;
   }
   function current(key) { return manifest.items[key] || null; }
+  // Make bundled photos available synchronously before the optional manifest loads.
+  const series = new Map((window.GymMachineLibrary?.equipment() || []).filter(item => item.photo)
+    .map(item => [item.slug, item.photo]));
+  function bundled(key) {
+    const parts = key?.split('/');
+    return parts?.length === 3 && ['overview', 'detail'].includes(parts[1]) &&
+      ['black', 'white'].includes(parts[2]) && series.get(parts[0]);
+  }
   function resolve(key) {
-    const path = current(key)?.url || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
+    const path = current(key)?.url || bundled(key) || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
     return path ? absolute(path) : null;
   }
   /* Display names never resolve photos. Personal records need explicit catalog provenance. */
   function slugFor(reference) {
     const id = typeof reference === 'string' && reference.startsWith('equipment:')
       ? reference : window.GymMachineLibrary?.equipmentFor(reference)?.id;
+    if (id && series.has(id.slice('equipment:'.length))) return id.slice('equipment:'.length);
     return id ? machines.find(item => item.id === id)?.slug || null : null;
   }
-  function hasPhoto(key) { return !!(current(key) || catalog.slots.find(slot => slot.key === key)?.defaultUrl); }
+  function hasPhoto(key) { return !!(current(key) || bundled(key) || catalog.slots.find(slot => slot.key === key)?.defaultUrl); }
   function ownKey(reference, screen, theme) {
     const slug = slugFor(reference);
     const key = slug ? slug + '/' + screen + '/' + theme : null;
@@ -95,7 +104,7 @@
     ready, refresh, resolve, current,
     getCatalog: () => catalog,
     getManifest: () => manifest,
-    getMachines: () => machines,
+    getMachines: () => machines.filter(item => !item.retired),
     slugFor, hasPhoto, photoKey, ownKey, placeholder,
     save, reset: key => write('reset', {key}),
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }

@@ -3,75 +3,45 @@
   "note": "Идентификаторы оборудования связаны с каталогом library.json. Название не определяет принадлежность личной записи.",
   "machines": [
     {
-      "slug": "butterfly",
-      "id": "equipment:butterfly",
-      "name": "Бабочка",
-      "group": "Грудь"
-    },
-    {
-      "slug": "chest-press",
-      "id": "equipment:chest-press",
-      "name": "Жим в тренажёре",
-      "group": "Грудь"
-    },
-    {
       "slug": "incline-chest-press",
       "id": "equipment:incline-chest-press",
-      "name": "Наклонный жим",
-      "group": "Грудь"
-    },
-    {
-      "slug": "plate-chest-press",
-      "id": "equipment:plate-chest-press",
-      "name": "Рычажный жим",
+      "name": "Жим от груди под наклоном",
       "group": "Грудь"
     },
     {
       "slug": "lat-pulldown",
       "id": "equipment:lat-pulldown",
-      "name": "Тяга верхнего блока",
-      "group": "Спина"
-    },
-    {
-      "slug": "seated-row",
-      "id": "equipment:seated-row",
-      "name": "Гребная тяга",
+      "name": "Вертикальная тяга",
       "group": "Спина"
     },
     {
       "slug": "plate-row",
       "id": "equipment:plate-row",
-      "name": "Рычажная тяга",
+      "name": "Горизонтальная тяга с упором в грудь",
       "group": "Спина"
     },
     {
-      "slug": "pullover",
-      "id": "equipment:pullover",
-      "name": "Пуловер",
+      "slug": "plate-pulldown",
+      "id": "equipment:plate-pulldown",
+      "name": "Рычажная верхняя тяга",
       "group": "Спина"
     },
     {
-      "slug": "back-extension",
-      "id": "equipment:back-extension",
-      "name": "Гиперэкстензия",
+      "slug": "gravitron",
+      "id": "equipment:gravitron",
+      "name": "Гравитрон",
       "group": "Спина"
     },
     {
       "slug": "leg-press",
       "id": "equipment:leg-press",
-      "name": "Жим ногами",
-      "group": "Ноги"
-    },
-    {
-      "slug": "seated-leg-press",
-      "id": "equipment:seated-leg-press",
-      "name": "Горизонтальный жим ногами",
+      "name": "Жим ногами под углом",
       "group": "Ноги"
     },
     {
       "slug": "hack-squat",
       "id": "equipment:hack-squat",
-      "name": "Гакк-присед",
+      "name": "Гакк-приседания",
       "group": "Ноги"
     },
     {
@@ -81,70 +51,22 @@
       "group": "Ноги"
     },
     {
-      "slug": "lying-leg-curl",
-      "id": "equipment:lying-leg-curl",
-      "name": "Сгибание ног лёжа",
-      "group": "Ноги"
-    },
-    {
-      "slug": "seated-leg-curl",
-      "id": "equipment:seated-leg-curl",
-      "name": "Сгибание ног сидя",
-      "group": "Ноги"
-    },
-    {
-      "slug": "standing-calf",
-      "id": "equipment:standing-calf",
-      "name": "Икры стоя",
-      "group": "Ноги"
-    },
-    {
-      "slug": "seated-calf",
-      "id": "equipment:seated-calf",
-      "name": "Икры сидя",
+      "slug": "hip-adduction-abduction",
+      "id": "equipment:hip-adduction-abduction",
+      "name": "Сведение и разведение ног",
       "group": "Ноги"
     },
     {
       "slug": "shoulder-press",
       "id": "equipment:shoulder-press",
-      "name": "Жим на плечи",
-      "group": "Плечи"
-    },
-    {
-      "slug": "lateral-raise",
-      "id": "equipment:lateral-raise",
-      "name": "Махи в стороны в тренажёре",
+      "name": "Жим вверх сидя",
       "group": "Плечи"
     },
     {
       "slug": "biceps-curl",
       "id": "equipment:biceps-curl",
-      "name": "Сгибание на бицепс",
+      "name": "Сгибание рук на скамье Скотта",
       "group": "Руки"
-    },
-    {
-      "slug": "preacher-bench",
-      "id": "equipment:preacher-bench",
-      "name": "Скамья Скотта",
-      "group": "Руки"
-    },
-    {
-      "slug": "triceps-extension",
-      "id": "equipment:triceps-extension",
-      "name": "Разгибание на трицепс",
-      "group": "Руки"
-    },
-    {
-      "slug": "abdominal-crunch",
-      "id": "equipment:abdominal-crunch",
-      "name": "Скручивания в тренажёре",
-      "group": "Пресс"
-    },
-    {
-      "slug": "knee-raise-station",
-      "id": "equipment:knee-raise-station",
-      "name": "Упор для подъёма ног и брусья",
-      "group": "Пресс"
     },
     {
       "slug": "smith",
@@ -155,32 +77,148 @@
     {
       "slug": "cable-crossover",
       "id": "equipment:cable-crossover",
-      "name": "Кроссовер",
+      "name": "Кроссовер с двумя рукоятями",
       "group": "Универсальное"
+    },
+    {
+      "slug": "butterfly",
+      "id": "equipment:butterfly",
+      "name": "Бабочка",
+      "group": "Грудь",
+      "retired": true
+    },
+    {
+      "slug": "chest-press",
+      "id": "equipment:chest-press",
+      "name": "Жим в тренажёре",
+      "group": "Грудь",
+      "retired": true
+    },
+    {
+      "slug": "plate-chest-press",
+      "id": "equipment:plate-chest-press",
+      "name": "Рычажный жим",
+      "group": "Грудь",
+      "retired": true
+    },
+    {
+      "slug": "seated-row",
+      "id": "equipment:seated-row",
+      "name": "Гребная тяга",
+      "group": "Спина",
+      "retired": true
+    },
+    {
+      "slug": "pullover",
+      "id": "equipment:pullover",
+      "name": "Пуловер",
+      "group": "Спина",
+      "retired": true
+    },
+    {
+      "slug": "back-extension",
+      "id": "equipment:back-extension",
+      "name": "Гиперэкстензия",
+      "group": "Спина",
+      "retired": true
+    },
+    {
+      "slug": "seated-leg-press",
+      "id": "equipment:seated-leg-press",
+      "name": "Горизонтальный жим ногами",
+      "group": "Ноги",
+      "retired": true
+    },
+    {
+      "slug": "lying-leg-curl",
+      "id": "equipment:lying-leg-curl",
+      "name": "Сгибание ног лёжа",
+      "group": "Ноги",
+      "retired": true
+    },
+    {
+      "slug": "seated-leg-curl",
+      "id": "equipment:seated-leg-curl",
+      "name": "Сгибание ног сидя",
+      "group": "Ноги",
+      "retired": true
+    },
+    {
+      "slug": "standing-calf",
+      "id": "equipment:standing-calf",
+      "name": "Икры стоя",
+      "group": "Ноги",
+      "retired": true
+    },
+    {
+      "slug": "seated-calf",
+      "id": "equipment:seated-calf",
+      "name": "Икры сидя",
+      "group": "Ноги",
+      "retired": true
+    },
+    {
+      "slug": "lateral-raise",
+      "id": "equipment:lateral-raise",
+      "name": "Махи в стороны в тренажёре",
+      "group": "Плечи",
+      "retired": true
+    },
+    {
+      "slug": "preacher-bench",
+      "id": "equipment:preacher-bench",
+      "name": "Скамья Скотта",
+      "group": "Руки",
+      "retired": true
+    },
+    {
+      "slug": "triceps-extension",
+      "id": "equipment:triceps-extension",
+      "name": "Разгибание на трицепс",
+      "group": "Руки",
+      "retired": true
+    },
+    {
+      "slug": "abdominal-crunch",
+      "id": "equipment:abdominal-crunch",
+      "name": "Скручивания в тренажёре",
+      "group": "Пресс",
+      "retired": true
+    },
+    {
+      "slug": "knee-raise-station",
+      "id": "equipment:knee-raise-station",
+      "name": "Упор для подъёма ног и брусья",
+      "group": "Пресс",
+      "retired": true
     },
     {
       "slug": "power-rack",
       "id": "equipment:power-rack",
       "name": "Силовая рама",
-      "group": "Универсальное"
+      "group": "Универсальное",
+      "retired": true
     },
     {
       "slug": "adjustable-bench",
       "id": "equipment:adjustable-bench",
       "name": "Регулируемая скамья",
-      "group": "Универсальное"
+      "group": "Универсальное",
+      "retired": true
     },
     {
       "slug": "dumbbells",
       "id": "equipment:dumbbells",
       "name": "Гантели",
-      "group": "Универсальное"
+      "group": "Универсальное",
+      "retired": true
     },
     {
       "slug": "floor",
       "id": "equipment:floor",
       "name": "Коврик и упражнения без оборудования",
-      "group": "Универсальное"
+      "group": "Универсальное",
+      "retired": true
     }
   ]
 }

@@ -11,7 +11,8 @@
     if (img.dataset.equipmentSlot !== key) img.dataset.equipmentSlot = key;
     const src = store.resolve(key) || img.dataset.equipmentOriginal;
     if (img.src !== src) img.src = src;
-    const replaced = !!store.current(key);
+    delete img.dataset.equipmentPlaceholder;
+    const replaced = !!store.current(key) || src.includes('/equipment/silver/');
     if (img.classList.contains('equipment-replaced') !== replaced) img.classList.toggle('equipment-replaced', replaced);
   }
   function placeholder(img, theme) {
@@ -51,17 +52,8 @@
       }
       const key = keyFor(page?.dataset.equipmentRef, machine, 'detail', theme);
       bind(hero, key);
-      // Своё фото тренажёра (не общий слот) показывается одним слоем, без фона жима ногами.
-      // Двухслойная композиция (фото + фон) есть только у утверждённого жима ногами в Black.
-      // Любое другое фото — одним слоем, целиком и без искажения пропорций.
-      const layered = machine === 'leg-press' && theme === 'black' && key === machine + '/detail/' + theme && !store.current(key);
-      const single = !layered;
-      layers.classList.toggle('equipment-single-image', single);
-      if (rear) {
-        if (rear.dataset.equipmentHidden === undefined) rear.dataset.equipmentHidden = String(rear.hidden);
-        if (theme === 'black' && machine === 'leg-press') bind(rear, 'leg-press/detail/black-background');
-        rear.hidden = single || rear.dataset.equipmentHidden === 'true';
-      }
+      layers.classList.add('equipment-single-image');
+      if (rear) rear.hidden = true;
     });
   }
   function schedule() { if (scheduled) return; scheduled = true; requestAnimationFrame(present); }

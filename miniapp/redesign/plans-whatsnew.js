@@ -34,8 +34,8 @@ function machineImage(machine) {
   const { cover, img } = machine ? library.photosFor(machine, theme) : {};
   const equipment = library.equipmentFor(machine);
   const key = equipment && store?.ownKey(equipment.id, 'overview', theme);
-  const picture = cover || img || (key && store.resolve(key));
-  const fallback = equipment && new URL('equipment/illustrations/' + equipment.slug + '-' + theme + '.svg?v=2', assetRoot).href;
+  const picture = cover || img || (equipment?.photo && new URL(equipment.photo, assetRoot).href) || (key && store.resolve(key));
+  const fallback = equipment && !equipment.photo && new URL('equipment/illustrations/' + equipment.slug + '-' + theme + '.svg?v=2', assetRoot).href;
   const src = picture || fallback;
   return '<span class="rd-plan-media" aria-hidden="true">' + UI.icon('dumbbell', 25)
     + (src ? '<img class="' + (picture ? 'rd-plan-picture' : 'rd-plan-illustration') + '" src="' + esc(src) + '"'
@@ -622,6 +622,11 @@ function onClick(e) {
 
 /* ---------- список обновлений (сборки) + окно «Что нового» (один раз на последнюю сборку) ---------- */
 const CHANGELOG = [
+  { version: '2026-12-13', label: '13.12', date: '13 декабря', title: 'Тренажёры с фото', items: [
+    'В каталоге 13 тренажёров и 22 упражнения. Фото видно в списке и внутри тренажёра.',
+    'Личные тренажёры сохранены. Если найдём похожий, на карточке можно будет выбрать фото из каталога.',
+    'Дневник питания запоминает выбранную дату. Прошлые дни открываются в привычном оформлении.',
+  ] },
   { version: '2026-10-31.2', label: '31.10 · 2', date: '31 октября', title: 'Карточки в профиле', items: [
     'В начале Профиля — три квадратные карточки: текущий вес, бицепс и число тренировок',
     'Нажми на вес или бицепс, чтобы записать новый замер',

@@ -9,9 +9,11 @@ function present(){
  const data=window.GymRedesignCatalog.machineData();if(!data)return;
  const theme=document.documentElement.dataset.redesignTheme;
  const nativePhoto=sheet.querySelector('.mhero-top label'),nativeStep=sheet.querySelector('.steprow'),nativeDone=sheet.querySelector('.donerow'),nativeChart=sheet.querySelector('.chart'),nativeDelete=sheet.querySelector('.delbtn');
- const host=document.createElement('div');host.innerHTML=ApprovedTrainingMarkup(theme);const page=host.firstElementChild;page.classList.add('rd-approved-training','leg-detail');
+ const host=document.createElement('template');host.innerHTML=ApprovedTrainingMarkup(theme);const page=host.content.firstElementChild;page.classList.add('rd-approved-training','leg-detail');
  page.querySelectorAll('img[src],use[href]').forEach(el=>{const key=el.tagName.toLowerCase()==='use'?'href':'src';const src=el.getAttribute(key);if(src&&!src.startsWith('../'))el.setAttribute(key,'../'+src);});
- page.querySelector('.ta-detail-title').textContent=data.machine.n;
+ const title=page.querySelector('.ta-detail-title');
+ title.textContent=data.machine.n;
+ title.classList.toggle('eq-long-name',data.machine.n.length>18||/\S{10}/.test(data.machine.n));
  page.querySelector('.ta-detail-category').textContent=data.machine.g;
  const values={load:data.working.w,sets:data.working.s,reps:data.working.r};
  const used=!!(data.machine.used||(data.machine.h&&data.machine.h.length)||data.logs>0);
@@ -62,13 +64,14 @@ function present(){
  page.dataset.equipmentRef=equipment?.id||'';
  page.dataset.equipmentOrigin=data.machine.origin||'custom';
  page.dataset.equipmentName=data.machine.n;
- if(data.working.img){const photo=page.querySelector('.ta-detail-hero');photo.dataset.equipmentPersonal='true';photo.src=data.working.img;page.querySelector('.ta-detail-hero-back').hidden=true;}
- else if(data.machine.g!=='Ноги'){
-  page.querySelector('.ta-detail-hero').src=theme==='white'?'../white/assets/light-pulldown.png':'../assets/training-lat-graphite.png';
-  page.querySelector('.ta-detail-hero-back').hidden=true;
- }
- // своё фото — в той же рамке и с теми же краями, что и встроенные фото тренажёров
- if(data.working.img){const pl=page.querySelector('.ta-detail-photo-layers');if(pl)pl.classList.add('equipment-single-image');}
+ const hero=page.querySelector('.ta-detail-hero');
+ const layers=page.querySelector('.ta-detail-photo-layers');
+ if(data.working.img)hero.dataset.equipmentPersonal='true';
+ const key=window.GymEquipment?.ownKey(data.machine,'detail',theme);
+ hero.src=data.working.img||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
+ page.querySelector('.ta-detail-hero-back')?.remove();
+ layers.classList.add('equipment-single-image');
+ if(window.gymPhotoOffer)layers.insertAdjacentHTML('afterend',window.gymPhotoOffer(data.machine,theme));
  // карандаш «Редактировать» в шапке, рядом с избранным: название, группа мышц, фото, заставка
  if(star&&typeof window.gymMachineEdit==='function'){
   const edit=star.cloneNode(false);
@@ -292,7 +295,7 @@ function meditCrop(file,w,h,q){
 function openEditor(machine,theme){
  const old=document.querySelector('.rd-medit');if(old)old.remove();
  const library=window.GymMachineLibrary;
- const photos={img:machine.img,cover:machine.cover,photosShared:machine.photosShared,photoTheme:machine.photoTheme,otherPhotos:machine.otherPhotos?{...machine.otherPhotos}:undefined};
+ const photos={photoChoice:machine.photoChoice,img:machine.img,cover:machine.cover,photosShared:machine.photosShared,photoTheme:machine.photoTheme,otherPhotos:machine.otherPhotos?{...machine.otherPhotos}:undefined};
  const st={n:machine.n,g:machine.g,type:exTypeOf(machine),s:machine.s||3,step:machine.st??library.defaultWeightStep,loadMode:machine.loadMode||(exTypeOf(machine)==='body'?'additional':'total'),location:machine.location||''};
  const photoJobs=new Map();
  let photosChanged=false,closed=false,photoError='';
@@ -305,6 +308,12 @@ function openEditor(machine,theme){
  function draw(){
   const scrollTop=box.firstElementChild?.scrollTop||0;
   const {img,cover}=library.photosFor(photos,theme);
+  const bundled=library.equipmentFor(machine)?.photo;
+  const preview=img||(bundled?'../'+bundled:'');
+  const coverPreview=cover||preview;
+  const choice=library.photoPair(photos,theme).photoChoice;
+  const hasSeries=choice?.img||choice?.cover;
+  const suggested=library.photoSuggestion({...machine,...photos},theme,true);
   const shared=photos.photosShared!==false;
   const busy=photoJobs.size>0;
   const disabled=busy?' disabled':'';
@@ -323,12 +332,14 @@ function openEditor(machine,theme){
    +'<button type="button" class="rd-medit-sharing" data-m="photosShared" role="switch" aria-label="Общие фото для Silver и Black" aria-checked="'+shared+'" aria-describedby="rd-medit-sharing-note"'+disabled+'>'
    +'<span>Общие фото для Silver и Black<small id="rd-medit-sharing-note">'+(shared?'Фото и заставка общие. При отключении текущий набор закрепляется за своей темой.':'Сейчас редактируется '+(theme==='white'?'Silver':'Black')+'. При включении этот набор станет общим.')+'</small></span>'
    +'<span class="swtc'+(shared?' on':'')+'" aria-hidden="true"><i></i></span></button>'
+   +(hasSeries?'<button type="button" class="eq-offer-reset" data-m="restorePhoto"'+disabled+'>Вернуть прежние фото</button>'
+      :suggested&&choice?.id===suggested.id?'<button type="button" class="eq-offer-reset" data-m="retryPhoto"'+disabled+'>Снова предложить фото из каталога</button>':'')
    +'<div class="rd-medit-photos">'
    +'<div class="rd-medit-ph"><div class="rd-medit-lbl">Фото тренажёра<small>на странице тренажёра</small></div>'
-   +'<label class="rd-medit-pick ph">'+(img?'<img alt="" src="'+meditEsc(img)+'">':'<span>+ Выбрать</span>')+'<input type="file" accept="image/*" data-m="img" hidden></label>'
+   +'<label class="rd-medit-pick ph">'+(preview?'<img alt="" src="'+meditEsc(preview)+'">':'<span>+ Выбрать</span>')+'<input type="file" accept="image/*" data-m="img" hidden></label>'
    +(img?'<button type="button" class="rd-medit-rm" data-m="rmimg">Убрать</button>':'')+'</div>'
    +'<div class="rd-medit-ph wide"><div class="rd-medit-lbl">Заставка<small>широкая, в списке тренировок</small></div>'
-   +'<label class="rd-medit-pick wd">'+(cover?'<img alt="" src="'+meditEsc(cover)+'">':'<span>+ Выбрать</span>')+'<input type="file" accept="image/*" data-m="cover" hidden></label>'
+   +'<label class="rd-medit-pick wd">'+(coverPreview?'<img alt="" src="'+meditEsc(coverPreview)+'">':'<span>+ Выбрать</span>')+'<input type="file" accept="image/*" data-m="cover" hidden></label>'
    +(cover?'<button type="button" class="rd-medit-rm" data-m="rmcover">Убрать</button>':'')+'</div>'
    +'</div>'
    +'<div class="rd-medit-err" role="alert">'+(busy?'Обрабатываем фото…':photoError)+'</div>'
@@ -352,6 +363,12 @@ function openEditor(machine,theme){
   else if(m==='photosShared'){
    library.setPhotosShared(photos,theme,photos.photosShared===false);photosChanged=true;draw();
    box.querySelector('[data-m="photosShared"]').focus({preventScroll:true});
+  }
+  else if(m==='restorePhoto'||m==='retryPhoto'){
+   const pair=library.photoPair(photos,theme,true);
+   if(m==='retryPhoto')delete pair.photoChoice;
+   else pair.photoChoice={id:pair.photoChoice.id,img:false,cover:false};
+   photosChanged=true;draw();
   }
   else if(m==='rmimg'||m==='rmcover'){
    const kind=m.slice(2);
