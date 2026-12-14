@@ -109,6 +109,8 @@
     save, reset: key => write('reset', {key}),
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
   };
+  // Only the local photo editor has a writable, live manifest.
+  if (document.documentElement?.hasAttribute('data-static-equipment')) return;
   channel?.addEventListener('message', () => refresh().catch(() => {}));
   window.addEventListener('focus', () => refresh().catch(() => {}));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().catch(() => {}); });

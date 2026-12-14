@@ -37,11 +37,11 @@
 }
 
 /* styles.css */
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-400.ttf');font-weight:400;font-display:swap}
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-500.ttf');font-weight:500;font-display:swap}
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-600.ttf');font-weight:600;font-display:swap}
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-700.ttf');font-weight:700;font-display:swap}
-@font-face{font-family:Rajdhani;src:url('../fitness-ui-kit/assets/rajdhani-300.ttf');font-weight:300;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-400.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-500.woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-600.woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-700.woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Rajdhani;src:url('../fitness-ui-kit/assets/rajdhani-300.woff2');font-weight:300;font-display:swap}
 @font-face{font-family:Barlow;src:url('../fitness-ui-kit/assets/barlow-300.ttf');font-weight:300;font-display:swap}
 :root[data-redesign-theme] .rd-approved-nutrition{--ui-width:393px;--ui-height:852px;--ui-status-height:var(--rd-safe-top);--ui-header-height:52px;--ui-nav-height:66px;--ui-home-height:16px;--ui-page-pad:23px;--ui-header-pad:22px;--ui-field-height:49px;--ui-body-size:14px;--ui-body-leading:1.5;--ui-button-size:12px;--ui-panel-padding:var(--fit-space-4)}
 :root[data-redesign-theme] .rd-approved-nutrition *{box-sizing:border-box}
@@ -442,7 +442,7 @@
 :root[data-redesign-theme="white"] .rd-approved-nutrition .splash-scene{background:var(--white-paper)}
 :root[data-redesign-theme="white"] .rd-approved-nutrition .splash-logo{filter:brightness(.18)}
 :root[data-redesign-theme="white"] .rd-approved-nutrition .splash-car{mix-blend-mode:multiply;filter:grayscale(1)}
-:root[data-redesign-theme="white"] .rd-approved-nutrition .white-metal-control{background:transparent url('../white/assets/steel-dial.png') center/114% no-repeat;border:0;box-shadow:none;color:var(--white-text)}
+:root[data-redesign-theme="white"] .rd-approved-nutrition .white-metal-control{background:transparent url('../white/assets/steel-dial.webp') center/114% no-repeat;border:0;box-shadow:none;color:var(--white-text)}
 :root[data-redesign-theme="white"] .rd-approved-nutrition .white-loading-spinner{width:14px;height:14px;border:1.5px solid var(--white-border);border-top-color:var(--white-accent);border-radius:50%;animation:white-spin 1s linear infinite;flex-shrink:0}
 :root[data-redesign-theme="white"] .rd-approved-nutrition .is-loading{pointer-events:none}
 :root[data-redesign-theme="white"] .rd-approved-nutrition .white-empty{padding:32px 16px;text-align:center;border:1px solid var(--white-border);border-radius:var(--white-radius-panel);color:var(--white-secondary)}
@@ -546,7 +546,7 @@
 :root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-actions>div{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column}
 :root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-action{left:auto;top:auto;width:112px;height:112px;grid-column:2;grid-row:1}
 :root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-action:before{content:'';position:absolute;width:148px;height:148px;top:-18px;left:50%;transform:translateX(-50%);border:1px solid var(--wn-camera-halo);border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;pointer-events:none}
-:root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-button{position:relative;width:112px;height:112px;min-width:112px;min-height:112px;box-sizing:border-box;border:1px solid var(--wn-metal-rim);border-radius:50%;overflow:hidden;background:url('../white/assets/steel-dial.png') center/125% 125% no-repeat,conic-gradient(from 40deg,#fafafa,#c0c6c9 13%,#f5f6f7 25%,#aeb6ba 42%,#e8ebee 60%,#bac1c5 75%,#f8f9fa);box-shadow:0 2px 5px var(--wn-metal-shadow);backdrop-filter:none;filter:none;color:var(--wn-camera-ink)}
+:root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-button{position:relative;width:112px;height:112px;min-width:112px;min-height:112px;box-sizing:border-box;border:1px solid var(--wn-metal-rim);border-radius:50%;overflow:hidden;background:url('../white/assets/steel-dial.webp') center/125% 125% no-repeat,conic-gradient(from 40deg,#fafafa,#c0c6c9 13%,#f5f6f7 25%,#aeb6ba 42%,#e8ebee 60%,#bac1c5 75%,#f8f9fa);box-shadow:0 2px 5px var(--wn-metal-shadow);backdrop-filter:none;filter:none;color:var(--wn-camera-ink)}
 :root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-button:before,:root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-button:after{display:none}
 :root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-button>.white-camera-icon{width:28px;height:27px;stroke:var(--wn-camera-icon);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:none}
 :root[data-redesign-theme="white"] .rd-approved-nutrition.white-nutrition-page .na-camera-button:hover{filter:brightness(1.045)}
@@ -606,7 +606,7 @@
   aspect-ratio:auto;
   object-fit:cover;
   object-position:center;
-  
+
   mix-blend-mode:normal;
   opacity:1;
   filter:none;

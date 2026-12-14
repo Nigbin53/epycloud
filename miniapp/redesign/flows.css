@@ -710,7 +710,7 @@
 /* Final visual corrections after the route contact sheet. */
 :root[data-redesign-theme] .kn-add{display:grid;grid-template-columns:minmax(64px,1fr) 112px minmax(64px,1fr);gap:16px 12px;align-items:center}
 :root[data-redesign-theme] .kn-add .kn-cam{grid-column:2;grid-row:1;width:112px;height:112px;justify-self:center;background:var(--rd-control-fill)}
-:root[data-redesign-theme='white'] .kn-add .kn-cam{background:transparent url('../white/assets/steel-dial.png') center/contain no-repeat;border:0;box-shadow:none;color:var(--rd-steel-ink)}
+:root[data-redesign-theme='white'] .kn-add .kn-cam{background:transparent url('../white/assets/steel-dial.webp') center/contain no-repeat;border:0;box-shadow:none;color:var(--rd-steel-ink)}
 :root[data-redesign-theme] .kn-add .kn-camcap{grid-column:1/-1;grid-row:2;text-align:center}
 :root[data-redesign-theme] .kn-add .kn-tiles{display:contents}
 :root[data-redesign-theme] .kn-add .kn-tiles button{grid-row:1;display:flex;flex-direction:column;width:100%;height:auto;min-height:86px;padding:0;gap:8px;background:none;border:0;border-radius:0;box-shadow:none;font-size:11px}

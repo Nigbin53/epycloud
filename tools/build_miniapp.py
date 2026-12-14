@@ -10,6 +10,8 @@
 """
 from pathlib import Path
 import json
+import hashlib
+import re
 import shutil
 import sys
 
@@ -55,7 +57,6 @@ def ignore(directory, names):
 def system_font(folder):
     """SF Pro не распространяем (лицензия Apple, 7,5 МБ): шрифт WhiteSF берётся из системы.
     На iPhone это тот же SF Pro, на Android — системный Roboto."""
-    import re
     for css in folder.glob("*.css"):
         text = css.read_text(encoding="utf-8")
         new = re.sub(r"@font-face\{font-family:(RD)?WhiteSF;src:url\('\.\./assets/sf-pro\.ttf'\);[^}]*\}", "", text)
@@ -65,13 +66,48 @@ def system_font(folder):
 
 
 def set_project_ref(ref):
-    import re
     if not re.fullmatch(r"[a-z0-9]{10,30}", ref):
         sys.exit("Project ref — это 20 символов из латиницы и цифр, смотрите Project Settings → General в Supabase.")
     config = SHELL / "config.js"
     text = config.read_text(encoding="utf-8")
     text = re.sub(r"API_BASE:\s*'[^']*'", f"API_BASE: 'https://{ref}.supabase.co/functions/v1'", text)
     config.write_text(text, encoding="utf-8")
+
+
+def bundle_app(folder):
+    """Group blocking styles and end-of-body scripts in their original order."""
+    app = folder / 'app.html'
+    html = app.read_text(encoding='utf-8').replace('<html lang="ru"', '<html data-static-equipment lang="ru"', 1)
+    for ext, tag, separator in [
+        ('css', '<link rel="stylesheet" href="{}">', '\n'),
+        ('js', '<script src="{}"></script>', '\n;\n'),
+    ]:
+        # Keep Telegram, synchronization and the engine's prerequisites in the head.
+        start = 0 if ext == 'css' else html.index('</head>')
+        pattern = re.escape(tag).replace(re.escape('{}'), r'([\w./-]+\.' + ext + r')(?:\?[^"]*)?')
+        matches = list(re.finditer(pattern, html[start:]))
+        first, last = start + matches[0].start(), start + matches[-1].end()
+        assert not re.sub(pattern, '', html[first:last]).strip(), 'Unexpected interleaved markup'
+        parts = []
+        for match in matches:
+            path = folder / match[1]
+            part = path.read_text(encoding='utf-8')
+            if ext == 'css' and path.parent != folder:
+                assert 'url(' not in part, 'Rebase external stylesheet URLs first'
+            parts.append(part)
+        content = separator.join(parts).encode('utf-8')
+        name = 'app-bundle.' + ext
+        (folder / name).write_bytes(content)
+        url = name + '?v=' + hashlib.sha256(content).hexdigest()[:12]
+        html = html[:first] + tag.format(url) + html[last:]
+        kind = 'style' if ext == 'css' else 'script'
+        html = html.replace('<title>', f'<link rel="preload" as="{kind}" href="{url}">\n<title>', 1)
+    # Discover engine dependencies before parsing the large inline stylesheet.
+    head = html.split('</head>', 1)[0]
+    scripts = re.findall(r'<script src="([^"]+)"></script>', head)
+    hints = ''.join(f'<link rel="preload" as="script" href="{url}">\n' for url in scripts)
+    html = html.replace('<title>', hints + '<title>', 1)
+    app.write_text(html, encoding='utf-8')
 
 
 def main():
@@ -95,6 +131,7 @@ def main():
         app.write_text(html, encoding="utf-8")
 
     system_font(OUT / "redesign")
+    bundle_app(OUT / "redesign")
 
     for item in SHELL.iterdir():
         if item.is_file():

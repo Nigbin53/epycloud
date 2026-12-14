@@ -29,15 +29,16 @@ function week() {
   return Array.from({ length: 7 }, (_, i) => new Date(monday + i * 86400000));
 }
 
-function photo(m, theme) {
+function photo(m, theme, index) {
+  const priority = index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
   // своя заставка (широкая) или, если её нет, своё квадратное фото
   const {cover, img} = window.GymMachineLibrary.photosFor(m, theme);
   const mine = cover || img;
-  if (mine) return `<img loading="lazy" decoding="async" class="ui-photo ta-exercise-photo" data-equipment-personal="true" src="${esc(mine)}" alt="">`;
+  if (mine) return `<img ${priority} decoding="async" class="ui-photo ta-exercise-photo" data-equipment-personal="true" src="${esc(mine)}" alt="">`;
   const store = window.GymEquipment;
   const own = store && store.ownKey ? store.ownKey(m, 'overview', theme) : null;
   const src = own ? store.resolve(own) : (store && store.placeholder ? store.placeholder(theme) : '');
-  return `<img loading="lazy" decoding="async" class="ui-photo ta-exercise-photo rd-equipment" data-equipment-ref="${esc(window.GymMachineLibrary.equipmentFor(m)?.id || '')}" data-equipment-name="${esc(m.n)}" src="${esc(src)}" alt="">`;
+  return `<img ${priority} decoding="async" class="ui-photo ta-exercise-photo rd-equipment" data-equipment-ref="${esc(window.GymMachineLibrary.equipmentFor(m)?.id || '')}" data-equipment-name="${esc(m.n)}" src="${esc(src)}" alt="">`;
 }
 
 function card(m, index, theme) {
@@ -52,7 +53,7 @@ function card(m, index, theme) {
   const load = `<div class="${white ? 'wt' : 'bt'}-load-summary${noLoad ? ' tg-noload' : ''}${type === 'body' && !(m.w > 0) ? ' tg-bodyweight' : ''}">${text(noLoad ? '—' : loadValue, 'compact-value')}${text(loadUnit, 'micro', 'ui-muted')}</div>`;
   const tip = null; // подсказки «прибавить / остаться» убраны по просьбе пользователя
   const hint = tip ? `<button type="button" class="tg-hint tg-hint-${tip.kind}" data-a="open" data-v="${m.id}">${tip.kind === 'up' ? '↑ ' : tip.kind === 'down' ? '↓ ' : '• '}${esc(tip.text)}</button>` : '';
-  const frame = `<button type="button" class="tg-machine-photo ${white ? 'wt-exercise-image' : 'bt-exercise-photo-frame'}" data-a="open" data-v="${m.id}" aria-label="Открыть тренажёр: ${esc(m.n)}">${photo(m, theme)}</button>`;
+  const frame = `<button type="button" class="tg-machine-photo ${white ? 'wt-exercise-image' : 'bt-exercise-photo-frame'}" data-a="open" data-v="${m.id}" aria-label="Открыть тренажёр: ${esc(m.n)}">${photo(m, theme, index)}</button>`;
   const record = white
     ? `<button type="button" class="ui-button ui-button-outline wt-record-button" data-a="open" data-v="${m.id}" aria-label="Записать: ${esc(m.n)}"><span class="button-label">ЗАПИСАТЬ</span></button>`
     : `<button type="button" class="ui-button ui-button-outline" data-a="open" data-v="${m.id}" aria-label="Записать: ${esc(m.n)}"><span class="button-label">ЗАПИСАТЬ</span><span class="ui-button-icon">${UI.icon('arrow', 19)}</span></button>`;

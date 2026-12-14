@@ -10,9 +10,14 @@ function present(){
  const shell=document.querySelector('.screen');if(!shell)return;
  const store=window.GymEquipment,theme=white?'white':'black';
  const placeholder=()=>store?.placeholder?.(theme)||'';
+ // The temporary native list is replaced by workout-presentation in the same frame.
+ // Don't clone state or request every original before lazy cards are mounted.
+ let state;
  shell.querySelectorAll('.phg').forEach(el=>{
+  if(window.GymRedesignCatalog && el.closest('#appcontent .mlist'))return;
   if(el.querySelector('img'))return;
-  const tile=el.closest('.mtile'),state=window.GymRedesignCatalog?.snapshot();
+  const tile=el.closest('.mtile');
+  state ??= window.GymRedesignCatalog?.snapshot();
   const record=state?.m.find(m=>m.id===Number(tile?.querySelector('[data-a="open"]')?.dataset.v));
   const reference=window.GymMachineLibrary.equipmentFor(record)?.id||'';
   const key=store?.ownKey(reference,'overview',theme);

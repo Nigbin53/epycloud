@@ -1,9 +1,9 @@
 /* The two presentations share the original product engine and local assets. */
-@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-400.ttf');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-500.ttf');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-600.ttf');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-700.ttf');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:RDRajdhani;src:url('../fitness-ui-kit/assets/rajdhani-300.ttf');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-400.woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-500.woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-600.woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:RDManrope;src:url('../fitness-ui-kit/assets/manrope-700.woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:RDRajdhani;src:url('../fitness-ui-kit/assets/rajdhani-300.woff2');font-weight:300;font-style:normal;font-display:swap}
 
 
 :root[data-redesign-theme]{

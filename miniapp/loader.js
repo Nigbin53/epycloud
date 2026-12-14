@@ -5,7 +5,7 @@
    3) Открывает основное приложение. */
 (function () {
   'use strict';
-  var APP = 'redesign/app.html?v=silver-matrix-20261214-1';
+  var APP = 'redesign/app.html?v=fast-equipment-20261214-1';
   var KEY = 'gym_redesign_app_v1';
   var META = 'gym_sync_meta_v1';
   var READY = 'gym_sync_ready_v1'; // sessionStorage: 'ok' — сверились с сервером, 'pending' — ещё нет
@@ -25,6 +25,11 @@
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
   if (!tg || !tg.initData || !cfg.API_BASE) { start(); return; }
   mark('pending');
+  // Warm the navigation cache while Telegram sync is in flight.
+  var hint = document.createElement('link');
+  hint.rel = 'prefetch';
+  hint.href = APP;
+  document.head.appendChild(hint);
 
   var done = false;
   var timer = setTimeout(function () { if (!done) { done = true; start(); } }, 4000);

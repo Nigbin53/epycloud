@@ -90,7 +90,7 @@
         + matches.map(equipment => {
           const count = state.m.filter(machine => library.equipmentFor(machine)?.id === equipment.id).length;
           return '<button type="button" class="eq-catalog-row" data-e="equipment" data-id="' + equipment.id + '">'
-            + '<img src="' + esc(picture(equipment)) + '" alt="" loading="lazy"><span class="eq-row-copy"><small>' + esc(equipment.group) + '</small><b>' + esc(equipment.name) + '</b><span>' + equipment.exerciseIds.length + ' ' + exerciseWord(equipment.exerciseIds.length) + (count ? ' · в моих: ' + count : '') + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
+            + '<img src="' + esc(picture(equipment)) + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(equipment.group) + '</small><b>' + esc(equipment.name) + '</b><span>' + equipment.exerciseIds.length + ' ' + exerciseWord(equipment.exerciseIds.length) + (count ? ' · в моих: ' + count : '') + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
         }).join('')
         + (!matches.length ? '<div class="eq-empty"><b>Ничего не найдено</b><p>Попробуй другое название или создай свой тренажёр.</p></div>' : '');
     } else {
@@ -105,7 +105,7 @@
         const equipment = library.equipmentFor(machine);
         const {cover, img} = library.photosFor(machine, theme());
         const src = cover || img || (equipment ? picture(equipment) : window.GymEquipment?.placeholder(theme()));
-        return '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(source(machine, state.m)) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
+        return '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(source(machine, state.m)) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
       }).join('') + (!matches.length ? '<div class="eq-empty"><b>Здесь пока пусто</b><p>Добавь оборудование из каталога или создай свою запись.</p></div>' : '');
     }
   }

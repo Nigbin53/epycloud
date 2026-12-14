@@ -37,11 +37,11 @@
 }
 
 /* styles.css */
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-400.ttf');font-weight:400;font-display:swap}
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-500.ttf');font-weight:500;font-display:swap}
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-600.ttf');font-weight:600;font-display:swap}
-@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-700.ttf');font-weight:700;font-display:swap}
-@font-face{font-family:Rajdhani;src:url('../fitness-ui-kit/assets/rajdhani-300.ttf');font-weight:300;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-400.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-500.woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-600.woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url('../fitness-ui-kit/assets/manrope-700.woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Rajdhani;src:url('../fitness-ui-kit/assets/rajdhani-300.woff2');font-weight:300;font-display:swap}
 @font-face{font-family:Barlow;src:url('../fitness-ui-kit/assets/barlow-300.ttf');font-weight:300;font-display:swap}
 :root[data-redesign-theme] .rd-approved-training{--ui-width:393px;--ui-height:852px;--ui-status-height:var(--rd-safe-top);--ui-header-height:52px;--ui-nav-height:66px;--ui-home-height:16px;--ui-page-pad:23px;--ui-header-pad:22px;--ui-field-height:49px;--ui-body-size:14px;--ui-body-leading:1.5;--ui-button-size:12px;--ui-panel-padding:var(--fit-space-4)}
 :root[data-redesign-theme] .rd-approved-training *{box-sizing:border-box}
@@ -483,7 +483,7 @@
 :root[data-redesign-theme="white"] .rd-approved-training .splash-scene{background:var(--white-paper)}
 :root[data-redesign-theme="white"] .rd-approved-training .splash-logo{filter:brightness(.18)}
 :root[data-redesign-theme="white"] .rd-approved-training .splash-car{mix-blend-mode:multiply;filter:grayscale(1)}
-:root[data-redesign-theme="white"] .rd-approved-training .white-metal-control{background:transparent url('../white/assets/steel-dial.png') center/114% no-repeat;border:0;box-shadow:none;color:var(--white-text)}
+:root[data-redesign-theme="white"] .rd-approved-training .white-metal-control{background:transparent url('../white/assets/steel-dial.webp') center/114% no-repeat;border:0;box-shadow:none;color:var(--white-text)}
 :root[data-redesign-theme="white"] .rd-approved-training .white-loading-spinner{width:14px;height:14px;border:1.5px solid var(--white-border);border-top-color:var(--white-accent);border-radius:50%;animation:white-spin 1s linear infinite;flex-shrink:0}
 :root[data-redesign-theme="white"] .rd-approved-training .is-loading{pointer-events:none}
 :root[data-redesign-theme="white"] .rd-approved-training .white-empty{padding:32px 16px;text-align:center;border:1px solid var(--white-border);border-radius:var(--white-radius-panel);color:var(--white-secondary)}
@@ -551,7 +551,7 @@
 :root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .ta-exercise .ta-exercise-photo{display:block;width:100%;max-width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center center;margin:0;filter:none;mask-image:none;-webkit-mask-image:none}
 :root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .ta-record{width:100%;margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--white-line)}
 :root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .ta-record>.wt-record-button{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) 24px;align-items:center;column-gap:12px;width:100%;height:58px;min-height:58px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font:500 9px/1.4 var(--white-font);letter-spacing:2px}
-:root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .wt-record-button:before{content:'';width:58px;height:58px;border:1px solid var(--wt-metal-rim);border-radius:50%;overflow:hidden;background:url('../white/assets/steel-dial.png') center/125% no-repeat;box-shadow:var(--wt-metal-shadow)}
+:root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .wt-record-button:before{content:'';width:58px;height:58px;border:1px solid var(--wt-metal-rim);border-radius:50%;overflow:hidden;background:url('../white/assets/steel-dial.webp') center/125% no-repeat;box-shadow:var(--wt-metal-shadow)}
 :root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .ta-record>.wt-record-button>.button-label{text-align:left}
 :root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .wt-record-button>.ui-button-icon{width:23px;height:23px;border:1px solid var(--white-text);border-radius:50%;color:var(--white-text)}
 :root[data-redesign-theme="white"] .rd-approved-training .ta-page.white-training-overview .wt-record-button>.ui-button-icon>.ui-icon{width:15px;height:15px}
@@ -586,7 +586,7 @@
 :root[data-redesign-theme="white"] .rd-approved-training.ta-detail-page.rd-approved-training.white-leg-detail .ta-load{margin:-13px 0 16px}
 :root[data-redesign-theme="white"] .rd-approved-training.ta-detail-page.rd-approved-training.white-leg-detail .ta-load-adjustment{justify-content:center;gap:20px}
 :root[data-redesign-theme="white"] .rd-approved-training.ta-detail-page.rd-approved-training.white-leg-detail .ta-load-adjustment>.ui-icon-button{width:52px;height:52px;min-width:52px;min-height:52px;border-radius:50%;color:var(--white-secondary)}
-:root[data-redesign-theme="white"] .rd-approved-training.ta-detail-page.rd-approved-training.white-leg-detail .ta-load-reading{position:relative;flex:0 0 104px;width:104px;height:104px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--wt-metal-rim);border-radius:50%;overflow:hidden;background:url('../white/assets/steel-dial.png') center/125% no-repeat;box-shadow:var(--wt-metal-shadow)}
+:root[data-redesign-theme="white"] .rd-approved-training.ta-detail-page.rd-approved-training.white-leg-detail .ta-load-reading{position:relative;flex:0 0 104px;width:104px;height:104px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--wt-metal-rim);border-radius:50%;overflow:hidden;background:url('../white/assets/steel-dial.webp') center/125% no-repeat;box-shadow:var(--wt-metal-shadow)}
 :root[data-redesign-theme="white"] .rd-approved-training.ta-detail-page.rd-approved-training.white-leg-detail .ta-load-reading:before{content:'';position:absolute;top:7px;left:calc(50% - 1px);width:1.5px;height:13px;background:var(--white-accent)}
 :root[data-silver][data-redesign-theme="white"] .rd-approved-training.ta-detail-page.white-leg-detail .ta-load-reading::before{
  left:50%;
