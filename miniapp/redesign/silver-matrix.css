@@ -1,0 +1,142 @@
+/* Matrix face for the two Silver instruments. The outer boxes keep their native size. */
+@font-face {
+  font-family: 'Tactile Matrix';
+  src: url('tactile-matrix.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+:root[data-silver][data-redesign-theme] #appcontent :is(.wchart.sl-matrix, .rd-approved-nutrition .na-budget) {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  container-type: inline-size;
+  background: #080808 !important;
+  color: #fafafa !important;
+  border-color: transparent !important;
+  box-shadow: 0 -1px 3px 1px #282d3257, 0 1.5px 1px 1px #fff, inset 0 0 0 1px #101011 !important;
+}
+:root[data-silver][data-redesign-theme] #appcontent :is(.wchart.sl-matrix, .rd-approved-nutrition .na-budget)::before {
+  content: '' !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 5px !important;
+  pointer-events: none;
+  border-radius: 16px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect x='.42' y='.42' width='2.16' height='2.16' rx='.15' fill='%231e1e1e'/%3E%3C/svg%3E") center / 3px 3px repeat !important;
+}
+:root[data-silver][data-redesign-theme] #appcontent .wchart.sl-matrix {
+  background: linear-gradient(155deg,#151515,#0b0b0b 85%) !important;
+}
+:root[data-silver][data-redesign-theme] #appcontent .wchart.sl-matrix::before {
+  content: none !important;
+}
+.sl-matrix .sl-reading { color: #f5f5f3; }
+.sl-matrix .sl-reading[data-active="true"] { color: #ffac27; }
+.sl-matrix .sl-plot {
+  position: absolute;
+  inset: 25% 0 0 15%;
+  touch-action: pan-y;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sl-matrix .sl-plot:focus-visible { outline: 1px solid #ffac27; outline-offset: -6px; border-radius: 16px; }
+:root[data-silver] #appcontent .sl-matrix {
+  --sl-highlight: #ffad32;
+  --sl-figures: -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-silver] #appcontent .sl-matrix .sl-axis {
+  fill: #afb0b2;
+  font: 500 14px/1 var(--sl-figures);
+  font-variant-numeric: tabular-nums;
+}
+.sl-matrix .sl-date { fill: #c5c5c6; }
+.sl-matrix .sl-date rect { fill: transparent; }
+.sl-matrix .sl-date[data-active="true"] { fill: var(--sl-highlight); font-weight: 650; }
+.sl-matrix .sl-date[data-active="true"] rect { fill: #ffad3226; }
+.sl-matrix .sl-readout, :root[data-silver] #appcontent .sl-range {
+  position: absolute;
+  top: 15.6%;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+.sl-matrix .sl-readout { left: 5%; font: 500 4.1cqw/1 var(--sl-figures); color: #fafafa; }
+.sl-readout .sl-mean-title { font: 400 5.35cqw/1 'Tactile Matrix',monospace; }
+.sl-readout strong { font: 600 4.05cqw/1 var(--sl-figures); }
+.sl-readout strong + span { margin-left: 2.4cqw; padding-left: 2.4cqw; border-left: 1px solid #555; color: #bebebe; font-size: 3.5cqw; }
+.sl-matrix .sl-date[data-empty="true"][data-active="false"] { fill: #888; }
+.sl-matrix .sl-readout { white-space: nowrap; }
+:root[data-silver] #appcontent .sl-range {
+  right: 4.4%;
+  gap: 0;
+}
+:root[data-silver] #appcontent .sl-range::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 8.6cqw;
+  transform: translateY(-50%);
+  background: #232324;
+  border-radius: 99px;
+  z-index: -1;
+}
+:root[data-silver][data-redesign-theme] #appcontent .sl-matrix .sl-range button {
+  display: grid;
+  place-items: center;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  height: 44px;
+  min-width: 44px;
+  font: 500 clamp(11.5px,3.65cqw,15px)/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif !important;
+  color: #b8b8ba !important;
+  text-shadow: none !important;
+  cursor: pointer;
+}
+:root[data-silver] #appcontent .sl-range button span { min-width: 17cqw; text-align: center; padding: 0 3cqw; margin: 0 .55cqw; line-height: 7.4cqw; border-radius: 50px; }
+:root[data-silver] #appcontent .sl-range button[aria-pressed="true"] span { background: #444446; color: #fff; }
+:root[data-silver] #appcontent .sl-range button:focus-visible span { outline: 2px solid #ffa51f; outline-offset: 2px; }
+
+/* Keep the native button, three columns, text nodes and live calorie updates. */
+:root[data-silver][data-redesign-theme] #appcontent .rd-approved-nutrition .na-budget {
+  --sl-panel-white: #fafafa;
+  border: 1px solid #080808 !important;
+  border-radius: 24px !important;
+  padding: 22px 20px 18px !important;
+}
+:root[data-silver][data-redesign-theme] #appcontent .rd-approved-nutrition .na-budget :is(.ui-feature-title,.ui-metric,.ui-button,.ui-button *,.ui-caption) {
+  color: var(--sl-panel-white) !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+:root[data-silver][data-redesign-theme] #appcontent .rd-approved-nutrition .na-budget .ui-feature-title {
+  font: 400 clamp(14px,6cqw,19px)/1 'Tactile Matrix',monospace !important;
+  text-transform: uppercase;
+  letter-spacing: normal !important;
+  white-space: nowrap;
+}
+:root[data-silver][data-redesign-theme] #appcontent .rd-approved-nutrition .na-budget-metrics > div {
+  border-color: #494949 !important;
+  container-type: inline-size;
+}
+:root[data-silver][data-redesign-theme] #appcontent .rd-approved-nutrition .na-budget-metrics .ui-caption {
+  --sl-panel-white: #c8c8c8;
+  font: 400 clamp(10px,calc(2px + 12cqw),12px)/15px Arial,sans-serif !important;
+  letter-spacing: 0 !important;
+}
+:root[data-silver][data-redesign-theme] #appcontent .rd-approved-nutrition .na-budget-metrics .ui-metric {
+  font: 400 min(30px,calc(100cqw / var(--sl-width,3.25)),7.1vw)/31.05px 'Tactile Matrix',monospace !important;
+  text-align: left !important;
+  letter-spacing: normal !important;
+  white-space: nowrap;
+}
+
+/* Let long calorie counts in the narrower centre column use the inner gutters. */
+:root[data-silver][data-redesign-theme] #appcontent .rd-approved-nutrition .na-budget-metrics > div:nth-child(2) .ui-metric {
+  font-size: min(30px,calc((100cqw + 10px) / var(--sl-width,3.25)),7.1vw) !important;
+  margin-left: clamp(-5px,calc((100cqw - min(30px, 7.1vw) * var(--sl-width,3.25)) / 2),0px) !important;
+  margin-right: -5px;
+}

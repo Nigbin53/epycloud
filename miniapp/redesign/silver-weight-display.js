@@ -20,7 +20,9 @@
   let step=niceStep(Math.max(1,(max-min)*.7)),center=Math.floor((min+max)/step)*step/2;
   while(min<center-step+step*.1||max>center+step-step*.1){step=niceStep(step*1.1);center=Math.floor((min+max)/step)*step/2;}
   const first=rows[0]?.t,last=rows.at(-1)?.t,span=last-first;
-  const points=rows.map(e=>({x:span?206+(e.t-first)/span*1095:1301,y:225+(center+step-e.w)/(step*2)*343}));
+  const points=rows.map(e=>({
+   value:format(e.w),date:monthly?months[new Date(e.t).getMonth()]:dateLabel(e.t),
+   x:span?206+(e.t-first)/span*1095:1301,y:225+(center+step-e.w)/(step*2)*343}));
   let dates=[];
   if(rows.length){
    if(monthly)dates=rows.map(e=>e.t).filter((_,i)=>i===0||i===rows.length-1||i%Math.max(1,Math.ceil((rows.length-1)/6))===0);

@@ -49,7 +49,14 @@ function update(page,data,white){
  // Не подставляем бюджет текущей недели в старую запись из истории.
  if(!data.week){page.querySelector('.na-budget')?.remove();return;}
  const weekly=[Math.max(0,data.week.budget-data.week.used),data.week.used,Math.max(0,data.week.sunday)];
- page.querySelectorAll('.na-budget-metrics .ui-metric').forEach((el,i)=>el.textContent=number(weekly[i]));
+ page.querySelectorAll('.na-budget-metrics .ui-metric').forEach((el,i)=>{
+  const label=number(weekly[i]);
+  el.textContent=label;
+  if(!white)return;
+  // Matrix glyphs advance 0.6 em per digit and 0.235 em per separator.
+  const digits=label.replace(/\s/g,'').length;
+  el.style.setProperty('--sl-width',String(digits*.6+(label.length-digits)*.235+.02));
+ });
 }
 function present(){
  scheduled=false;
