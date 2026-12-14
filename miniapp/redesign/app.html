@@ -3164,7 +3164,7 @@ function kbMealsFor(key,past){
 function favoriteAddButton(compact,id,label,key){
   var cls=compact?"kn-favadd":"kv-add",action=compact?"kbfavadd":"kvinc";
   var icon=compact?kic("plus",20,2.2):kbSvgPlus(22,2.4);
-  return '<button type="button" class="'+cls+' sl-tactile-button" data-a="'+action+'" data-v="'+esc(id)+'" aria-label="'+esc(label)+'">'+icon+silverTactileFace(key,true,true)+'</button>';
+  return '<button type="button" class="'+cls+' sl-tactile-button" data-a="'+action+'" data-v="'+esc(id)+'" aria-label="'+esc(label)+'">'+icon+silverTactileFace(key,true)+'</button>';
 }
 function kbFavRow(f,meal,index){
   var tag=f.kind==="recipe"?"рецепт":f.kind==="set"?"набор":"";
