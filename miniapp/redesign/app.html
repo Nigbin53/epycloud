@@ -4783,7 +4783,8 @@ function silverTactileFace(key, plus, silver){
   var path=plus?"M20 8v24M8 20h24":"M8 20h24";
   var gradient=(silver?"sl-tactile-silver-":"sl-tactile-amber-")+key;
   var colors=silver?["#555d63","#91999e","#f9fbfc","#b2bac0","#555d63"]:["#9c4900","#e08b08","#ffd36a","#ffb321","#9c4900"];
-  var stops=[0,.4,.5,.6,1].map(function(offset,i){return '<stop offset="'+offset+'" stop-color="'+colors[i]+'"/>'}).join("");
+  var offsets=silver?[0,.33,.5,.67,1]:[0,.4,.5,.6,1];
+  var stops=offsets.map(function(offset,i){return '<stop offset="'+offset+'" stop-color="'+colors[i]+'"/>'}).join("");
   return '<span class="sl-tactile-face" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false">'
     +'<defs><linearGradient id="'+gradient+'" gradientUnits="userSpaceOnUse" x1="8" y1="32" x2="32" y2="8">'+stops+'</linearGradient></defs>'
     +'<path d="'+path+'" fill="none" stroke="'+(silver?"#454b50":"#713600")+'" stroke-width="3.2" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="url(#'+gradient+')" stroke-width="2.4" stroke-linecap="round"/></svg></span>';
