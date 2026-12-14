@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" as="style" href="app-bundle.css?v=fc93db4533fc">
-<link rel="preload" as="script" href="app-bundle.js?v=2ea11972e806">
+<link rel="preload" as="style" href="app-bundle.css?v=e446c3bd132b">
+<link rel="preload" as="script" href="app-bundle.js?v=d2058735590b">
 <link rel="preload" as="script" href="silver-weight-display.js?v=4">
 <link rel="preload" as="script" href="silver-matrix.js?v=6">
 <link rel="preload" as="script" href="../equipment/library-data.js?v=2">
@@ -1678,7 +1678,7 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 :root[data-theme="b"] .kg-tab.on,:root[data-theme="b"] .ki-tab.on{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 5px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.35)}
 /*</kbD:clear>*/
 </style>
-<link rel="stylesheet" href="app-bundle.css?v=fc93db4533fc">
+<link rel="stylesheet" href="app-bundle.css?v=e446c3bd132b">
 <script src="silver-weight-display.js?v=4"></script>
 <script src="silver-matrix.js?v=6"></script>
 <script src="../equipment/library-data.js?v=2"></script>
@@ -3161,11 +3161,16 @@ function kbMealsFor(key,past){
     return h+'</div>';
   }).join("");
 }
-function kbFavRow(f,meal){
+function favoriteAddButton(compact,id,label,key){
+  var cls=compact?"kn-favadd":"kv-add",action=compact?"kbfavadd":"kvinc";
+  var icon=compact?kic("plus",20,2.2):kbSvgPlus(22,2.4);
+  return '<button type="button" class="'+cls+' sl-tactile-button" data-a="'+action+'" data-v="'+esc(id)+'" aria-label="'+esc(label)+'">'+icon+silverTactileFace(key,true,true)+'</button>';
+}
+function kbFavRow(f,meal,index){
   var tag=f.kind==="recipe"?"рецепт":f.kind==="set"?"набор":"";
   return '<div class="kn-fav"><div class="kn-favi"><div class="n"><span>'+esc(f.n)+'</span>'+(tag?'<i>'+tag+'</i>':'')+'</div><div class="s">'+thous(f.k)+' ккал · Б '+Math.round(f.p)+' · У '+Math.round(f.c)+' · Ж '+Math.round(f.f)+'</div></div>'
     +(String(f.id).indexOf("fq:")===0?'':'<button class="kn-favedit" data-a="kvedit" data-v="'+esc(f.id)+'" aria-label="Изменить '+esc(f.n)+'">'+kic("pen",17,2)+'</button><button class="kn-favdel" data-a="kvdel" data-v="'+esc(f.id)+'" aria-label="Удалить '+esc(f.n)+' из избранного">'+kic("trash",17,2)+'</button>')
-    +'<button class="kn-favadd" data-a="kbfavadd" data-v="'+esc(f.id)+'" aria-label="Добавить '+esc(f.n)+' в '+MEAL_IN[meal]+'">'+kic("plus",20,2.2)+'</button></div>';
+    +favoriteAddButton(true,f.id,"Добавить "+f.n+" в "+MEAL_IN[meal],"fav-main-"+index)+'</div>';
 }
 function kbInsightsCard(){
   var tk=kbToday(),days=[],maxK=1;
@@ -3216,7 +3221,7 @@ function kbMainHtml(){
   var ff=kbFavFilter||NOW,favs=kbFavAll().filter(function(f){return (f.when||[]).indexOf(ff)>=0}).slice(0,3);
   h+='<section class="kn-favs" aria-label="Мои блюда"><div class="kn-favh"><h3>Избранное</h3><span><button class="kn-ffbtn'+(kbMenuOpen?' on':'')+'" data-a="kbmenu" aria-haspopup="menu" aria-expanded="'+kbMenuOpen+'" aria-label="Показать избранное для: '+ff+'">'+ff+kic("chev",12,2.6)+'</button><button class="kn-all" data-a="kbopen" data-v="kbFav">Все ›</button></span>'
     +(kbMenuOpen?'<div class="kn-menu" role="menu" aria-label="Какие избранные показать">'+MEALS.map(function(m){var on=m===ff;return '<button role="menuitemradio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="kbff" data-v="'+m+'"><span>'+m+'</span>'+(on?kic("check",16,2.6):'')+'</button>'}).join("")+'</div>':'')
-    +'</div>'+(favs.length?favs.map(function(f){return kbFavRow(f,ff)}).join(""):'<div class="kn-favempty">Для '+MEAL_FROM[ff]+' пока ничего нет. Нажми ☆ у блюда — оно сохранится сюда.</div>')+'</section>';
+    +'</div>'+(favs.length?favs.map(function(f,i){return kbFavRow(f,ff,i)}).join(""):'<div class="kn-favempty">Для '+MEAL_FROM[ff]+' пока ничего нет. Нажми ☆ у блюда — оно сохранится сюда.</div>')+'</section>';
   var w=kbWaterGet(key),ex=Math.max(0,w-8)*250;
   h+='<section class="kn-card kn-water" aria-label="Вода"><div class="kn-cardh"><h3>Вода</h3><span><b>'+kbLiters(w)+'</b> / 2 л</span></div>'
     +(w>=8?'<div class="kn-wdone" role="status">'+(ex?'Норма выполнена · +'+ex+' мл сверху':'Норма воды выполнена')+'</div>':'')
@@ -3851,7 +3856,7 @@ function kvRow(d,M,faceKey){
     +'<button class="kv-pin'+(pinned?' on':'')+'" data-a="kvpin" data-v="'+id+'" aria-pressed="'+pinned+'" aria-label="'+(set?nm+' — набор, всегда в избранном':(pinned?'Открепить '+nm:'Закрепить '+nm))+'"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true">'+KI.star+'</svg></button>'
     +'<div class="kv-ri"><div class="kv-rn"><b>'+nm+'</b>'+(tag?'<i class="kv-tag">'+tag+'</i>':'')+'</div><div class="kv-rs">'+sub+'</div></div>'
     +(kbFavById(d.id)?'<button class="kv-edit" data-a="kvedit" data-v="'+id+'" aria-label="Изменить '+nm+'">'+kic("pen",17,2)+'</button><button class="kv-del" data-a="kvdel" data-v="'+id+'" aria-label="Удалить '+nm+' из избранного">'+kic("trash",17,2)+'</button>':'')
-    +(cnt===0?'<button class="kv-add sl-tactile-button" data-a="kvinc" data-v="'+id+'" aria-label="Добавить '+nm+'">'+kbSvgPlus(22,2.4)+silverTactileFace(faceKey,true,true)+'</button>'
+    +(cnt===0?favoriteAddButton(false,d.id,"Добавить "+d.n,faceKey)
       :'<div class="kv-cnt"><button data-a="kvdec" data-v="'+id+'" aria-label="Убрать одну порцию">−</button><span>'+cnt+'</span><button data-a="kvinc" data-v="'+id+'" aria-label="Добавить ещё порцию">+</button></div>')
     +'</div>';
 }
@@ -5481,6 +5486,6 @@ try{
 /* Тумблер «Неделя / Месяц» (White): нажатие на саму дорожку переключает на другой вариант */
 document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classList||!sg.classList.contains("seg"))return;var off=sg.querySelector("button:not(.on)");if(off)off.click()});
 </script>
-<script src="app-bundle.js?v=2ea11972e806"></script>
+<script src="app-bundle.js?v=d2058735590b"></script>
 </body>
 </html>

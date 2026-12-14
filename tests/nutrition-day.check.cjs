@@ -144,3 +144,27 @@ test('Пустой дневник и запись из другой недели
   await checkDay(old,'2026-11-5',0,0,2600);
   assert.equal(await old.locator('.na-budget').count(),0);
 });
+
+test('Silver uses the same silver plus in both favorites lists and keeps the protein tip amber', async t => {
+  const fruit = state.kbFav[0];
+  const set = {...fruit,id:'pair',kind:'set',n:'Фрукты',items:[fruit,{...fruit,n:'Груша'}],k:100};
+  const page = await open(t,{...state,redesignTheme:'white',kbFav:[fruit,set]});
+  const quick = page.locator('.kn-favadd[data-v="pair"]');
+  await quick.waitFor();
+  async function checkPlus(button, color) {
+    const face = button.locator('.sl-tactile-face');
+    assert.ok(await face.isVisible());
+    assert.equal(await face.locator('stop').first().getAttribute('stop-color'),color);
+    assert.equal(await button.locator('.sl-face').count(),0);
+  }
+  await checkPlus(quick,'#555d63');
+  await checkPlus(page.locator('[data-a="kbtip"]').first(),'#9c4900');
+  await quick.click();
+  await page.waitForFunction(()=>GymRedesignCatalog.snapshot().food.length===4);
+  await page.locator('.na-favorite-action button').click();
+  const full = page.locator('.kv-add[data-v="fruit"]');
+  await full.waitFor();
+  await checkPlus(full,'#555d63');
+  await full.click();
+  await page.waitForFunction(()=>GymRedesignCatalog.snapshot().food.length===5);
+});
