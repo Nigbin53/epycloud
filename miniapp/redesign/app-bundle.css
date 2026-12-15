@@ -6034,9 +6034,9 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
   :root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[src*="/equipment/silver/"]){--photo-bleed:16px}
 }
 
-/* Silver row detail: crop only the transparent side margins, keeping the cloth visible. */
+/* Silver row detail: let the cloth extend to the edges while keeping the machine centered. */
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[data-equipment-cutout]){
-  aspect-ratio:1822/1018;
+  aspect-ratio:1822/1686;
 }
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[data-equipment-cutout]{
   object-fit:cover!important;
