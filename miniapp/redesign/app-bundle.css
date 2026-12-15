@@ -6036,10 +6036,20 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
 
 /* Silver row detail: let the cloth extend to the edges while keeping the machine centered. */
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[data-equipment-cutout]){
+  /* Reserve the header, weight dial and bottom navigation before sizing the photo.
+     Use the transparent top and bottom of the cutout as spacing. */
   aspect-ratio:1822/1686;
+  margin-top:-10px!important;
+  margin-bottom:10px!important;
+  --row-fixed:calc(var(--rd-safe-top) + 156px + var(--row-title-extra, 0px) + 104px + var(--rd-nav-height) + var(--rd-safe-bottom));
+  max-height:max(120px, 100vh - var(--row-fixed));
+  max-height:max(120px, 100dvh - var(--row-fixed));
 }
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[data-equipment-cutout]{
   object-fit:cover!important;
+}
+:root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-title.eq-long-name){
+  --row-title-extra:32px;
 }
 
 /* Matrix face for the two Silver instruments. The outer boxes keep their native size. */
