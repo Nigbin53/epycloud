@@ -42,7 +42,7 @@
       const hero = layers.querySelector('.ta-detail-hero');
       const rear = layers.querySelector('.ta-detail-hero-back');
       const machine = page?.dataset.equipmentMachine || 'leg-press';
-      if (!hero || hero.dataset.equipmentPersonal === 'true') return;
+      if (!hero || hero.dataset.equipmentPersonal === 'true' || hero.dataset.equipmentCutout === 'true') return;
       if (page && store.ownKey && !store.ownKey(page.dataset.equipmentRef, 'detail', theme)) {
         // у тренажёра пока нет своего фото — заглушка одним слоем
         placeholder(hero, theme);

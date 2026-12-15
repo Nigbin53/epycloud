@@ -887,9 +887,14 @@ function present(){
  page.dataset.equipmentName=data.machine.n;
  const hero=page.querySelector('.ta-detail-hero');
  const layers=page.querySelector('.ta-detail-photo-layers');
- if(data.working.img)hero.dataset.equipmentPersonal='true';
  const key=window.GymEquipment?.ownKey(data.machine,'detail',theme);
- hero.src=data.working.img||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
+ const selectedPhoto=data.working.img;
+ const rowCutout=theme==='white' && (selectedPhoto==='../equipment/silver/plate-row.webp' ||
+   (!selectedPhoto && ['plate-row','seated-row'].includes(equipment?.slug) && !window.GymEquipment.current(key)));
+ if(selectedPhoto)hero.dataset.equipmentPersonal='true';
+ if(rowCutout)hero.dataset.equipmentCutout='true';
+ hero.src=rowCutout?'../equipment/silver/plate-row-cutout.webp':
+   selectedPhoto||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
  page.querySelector('.ta-detail-hero-back')?.remove();
  layers.classList.add('equipment-single-image');
  if(window.gymPhotoOffer)layers.insertAdjacentHTML('afterend',window.gymPhotoOffer(data.machine,theme));
@@ -2872,7 +2877,7 @@ window.addEventListener('blur', holdStop);
       const hero = layers.querySelector('.ta-detail-hero');
       const rear = layers.querySelector('.ta-detail-hero-back');
       const machine = page?.dataset.equipmentMachine || 'leg-press';
-      if (!hero || hero.dataset.equipmentPersonal === 'true') return;
+      if (!hero || hero.dataset.equipmentPersonal === 'true' || hero.dataset.equipmentCutout === 'true') return;
       if (page && store.ownKey && !store.ownKey(page.dataset.equipmentRef, 'detail', theme)) {
         // у тренажёра пока нет своего фото — заглушка одним слоем
         placeholder(hero, theme);

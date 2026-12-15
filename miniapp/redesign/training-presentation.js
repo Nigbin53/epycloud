@@ -66,9 +66,14 @@ function present(){
  page.dataset.equipmentName=data.machine.n;
  const hero=page.querySelector('.ta-detail-hero');
  const layers=page.querySelector('.ta-detail-photo-layers');
- if(data.working.img)hero.dataset.equipmentPersonal='true';
  const key=window.GymEquipment?.ownKey(data.machine,'detail',theme);
- hero.src=data.working.img||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
+ const selectedPhoto=data.working.img;
+ const rowCutout=theme==='white' && (selectedPhoto==='../equipment/silver/plate-row.webp' ||
+   (!selectedPhoto && ['plate-row','seated-row'].includes(equipment?.slug) && !window.GymEquipment.current(key)));
+ if(selectedPhoto)hero.dataset.equipmentPersonal='true';
+ if(rowCutout)hero.dataset.equipmentCutout='true';
+ hero.src=rowCutout?'../equipment/silver/plate-row-cutout.webp':
+   selectedPhoto||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
  page.querySelector('.ta-detail-hero-back')?.remove();
  layers.classList.add('equipment-single-image');
  if(window.gymPhotoOffer)layers.insertAdjacentHTML('afterend',window.gymPhotoOffer(data.machine,theme));

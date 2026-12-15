@@ -6034,6 +6034,14 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
   :root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[src*="/equipment/silver/"]){--photo-bleed:16px}
 }
 
+/* Silver row detail: crop only the transparent side margins, keeping the cloth visible. */
+:root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[data-equipment-cutout]){
+  aspect-ratio:1822/1018;
+}
+:root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[data-equipment-cutout]{
+  object-fit:cover!important;
+}
+
 /* Matrix face for the two Silver instruments. The outer boxes keep their native size. */
 @font-face {
   font-family: 'Tactile Matrix';
