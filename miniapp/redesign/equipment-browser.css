@@ -46,11 +46,14 @@
 
 .eq-browser :is(.rd-medit-save,.rd-medit-cancel){border-radius:999px;min-height:48px;padding:10px 20px;font:500 14px/1.4 var(--rd-font);cursor:pointer}
 
-/* Silver series photos share one wide frame, from the catalog to the workout. */
+/* Wide catalog covers and square detail photos use separate frames. */
 .eq-browser :is(.eq-catalog-row,.eq-detail-image) img[src*="/equipment/silver/"],
-.rd-medit-pick:has(img[src*="/equipment/silver/"]){
+.rd-medit-pick:not(.studio-square):has(img[src*="/equipment/silver/"]){
   height:auto!important;aspect-ratio:1822/863!important;object-fit:contain;
 }
+.rd-medit-pick.ph.studio-square{aspect-ratio:1}
+/* Keep the black outer edge of the studio source outside the preview. */
+.rd-medit-pick.studio-square img{transform:scale(1.08)}
 :root[data-redesign-theme] #appcontent .rd-workout .tg-machine-photo:has(>img[src*="/equipment/silver/"]){
   aspect-ratio:1822/863!important;height:auto!important;
 }

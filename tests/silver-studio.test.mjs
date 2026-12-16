@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile, stat} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 
-test('Silver studio uses matching full photos and lightweight covers only for catalog assets', async () => {
+test('Silver uses studio photos only inside machines and keeps the original wide covers', async () => {
   const root = new URL('../miniapp/', import.meta.url);
   const read = path => readFile(new URL(path, root), 'utf8');
   const {equipment} = JSON.parse(await read('equipment/library.json'));
@@ -15,16 +15,20 @@ test('Silver studio uses matching full photos and lightweight covers only for ca
   })});
   const store = window.GymEquipment;
   await store.ready;
+  assert.ok(items.length);
   for (const {slug,photo} of items) {
     const art = store.studioPhoto('../'+photo,'white');
     assert.ok(art, slug);
-    assert.equal(art.cover, '../equipment/silver/studio2/'+slug+'-wide.webp');
-    assert.equal(store.resolve(slug+'/overview/white'),new URL(art.cover,'https://example.org/app/redesign/').href);
-    assert.equal(store.resolve(slug+'/overview/black'),'https://example.org/app/'+photo);
+    const original = 'https://example.org/app/'+photo;
+    const detail = new URL(art.detail,'https://example.org/app/redesign/').href;
+    assert.notEqual(detail, original);
+    assert.equal(store.resolve(slug+'/detail/white'),detail);
+    assert.equal(store.resolve(slug+'/overview/white'),original);
+    assert.equal(store.resolve(slug+'/overview/black'),original);
+    assert.equal(store.resolve(slug+'/detail/black'),original);
     assert.equal(store.studioPhoto('../'+photo,'black'),undefined);
-    assert.ok((await stat(new URL(art.cover.slice(3),root))).size<=150*1024);
+    assert.ok((await stat(new URL(photo,root))).size<=150*1024);
     assert.ok((await stat(new URL(art.detail.slice(3),root))).size>0);
   }
-  assert.equal(store.coverFor('uploads/leg-press.webp','white'),'uploads/leg-press.webp');
   assert.equal(store.studioPhoto('uploads/leg-press.webp','white'),undefined);
 });

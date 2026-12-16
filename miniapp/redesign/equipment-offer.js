@@ -10,7 +10,7 @@
     return `<details class="eq-photo-offer" data-mid="${machine.id}" data-photo-id="${esc(match.id)}" data-theme-name="${theme}">
       <summary><span aria-hidden="true">${UI.icon('camera', 17)}</span>Есть фото из каталога${UI.icon('next', 15)}</summary>
       <div class="eq-offer-content">
-        <img src="${esc(window.GymEquipment.coverFor(match.src, theme))}" alt="${esc(match.name)}" loading="lazy" decoding="async">
+        <img src="${esc(match.src)}" alt="${esc(match.name)}" loading="lazy" decoding="async">
         <b>${esc(match.name)}</b>
         <p>Использовать это фото для заставки и страницы тренажёра ${scope}? Вернуть прежние фото можно в редакторе.</p>
         <div><button type="button" data-photo-decision="accept">Использовать фото</button>

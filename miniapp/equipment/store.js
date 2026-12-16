@@ -65,15 +65,12 @@
     if (!path) continue;
     const stem = '../equipment/silver/studio2/' + slug;
     studio.set('../' + path, {
-      height, centre, original: slug === 'plate-row', cover: stem + '-wide.webp',
+      height, centre, original: slug === 'plate-row',
       detail: slug === 'plate-row' ? '../equipment/silver/plate-row-studio-cutout.webp' : stem + '.webp'
     });
   }
   function studioPhoto(src, theme) {
     return theme === 'white' ? studio.get(src) : undefined;
-  }
-  function coverFor(src, theme) {
-    return studioPhoto(src, theme)?.cover || src;
   }
   function bundled(key) {
     const parts = key?.split('/');
@@ -82,8 +79,9 @@
   }
   function resolve(key) {
     const photo = bundled(key);
-    const cover = key?.endsWith('/overview/white') && studioPhoto('../' + photo, 'white')?.cover;
-    const path = current(key)?.url || (cover && cover.slice(3)) || photo || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
+    // Square studio images belong exclusively to the Silver detail screen.
+    const detail = photo && key.endsWith('/detail/white') && studioPhoto('../' + photo, 'white')?.detail;
+    const path = current(key)?.url || (detail && detail.slice(3)) || photo || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
     return path ? absolute(path) : null;
   }
   /* Display names never resolve photos. Personal records need explicit catalog provenance. */
@@ -135,7 +133,7 @@
   // Frames may start before the preview server is ready. Defaults still render.
   ready.catch(() => {});
   window.GymEquipment = {
-    ready, refresh, resolve, current, studioPhoto, coverFor,
+    ready, refresh, resolve, current, studioPhoto,
     getCatalog: () => catalog,
     getManifest: () => manifest,
     getMachines: () => machines.filter(item => !item.retired),

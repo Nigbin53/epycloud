@@ -34,7 +34,7 @@ function machineImage(machine) {
   const { cover, img } = machine ? library.photosFor(machine, theme) : {};
   const equipment = library.equipmentFor(machine);
   const key = equipment && store?.ownKey(equipment.id, 'overview', theme);
-  const picture = store.coverFor(cover || img, theme) || (key && store.resolve(key)) || (equipment?.photo && new URL(equipment.photo, assetRoot).href);
+  const picture = cover || img || (equipment?.photo && new URL(equipment.photo, assetRoot).href) || (key && store.resolve(key));
   const fallback = equipment && !equipment.photo && new URL('equipment/illustrations/' + equipment.slug + '-' + theme + '.svg?v=2', assetRoot).href;
   const src = picture || fallback;
   return '<span class="rd-plan-media" aria-hidden="true">' + UI.icon('dumbbell', 25)

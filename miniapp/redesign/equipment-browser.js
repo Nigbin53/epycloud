@@ -11,7 +11,7 @@
   let box = null, panel = null, tab = 'catalog', query = '', group = 'Все', chosen = null, draft = null, trigger = null;
   let screen = null, wasInert = false;
   function picture(equipment) {
-    if (equipment.photo) return window.GymEquipment.coverFor('../' + equipment.photo, theme());
+    if (equipment.photo) return new URL(equipment.photo, base).href;
     const key = window.GymEquipment?.ownKey(equipment.id, 'overview', theme());
     return key ? window.GymEquipment.resolve(key) : new URL('equipment/illustrations/' + equipment.slug + '-' + theme() + '.svg?v=2', base).href;
   }
@@ -104,7 +104,7 @@
       host.innerHTML = '<p class="eq-count">В моём списке: ' + matches.length + '</p>' + matches.map(machine => {
         const equipment = library.equipmentFor(machine);
         const {cover, img} = library.photosFor(machine, theme());
-        const src = window.GymEquipment.coverFor(cover || img, theme()) || (equipment ? picture(equipment) : window.GymEquipment?.placeholder(theme()));
+        const src = cover || img || (equipment ? picture(equipment) : window.GymEquipment?.placeholder(theme()));
         return '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(source(machine, state.m)) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
       }).join('') + (!matches.length ? '<div class="eq-empty"><b>Здесь пока пусто</b><p>Добавь оборудование из каталога или создай свою запись.</p></div>' : '');
     }

@@ -3,6 +3,13 @@
 'use strict';let scheduled=false,pressedSaveId=null;
 const fmt=n=>Number(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ');
 function hook(button,action,value,label){button.removeAttribute('data-action');button.dataset.a=action;if(value!==undefined)button.dataset.v=String(value);if(label)button.setAttribute('aria-label',label);}
+function detailStudio(machine,theme,img,choice){
+ const store=window.GymEquipment;
+ if(img)return choice?.img && store.studioPhoto(img,theme);
+ const equipment=window.GymMachineLibrary.equipmentFor(machine);
+ const bundled=equipment?.slug==='seated-row'?'equipment/silver/plate-row.webp':equipment?.photo;
+ return bundled && !store.current(store.ownKey(machine,'detail',theme)) && store.studioPhoto('../'+bundled,theme);
+}
 function present(){
  scheduled=false;
  const sheet=document.querySelector('#ov.on>.msheet');if(!sheet||sheet.querySelector('.rd-approved-training'))return;
@@ -68,12 +75,8 @@ function present(){
  const layers=page.querySelector('.ta-detail-photo-layers');
  const key=window.GymEquipment?.ownKey(data.machine,'detail',theme);
  const selectedPhoto=data.working.img;
- const store=window.GymEquipment;
- const bundled=equipment?.slug==='seated-row'?'equipment/silver/plate-row.webp':equipment?.photo;
  const choice=window.GymMachineLibrary.photoPair(data.machine,theme).photoChoice;
- const studio=selectedPhoto
-   ? (choice?.img && store.studioPhoto(selectedPhoto,theme))
-   : (bundled && !store.current(key) && store.studioPhoto('../'+bundled,theme));
+ const studio=detailStudio(data.machine,theme,selectedPhoto,choice);
  if(selectedPhoto)hero.dataset.equipmentPersonal='true';
  if(studio){
   hero.style.setProperty('--studio-height', studio.height+'%');
@@ -331,9 +334,11 @@ function openEditor(machine,theme){
   const scrollTop=box.firstElementChild?.scrollTop||0;
   const {img,cover}=library.photosFor(photos,theme);
   const bundled=library.equipmentFor(machine)?.photo;
-  const preview=window.GymEquipment.coverFor(img||(bundled?'../'+bundled:''),theme);
-  const coverPreview=window.GymEquipment.coverFor(cover||preview,theme);
   const choice=library.photoPair(photos,theme).photoChoice;
+  const studio=detailStudio(machine,theme,img,choice);
+  const original=img||(bundled?'../'+bundled:'');
+  const preview=studio?.detail||original;
+  const coverPreview=cover||original;
   const hasSeries=choice?.img||choice?.cover;
   const suggested=library.photoSuggestion({...machine,...photos},theme,true);
   const shared=photos.photosShared!==false;
@@ -358,7 +363,7 @@ function openEditor(machine,theme){
       :suggested&&choice?.id===suggested.id?'<button type="button" class="eq-offer-reset" data-m="retryPhoto"'+disabled+'>Снова предложить фото из каталога</button>':'')
    +'<div class="rd-medit-photos">'
    +'<div class="rd-medit-ph"><div class="rd-medit-lbl">Фото тренажёра<small>на странице тренажёра</small></div>'
-   +'<label class="rd-medit-pick ph">'+(preview?'<img alt="" src="'+meditEsc(preview)+'">':'<span>+ Выбрать</span>')+'<input type="file" accept="image/*" data-m="img" hidden></label>'
+   +'<label class="rd-medit-pick ph'+(studio?' studio-square':'')+'">'+(preview?'<img alt="" src="'+meditEsc(preview)+'">':'<span>+ Выбрать</span>')+'<input type="file" accept="image/*" data-m="img" hidden></label>'
    +(img?'<button type="button" class="rd-medit-rm" data-m="rmimg">Убрать</button>':'')+'</div>'
    +'<div class="rd-medit-ph wide"><div class="rd-medit-lbl">Заставка<small>широкая, в списке тренировок</small></div>'
    +'<label class="rd-medit-pick wd">'+(coverPreview?'<img alt="" src="'+meditEsc(coverPreview)+'">':'<span>+ Выбрать</span>')+'<input type="file" accept="image/*" data-m="cover" hidden></label>'
