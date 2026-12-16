@@ -105,7 +105,10 @@
         const equipment = library.equipmentFor(machine);
         const {cover, img} = library.photosFor(machine, theme());
         const src = cover || img || (equipment ? picture(equipment) : window.GymEquipment?.placeholder(theme()));
-        return '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(source(machine, state.m)) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
+        const status = (machine.hiddenFromGroup ? 'Скрыт · ' : '') + source(machine, state.m);
+        const row = '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(status) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
+        if (!machine.hiddenFromGroup) return row;
+        return '<div class="eq-hidden-machine">' + row + '<button type="button" data-e="restoreGroup" data-id="' + machine.id + '" aria-label="Вернуть ' + esc(machine.n) + ' в группу «' + esc(machine.g) + '»">Вернуть</button></div>';
       }).join('') + (!matches.length ? '<div class="eq-empty"><b>Здесь пока пусто</b><p>Добавь оборудование из каталога или создай свою запись.</p></div>' : '');
     }
   }
@@ -151,6 +154,9 @@
     else if (action === 'equipment') { chosen = button.dataset.id; draw(); panel.scrollTop = 0; }
     else if (action === 'custom') { close(); window.gymOpenCustomMachine(); }
     else if (action === 'personal') { const id = Number(button.dataset.id); close(); window.gymOpenPersonalMachine(id); }
+    else if (action === 'restoreGroup') {
+      if (window.gymMachineEdit(Number(button.dataset.id), {hiddenFromGroup:false})) close();
+    }
     else if (action === 'prepare') {
       const exercise = library.getExercise(button.dataset.id);
       draft = {id:exercise.id, another:button.dataset.another === 'true', name:exercise.name, location:'', weight:'', step:library.defaultWeightStep, loadMode:exercise.loadMode};

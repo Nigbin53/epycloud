@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" as="style" href="app-bundle.css?v=9cfa02289fee">
-<link rel="preload" as="script" href="app-bundle.js?v=a082a4954d51">
+<link rel="preload" as="style" href="app-bundle.css?v=df94b8f40c10">
+<link rel="preload" as="script" href="app-bundle.js?v=94fb6f422919">
 <link rel="preload" as="script" href="silver-weight-display.js?v=4">
 <link rel="preload" as="script" href="silver-matrix.js?v=6">
 <link rel="preload" as="script" href="../equipment/library-data.js?v=2">
@@ -1678,7 +1678,7 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 :root[data-theme="b"] .kg-tab.on,:root[data-theme="b"] .ki-tab.on{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 5px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.35)}
 /*</kbD:clear>*/
 </style>
-<link rel="stylesheet" href="app-bundle.css?v=9cfa02289fee">
+<link rel="stylesheet" href="app-bundle.css?v=df94b8f40c10">
 <script src="silver-weight-display.js?v=4"></script>
 <script src="silver-matrix.js?v=6"></script>
 <script src="../equipment/library-data.js?v=2"></script>
@@ -1888,6 +1888,7 @@ window.gymChooseMachinePhoto=function(id,theme,equipmentId,accept){
 };
 window.gymMachineEdit=function(id,p){
   var m=find(id);if(!m||!p)return false;
+  var visibilityChanged=typeof p.hiddenFromGroup==="boolean"&&p.hiddenFromGroup!==!!m.hiddenFromGroup;
   var previousName=m.n,previousGroup=m.g;
   if(p.n!=null){var nm=String(p.n).replace(/\s+/g," ").trim();if(nm.length<2)return false;m.n=nm.slice(0,40)}
   if(p.g&&GROUPS.indexOf(p.g)>=0)m.g=p.g;
@@ -1899,9 +1900,21 @@ window.gymMachineEdit=function(id,p){
   if(p.st!=null&&window.GymMachineLibrary.weightSteps.includes(+p.st))m.st=+p.st;
   if(p.loadMode&&window.GymMachineLibrary.modes[p.loadMode])m.loadMode=p.loadMode;
   if(p.location!==undefined)m.location=String(p.location||"").trim().slice(0,40);
+  if(visibilityChanged){
+    if(p.hiddenFromGroup)m.hiddenFromGroup=true;
+    else delete m.hiddenFromGroup;
+    if(cur&&cur.id===id)close();
+  }
   if(m.n!==previousName||m.g!==previousGroup)S.history.forEach(function(e){if(e.mid===m.id){e.n=m.n;e.g=m.g}});
   if(cur&&cur.id===m.id){cur.n=m.n;cur.g=m.g;if(p.photos)delete cur.img;cur.type=exType(m);cur.s=m.s;cur.st=m.st;if(cur.type==="time"){cur.w=0;cur.r=m.r}}
   save();render();if(cur&&cur.id===m.id)sheet();
+  if(visibilityChanged){
+    if(m.hiddenFromGroup)toast("Скрыто",function(){
+      if(find(id)!==m||!m.hiddenFromGroup)return;
+      delete m.hiddenFromGroup;save();render();
+    },"«"+m.g+"»");
+    else toast("Снова в группе «"+esc(m.g)+"»");
+  }
   return true;
 };
 /* ===================== r10: подходы, подсказка прибавки, типы упражнений, планы ===================== */
@@ -2805,11 +2818,11 @@ function viewWorkout(){
   if(S.filter==="Все"){
     if(favs.length)listHtml+=secHead(starIcon(18,true),"Избранное",favs.length)+favs.map(tileHtml).join("");
     var gl=GROUPS.slice();S.m.forEach(function(m){if(gl.indexOf(m.g)<0)gl.push(m.g)});
-    gl.forEach(function(g){var arr=S.m.filter(function(m){return m.g===g&&!m.favorite});if(arr.length)listHtml+=secHead(muscleIcon(g,false),g,arr.length)+arr.map(tileHtml).join("")});
+    gl.forEach(function(g){var arr=S.m.filter(function(m){return m.g===g&&!m.favorite&&!m.hiddenFromGroup});if(arr.length)listHtml+=secHead(muscleIcon(g,false),g,arr.length)+arr.map(tileHtml).join("")});
   }else if(S.filter==="Избранное"){
     listHtml+=favs.length?favs.map(tileHtml).join(""):'<div class="mfav-empty"><b>Пока пусто</b><span>Нажми звёздочку на тренажёре — он появится здесь и вверху списка.</span></div>';
   }else{
-    listHtml+=S.m.filter(function(m){return m.g===S.filter}).map(tileHtml).join("");
+    listHtml+=S.m.filter(function(m){return m.g===S.filter&&!m.hiddenFromGroup}).map(tileHtml).join("");
   }
   h+='<div class="mlist" data-tg-filter="'+esc(S.filter)+'">'+listHtml+'<button class="addm" data-a="open" data-v="0">+ Добавить тренажёр</button></div>';
   document.getElementById("appcontent").innerHTML=h;
@@ -5487,6 +5500,6 @@ try{
 /* Тумблер «Неделя / Месяц» (White): нажатие на саму дорожку переключает на другой вариант */
 document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classList||!sg.classList.contains("seg"))return;var off=sg.querySelector("button:not(.on)");if(off)off.click()});
 </script>
-<script src="app-bundle.js?v=a082a4954d51"></script>
+<script src="app-bundle.js?v=94fb6f422919"></script>
 </body>
 </html>

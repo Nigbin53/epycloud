@@ -143,7 +143,7 @@ function build(state, theme) {
   } else if (filter === 'Избранное') {
     list = addBlock(machines, favs) + favs.map((m, i) => card(m, i, theme)).join('');
   } else {
-    const group = machines.filter((m) => m.g === filter);
+    const group = machines.filter((m) => m.g === filter && !m.hiddenFromGroup);
     list = group.length ? group.map((m, i) => card(m, i, theme)).join('')
       : '<div class="tg-empty"><b>Здесь пока нет тренажёров</b><span>Добавь тренажёр из каталога или свой.</span></div>';
   }

@@ -1175,7 +1175,9 @@ function openEditor(machine,theme){
  const library=window.GymMachineLibrary;
  const photos={photoChoice:machine.photoChoice,img:machine.img,cover:machine.cover,photosShared:machine.photosShared,photoTheme:machine.photoTheme,otherPhotos:machine.otherPhotos?{...machine.otherPhotos}:undefined};
  const st={n:machine.n,g:machine.g,type:exTypeOf(machine),s:machine.s||3,step:machine.st??library.defaultWeightStep,loadMode:machine.loadMode||(exTypeOf(machine)==='body'?'additional':'total'),location:machine.location||''};
+ const initial={...st};
  const photoJobs=new Map();
+ let showInGroup=!machine.hiddenFromGroup;
  let photosChanged=false,closed=false,photoError='';
  const box=document.createElement('div');box.className='rd-medit rd-machine-editor';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Редактировать тренажёр');
  const silver=document.documentElement.hasAttribute('data-silver');
@@ -1203,6 +1205,9 @@ function openEditor(machine,theme){
    +'<input id="rd-medit-name" class="rd-medit-input" maxlength="40" autocomplete="off" value="'+meditEsc(st.n)+'">'
    +'<div class="rd-medit-lbl">Группа мышц</div><div class="rd-medit-groups" role="group" aria-label="Группа мышц">'
    +MEDIT_GROUPS.map(g=>'<button type="button" class="rd-medit-chip'+(g===st.g?' on':'')+'" data-m="group" data-g="'+g+'" aria-pressed="'+(g===st.g)+'">'+g+'</button>').join('')+'</div>'
+   +'<button type="button" class="rd-medit-sharing" data-m="groupVisibility" role="switch" aria-checked="'+showInGroup+'" aria-labelledby="rd-group-label" aria-describedby="rd-group-note">'
+   +'<span><span id="rd-group-label">Показывать в группе «'+meditEsc(st.g)+'»</span><small id="rd-group-note">История и планы сохранятся. Вернуть можно во вкладке «Мои».</small></span>'
+   +'<span class="swtc'+(showInGroup?' on':'')+'" aria-hidden="true"><i></i></span></button>'
    +'<div class="rd-medit-lbl">Тип</div><div class="rd-medit-groups" role="group" aria-label="Тип упражнения">'
    +MEDIT_TYPES.map(t=>'<button type="button" class="rd-medit-chip'+(t[0]===st.type?' on':'')+'" data-m="type" data-t="'+t[0]+'" aria-pressed="'+(t[0]===st.type)+'">'+t[1]+'</button>').join('')+'</div>'
    +'<div class="rd-medit-row2"><div><div class="rd-medit-lbl">Подходов</div><div class="rd-medit-step" role="group" aria-label="Подходов"><button type="button"'+stepClass+' data-m="sets" data-d="-1" aria-label="Меньше подходов">'+minus+'</button><b>'+st.s+'</b><button type="button"'+stepClass+' data-m="sets" data-d="1" aria-label="Больше подходов">'+plus+'</button></div></div>'
@@ -1236,6 +1241,11 @@ function openEditor(machine,theme){
   const m=t.dataset.m;
   if(m==='close')close();
   else if(m==='group'){st.g=t.dataset.g;draw();}
+  else if(m==='groupVisibility'){
+   showInGroup=!showInGroup;
+   t.setAttribute('aria-checked',String(showInGroup));
+   t.querySelector('.swtc').classList.toggle('on',showInGroup);
+  }
   else if(m==='type'){st.type=t.dataset.t;st.loadMode=st.type==='body'?'additional':st.type==='time'?'none':st.type==='free'?'total':'stack';draw();}
   else if(m==='loadmode'){st.loadMode=t.dataset.v;draw();}
   else if(m==='sets'){st.s=Math.min(12,Math.max(1,st.s+(+t.dataset.d)));t.parentElement.querySelector('b').textContent=st.s;}
@@ -1258,7 +1268,13 @@ function openEditor(machine,theme){
   else if(m==='save'){
    const n=String(st.n||'').trim();
    if(n.length<2){box.querySelector('.rd-medit-err').textContent='Название — минимум 2 символа';box.querySelector('#rd-medit-name').focus();return;}
-   const ok=window.gymMachineEdit(machine.id,{n:n,g:st.g,photos:photosChanged?photos:undefined,type:st.type,s:st.s,st:st.step,loadMode:st.loadMode,location:st.location});
+   // A visibility-only edit must not write form defaults into older machines.
+   const changes={hiddenFromGroup:!showInGroup};
+   for(const key of Object.keys(st)){
+    if(st[key]!==initial[key])changes[key==='step'?'st':key]=st[key];
+   }
+   if(photosChanged)changes.photos=photos;
+   const ok=window.gymMachineEdit(machine.id,changes);
    if(ok)close();else box.querySelector('.rd-medit-err').textContent='Не получилось сохранить';
   }
  });
@@ -1430,7 +1446,7 @@ function build(state, theme) {
   } else if (filter === 'Избранное') {
     list = addBlock(machines, favs) + favs.map((m, i) => card(m, i, theme)).join('');
   } else {
-    const group = machines.filter((m) => m.g === filter);
+    const group = machines.filter((m) => m.g === filter && !m.hiddenFromGroup);
     list = group.length ? group.map((m, i) => card(m, i, theme)).join('')
       : '<div class="tg-empty"><b>Здесь пока нет тренажёров</b><span>Добавь тренажёр из каталога или свой.</span></div>';
   }
@@ -3462,7 +3478,10 @@ window.addEventListener('blur', holdStop);
         const equipment = library.equipmentFor(machine);
         const {cover, img} = library.photosFor(machine, theme());
         const src = cover || img || (equipment ? picture(equipment) : window.GymEquipment?.placeholder(theme()));
-        return '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(source(machine, state.m)) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
+        const status = (machine.hiddenFromGroup ? 'Скрыт · ' : '') + source(machine, state.m);
+        const row = '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(status) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
+        if (!machine.hiddenFromGroup) return row;
+        return '<div class="eq-hidden-machine">' + row + '<button type="button" data-e="restoreGroup" data-id="' + machine.id + '" aria-label="Вернуть ' + esc(machine.n) + ' в группу «' + esc(machine.g) + '»">Вернуть</button></div>';
       }).join('') + (!matches.length ? '<div class="eq-empty"><b>Здесь пока пусто</b><p>Добавь оборудование из каталога или создай свою запись.</p></div>' : '');
     }
   }
@@ -3508,6 +3527,9 @@ window.addEventListener('blur', holdStop);
     else if (action === 'equipment') { chosen = button.dataset.id; draw(); panel.scrollTop = 0; }
     else if (action === 'custom') { close(); window.gymOpenCustomMachine(); }
     else if (action === 'personal') { const id = Number(button.dataset.id); close(); window.gymOpenPersonalMachine(id); }
+    else if (action === 'restoreGroup') {
+      if (window.gymMachineEdit(Number(button.dataset.id), {hiddenFromGroup:false})) close();
+    }
     else if (action === 'prepare') {
       const exercise = library.getExercise(button.dataset.id);
       draft = {id:exercise.id, another:button.dataset.another === 'true', name:exercise.name, location:'', weight:'', step:library.defaultWeightStep, loadMode:exercise.loadMode};
