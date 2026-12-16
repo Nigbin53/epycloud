@@ -153,8 +153,8 @@
 
 /* Keep tall handlebars and wide plate sleeves inside the opaque mask. */
 .ta-detail-hero[data-studio][src$="/gravitron.webp"]{--studio-top:8%;--studio-bottom:86%;--studio-left:19%;--studio-right:82%}
-.ta-detail-hero[data-studio][src$="/lat-pulldown.webp"],
-.ta-detail-hero[data-studio][src$="/plate-pulldown.webp"]{--studio-top:10%;--studio-bottom:83%}
+.ta-detail-hero[data-studio][src$="/lat-pulldown.webp"]{--studio-top:10%;--studio-bottom:83%}
+.ta-detail-hero[data-studio][src$="/plate-pulldown-floor.webp"]{--studio-limit:113vw;--studio-top:10%;--studio-bottom:80%;--studio-left:9%;--studio-right:91%}
 .ta-detail-hero[data-studio][src$="/shoulder-press.webp"]{--studio-bottom:84%}
 .ta-detail-hero[data-studio][src$="/leg-press.webp"]{--studio-left:9%;--studio-right:94%}
 .ta-detail-hero[data-studio][src$="/hack-squat.webp"],
@@ -162,4 +162,16 @@
 :root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-hero[data-studio][src$="/shoulder-press.webp"]) .ta-detail-title{
   font-size:clamp(18px,5.1vw,23px)!important;
   line-height:1.15!important;
+}
+
+/* Continue the pulldown floor past the square image on short, wide screens.
+   Keep the two light bands aligned with the feet, behind the masked photograph. */
+.ta-detail-photo-layers:has(> .ta-detail-hero[data-studio][src$="/plate-pulldown-floor.webp"])::before{
+  content:"";
+  position:absolute;
+  inset:50% 0 auto;
+  height:min(136%,113vw);
+  transform:translateY(-45.2%);
+  background:linear-gradient(transparent 64%, #9ca0a412 68%, #ffffff80 71.4%,
+    #d8dadd36 74.5%, #ffffff82 78.5%, #ffffff30 81%, transparent 89%);
 }

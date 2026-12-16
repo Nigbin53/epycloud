@@ -54,7 +54,7 @@
     ['cable-crossover', [138, 49.3]],
     ['smith', [131, 48.3]],
     ['leg-extension', [132, 48.3]],
-    ['plate-pulldown', [128, 45.3]],
+    ['plate-pulldown', [136, 45.2]],
     ['hip-adduction-abduction', [147, 49]],
     ['biceps-curl', [140, 48.1]],
     ['plate-row', [146, 47]]
@@ -63,7 +63,7 @@
   for (const [slug, [height, centre]] of framing) {
     const path = series.get(slug);
     if (!path) continue;
-    const stem = '../equipment/silver/studio2/' + slug;
+    const stem = '../equipment/silver/studio2/' + (slug === 'plate-pulldown' ? 'plate-pulldown-floor' : slug);
     studio.set('../' + path, {
       height, centre, original: slug === 'plate-row',
       detail: slug === 'plate-row' ? '../equipment/silver/plate-row-studio-cutout.webp' : stem + '.webp'
