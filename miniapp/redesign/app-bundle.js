@@ -892,7 +892,16 @@ function present(){
  const rowCutout=theme==='white' && (selectedPhoto==='../equipment/silver/plate-row.webp' ||
    (!selectedPhoto && ['plate-row','seated-row'].includes(equipment?.slug) && !window.GymEquipment.current(key)));
  if(selectedPhoto)hero.dataset.equipmentPersonal='true';
- if(rowCutout)hero.dataset.equipmentCutout='true';
+ if(rowCutout){
+  hero.dataset.equipmentCutout='true';
+  // Match the silver sheet by lifting cool pixels to neutral. Keep warm accents intact.
+  layers.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+   <defs><filter id="row-satin-silver" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+    <feColorMatrix values="0 .4 .62 0 -0.005  0 .4 .62 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    <feBlend in2="SourceGraphic" mode="lighten"/>
+   </filter></defs>
+  </svg>`);
+ }
  hero.src=rowCutout?'../equipment/silver/plate-row-studio-cutout.webp':
    selectedPhoto||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
  page.querySelector('.ta-detail-hero-back')?.remove();

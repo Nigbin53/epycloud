@@ -6034,11 +6034,6 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
   :root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[src*="/equipment/silver/"]){--photo-bleed:16px}
 }
 
-/* Continuous studio light behind the header, masked studio scene and dial. */
-:root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-hero[data-equipment-cutout]){
-  --white-paper:radial-gradient(ellipse at 50% 42%, #eeeef6, #dddfea 57%, #c9cad6 100%);
-  background:var(--white-paper)!important;
-}
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[data-equipment-cutout]){
   /* Reserve the header, weight dial and bottom navigation before sizing the photo.
      The square photograph extends behind the controls without moving them. */
@@ -6058,6 +6053,7 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
   left:50%!important;
   top:50%!important;
   transform:translate(-50%,-47%)!important;
+  filter:url("#row-satin-silver");
   /* Mask the rounded black frame and blend the floor behind the dial. */
   --studio-mask:linear-gradient(transparent 5%, black 16% 77%, transparent 94%),
                 linear-gradient(to right, transparent 3%, black 14% 86%, transparent 97%);
