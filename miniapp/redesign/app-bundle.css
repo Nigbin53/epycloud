@@ -6047,7 +6047,7 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
   max-height:max(120px, 100dvh - var(--row-fixed));
 }
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[data-equipment-cutout]{
-  height:min(var(--studio-height,146%), 104vw)!important;
+  height:min(var(--studio-height,146%), var(--studio-limit,104vw))!important;
   width:auto!important;
   aspect-ratio:1!important;
   left:50%!important;
@@ -6077,6 +6077,9 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
 :root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-title.eq-long-name){
   --row-title-extra:32px;
 }
+
+/* The rower's wider margins need a larger square for the same visible height as the lat pulldown. */
+.ta-detail-hero[data-equipment-cutout][src$="/plate-row-studio-cutout.webp"]{--studio-limit:121vw}
 
 /* Keep tall handlebars and wide plate sleeves inside the opaque mask. */
 .ta-detail-hero[data-studio][src$="/gravitron.webp"]{--studio-top:8%;--studio-bottom:86%;--studio-left:19%;--studio-right:82%}
