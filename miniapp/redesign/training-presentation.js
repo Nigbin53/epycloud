@@ -68,11 +68,18 @@ function present(){
  const layers=page.querySelector('.ta-detail-photo-layers');
  const key=window.GymEquipment?.ownKey(data.machine,'detail',theme);
  const selectedPhoto=data.working.img;
- const rowCutout=theme==='white' && (selectedPhoto==='../equipment/silver/plate-row.webp' ||
-   (!selectedPhoto && ['plate-row','seated-row'].includes(equipment?.slug) && !window.GymEquipment.current(key)));
+ const store=window.GymEquipment;
+ const bundled=equipment?.slug==='seated-row'?'equipment/silver/plate-row.webp':equipment?.photo;
+ const choice=window.GymMachineLibrary.photoPair(data.machine,theme).photoChoice;
+ const studio=selectedPhoto
+   ? (choice?.img && store.studioPhoto(selectedPhoto,theme))
+   : (bundled && !store.current(key) && store.studioPhoto('../'+bundled,theme));
  if(selectedPhoto)hero.dataset.equipmentPersonal='true';
- if(rowCutout){
+ if(studio){
+  hero.style.setProperty('--studio-height', studio.height+'%');
+  hero.style.setProperty('--studio-offset', -studio.centre+'%');
   hero.dataset.equipmentCutout='true';
+  if(studio.original) {
   // Match the silver sheet by lifting cool pixels to neutral. Keep warm accents intact.
   layers.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute">
    <defs><filter id="row-satin-silver" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
@@ -80,8 +87,9 @@ function present(){
     <feBlend in2="SourceGraphic" mode="lighten"/>
    </filter></defs>
   </svg>`);
+  }else hero.dataset.studio='2';
  }
- hero.src=rowCutout?'../equipment/silver/plate-row-studio-cutout.webp':
+ hero.src=studio?studio.detail:
    selectedPhoto||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
  page.querySelector('.ta-detail-hero-back')?.remove();
  layers.classList.add('equipment-single-image');
@@ -323,8 +331,8 @@ function openEditor(machine,theme){
   const scrollTop=box.firstElementChild?.scrollTop||0;
   const {img,cover}=library.photosFor(photos,theme);
   const bundled=library.equipmentFor(machine)?.photo;
-  const preview=img||(bundled?'../'+bundled:'');
-  const coverPreview=cover||preview;
+  const preview=window.GymEquipment.coverFor(img||(bundled?'../'+bundled:''),theme);
+  const coverPreview=window.GymEquipment.coverFor(cover||preview,theme);
   const choice=library.photoPair(photos,theme).photoChoice;
   const hasSeries=choice?.img||choice?.cover;
   const suggested=library.photoSuggestion({...machine,...photos},theme,true);

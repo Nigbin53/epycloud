@@ -43,13 +43,47 @@
   // Make bundled photos available synchronously before the optional manifest loads.
   const series = new Map((window.GymMachineLibrary?.equipment() || []).filter(item => item.photo)
     .map(item => [item.slug, item.photo]));
+  // Height and vertical centre (%) for each square studio photo, measured at the feet and top.
+  const framing = new Map([
+    ['lat-pulldown', [124, 46.8]],
+    ['hack-squat', [141, 47.3]],
+    ['gravitron', [114, 46.9]],
+    ['shoulder-press', [140, 52.2]],
+    ['leg-press', [147, 50.6]],
+    ['incline-chest-press', [140, 48.2]],
+    ['cable-crossover', [138, 49.3]],
+    ['smith', [131, 48.3]],
+    ['leg-extension', [132, 48.3]],
+    ['plate-pulldown', [128, 45.3]],
+    ['hip-adduction-abduction', [147, 49]],
+    ['biceps-curl', [140, 48.1]],
+    ['plate-row', [146, 47]]
+  ]);
+  const studio = new Map();
+  for (const [slug, [height, centre]] of framing) {
+    const path = series.get(slug);
+    if (!path) continue;
+    const stem = '../equipment/silver/studio2/' + slug;
+    studio.set('../' + path, {
+      height, centre, original: slug === 'plate-row', cover: stem + '-wide.webp',
+      detail: slug === 'plate-row' ? '../equipment/silver/plate-row-studio-cutout.webp' : stem + '.webp'
+    });
+  }
+  function studioPhoto(src, theme) {
+    return theme === 'white' ? studio.get(src) : undefined;
+  }
+  function coverFor(src, theme) {
+    return studioPhoto(src, theme)?.cover || src;
+  }
   function bundled(key) {
     const parts = key?.split('/');
     return parts?.length === 3 && ['overview', 'detail'].includes(parts[1]) &&
       ['black', 'white'].includes(parts[2]) && series.get(parts[0]);
   }
   function resolve(key) {
-    const path = current(key)?.url || bundled(key) || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
+    const photo = bundled(key);
+    const cover = key?.endsWith('/overview/white') && studioPhoto('../' + photo, 'white')?.cover;
+    const path = current(key)?.url || (cover && cover.slice(3)) || photo || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
     return path ? absolute(path) : null;
   }
   /* Display names never resolve photos. Personal records need explicit catalog provenance. */
@@ -101,7 +135,7 @@
   // Frames may start before the preview server is ready. Defaults still render.
   ready.catch(() => {});
   window.GymEquipment = {
-    ready, refresh, resolve, current,
+    ready, refresh, resolve, current, studioPhoto, coverFor,
     getCatalog: () => catalog,
     getManifest: () => manifest,
     getMachines: () => machines.filter(item => !item.retired),

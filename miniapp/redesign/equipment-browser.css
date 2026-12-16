@@ -114,13 +114,13 @@
   max-height:max(120px, 100dvh - var(--row-fixed));
 }
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[data-equipment-cutout]{
-  height:min(146%, 104vw)!important;
+  height:min(var(--studio-height,146%), 104vw)!important;
   width:auto!important;
   aspect-ratio:1!important;
   left:50%!important;
   top:50%!important;
-  transform:translate(-50%,-47%)!important;
-  filter:url("#row-satin-silver");
+  transform:translate(-50%,var(--studio-offset,-47%))!important;
+  filter:var(--studio-filter,url("#row-satin-silver"));
   /* Mask the rounded black frame and blend the floor behind the dial. */
   --studio-mask:linear-gradient(transparent 5%, black 16% 77%, transparent 94%),
                 linear-gradient(to right, transparent 3%, black 14% 86%, transparent 97%);
@@ -132,10 +132,28 @@
   mask-image:var(--studio-mask)!important;
   mask-composite:intersect;
 }
+:root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[data-studio="2"]{
+  --studio-filter:brightness(1.045);
+  --studio-mask:linear-gradient(transparent 4%, black var(--studio-top,14%) var(--studio-bottom,81%), transparent 94%),
+                linear-gradient(to right, transparent 2%, black var(--studio-left,15%) var(--studio-right,86%), transparent 98%);
+}
 :root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-hero[data-equipment-cutout]) .ta-detail-content > :not(.ta-detail-photo-layers){
   position:relative;
   z-index:1;
 }
 :root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-title.eq-long-name){
   --row-title-extra:32px;
+}
+
+/* Keep tall handlebars and wide plate sleeves inside the opaque mask. */
+.ta-detail-hero[data-studio][src$="/gravitron.webp"]{--studio-top:8%;--studio-bottom:86%;--studio-left:19%;--studio-right:82%}
+.ta-detail-hero[data-studio][src$="/lat-pulldown.webp"],
+.ta-detail-hero[data-studio][src$="/plate-pulldown.webp"]{--studio-top:10%;--studio-bottom:83%}
+.ta-detail-hero[data-studio][src$="/shoulder-press.webp"]{--studio-bottom:84%}
+.ta-detail-hero[data-studio][src$="/leg-press.webp"]{--studio-left:9%;--studio-right:94%}
+.ta-detail-hero[data-studio][src$="/hack-squat.webp"],
+.ta-detail-hero[data-studio][src$="/cable-crossover.webp"]{--studio-left:11%;--studio-right:92%}
+:root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-hero[data-studio][src$="/shoulder-press.webp"]) .ta-detail-title{
+  font-size:clamp(18px,5.1vw,23px)!important;
+  line-height:1.15!important;
 }

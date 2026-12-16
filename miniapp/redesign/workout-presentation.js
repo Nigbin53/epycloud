@@ -33,7 +33,7 @@ function photo(m, theme, index) {
   const priority = index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
   // своя заставка (широкая) или, если её нет, своё квадратное фото
   const {cover, img} = window.GymMachineLibrary.photosFor(m, theme);
-  const mine = cover || img;
+  const mine = window.GymEquipment.coverFor(cover || img, theme);
   if (mine) return `<img ${priority} decoding="async" class="ui-photo ta-exercise-photo" data-equipment-personal="true" src="${esc(mine)}" alt="">`;
   const store = window.GymEquipment;
   const own = store && store.ownKey ? store.ownKey(m, 'overview', theme) : null;

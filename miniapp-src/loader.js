@@ -5,7 +5,7 @@
    3) Открывает основное приложение. */
 (function () {
   'use strict';
-  var APP = 'redesign/app.html?v=rowing-satin-20261216-4';
+  var APP = 'redesign/app.html?v=silver-series-20261216-2';
   var KEY = 'gym_redesign_app_v1';
   var META = 'gym_sync_meta_v1';
   var READY = 'gym_sync_ready_v1'; // sessionStorage: 'ok' — сверились с сервером, 'pending' — ещё нет

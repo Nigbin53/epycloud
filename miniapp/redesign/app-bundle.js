@@ -43,13 +43,47 @@
   // Make bundled photos available synchronously before the optional manifest loads.
   const series = new Map((window.GymMachineLibrary?.equipment() || []).filter(item => item.photo)
     .map(item => [item.slug, item.photo]));
+  // Height and vertical centre (%) for each square studio photo, measured at the feet and top.
+  const framing = new Map([
+    ['lat-pulldown', [124, 46.8]],
+    ['hack-squat', [141, 47.3]],
+    ['gravitron', [114, 46.9]],
+    ['shoulder-press', [140, 52.2]],
+    ['leg-press', [147, 50.6]],
+    ['incline-chest-press', [140, 48.2]],
+    ['cable-crossover', [138, 49.3]],
+    ['smith', [131, 48.3]],
+    ['leg-extension', [132, 48.3]],
+    ['plate-pulldown', [128, 45.3]],
+    ['hip-adduction-abduction', [147, 49]],
+    ['biceps-curl', [140, 48.1]],
+    ['plate-row', [146, 47]]
+  ]);
+  const studio = new Map();
+  for (const [slug, [height, centre]] of framing) {
+    const path = series.get(slug);
+    if (!path) continue;
+    const stem = '../equipment/silver/studio2/' + slug;
+    studio.set('../' + path, {
+      height, centre, original: slug === 'plate-row', cover: stem + '-wide.webp',
+      detail: slug === 'plate-row' ? '../equipment/silver/plate-row-studio-cutout.webp' : stem + '.webp'
+    });
+  }
+  function studioPhoto(src, theme) {
+    return theme === 'white' ? studio.get(src) : undefined;
+  }
+  function coverFor(src, theme) {
+    return studioPhoto(src, theme)?.cover || src;
+  }
   function bundled(key) {
     const parts = key?.split('/');
     return parts?.length === 3 && ['overview', 'detail'].includes(parts[1]) &&
       ['black', 'white'].includes(parts[2]) && series.get(parts[0]);
   }
   function resolve(key) {
-    const path = current(key)?.url || bundled(key) || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
+    const photo = bundled(key);
+    const cover = key?.endsWith('/overview/white') && studioPhoto('../' + photo, 'white')?.cover;
+    const path = current(key)?.url || (cover && cover.slice(3)) || photo || catalog.slots.find(slot => slot.key === key)?.defaultUrl;
     return path ? absolute(path) : null;
   }
   /* Display names never resolve photos. Personal records need explicit catalog provenance. */
@@ -101,7 +135,7 @@
   // Frames may start before the preview server is ready. Defaults still render.
   ready.catch(() => {});
   window.GymEquipment = {
-    ready, refresh, resolve, current,
+    ready, refresh, resolve, current, studioPhoto, coverFor,
     getCatalog: () => catalog,
     getManifest: () => manifest,
     getMachines: () => machines.filter(item => !item.retired),
@@ -793,7 +827,7 @@ window.addEventListener('gym-redesign:view',schedule);present();
     return `<details class="eq-photo-offer" data-mid="${machine.id}" data-photo-id="${esc(match.id)}" data-theme-name="${theme}">
       <summary><span aria-hidden="true">${UI.icon('camera', 17)}</span>Есть фото из каталога${UI.icon('next', 15)}</summary>
       <div class="eq-offer-content">
-        <img src="${esc(match.src)}" alt="${esc(match.name)}" loading="lazy" decoding="async">
+        <img src="${esc(window.GymEquipment.coverFor(match.src, theme))}" alt="${esc(match.name)}" loading="lazy" decoding="async">
         <b>${esc(match.name)}</b>
         <p>Использовать это фото для заставки и страницы тренажёра ${scope}? Вернуть прежние фото можно в редакторе.</p>
         <div><button type="button" data-photo-decision="accept">Использовать фото</button>
@@ -889,11 +923,18 @@ function present(){
  const layers=page.querySelector('.ta-detail-photo-layers');
  const key=window.GymEquipment?.ownKey(data.machine,'detail',theme);
  const selectedPhoto=data.working.img;
- const rowCutout=theme==='white' && (selectedPhoto==='../equipment/silver/plate-row.webp' ||
-   (!selectedPhoto && ['plate-row','seated-row'].includes(equipment?.slug) && !window.GymEquipment.current(key)));
+ const store=window.GymEquipment;
+ const bundled=equipment?.slug==='seated-row'?'equipment/silver/plate-row.webp':equipment?.photo;
+ const choice=window.GymMachineLibrary.photoPair(data.machine,theme).photoChoice;
+ const studio=selectedPhoto
+   ? (choice?.img && store.studioPhoto(selectedPhoto,theme))
+   : (bundled && !store.current(key) && store.studioPhoto('../'+bundled,theme));
  if(selectedPhoto)hero.dataset.equipmentPersonal='true';
- if(rowCutout){
+ if(studio){
+  hero.style.setProperty('--studio-height', studio.height+'%');
+  hero.style.setProperty('--studio-offset', -studio.centre+'%');
   hero.dataset.equipmentCutout='true';
+  if(studio.original) {
   // Match the silver sheet by lifting cool pixels to neutral. Keep warm accents intact.
   layers.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute">
    <defs><filter id="row-satin-silver" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
@@ -901,8 +942,9 @@ function present(){
     <feBlend in2="SourceGraphic" mode="lighten"/>
    </filter></defs>
   </svg>`);
+  }else hero.dataset.studio='2';
  }
- hero.src=rowCutout?'../equipment/silver/plate-row-studio-cutout.webp':
+ hero.src=studio?studio.detail:
    selectedPhoto||(key&&window.GymEquipment.resolve(key))||window.GymEquipment.placeholder(theme);
  page.querySelector('.ta-detail-hero-back')?.remove();
  layers.classList.add('equipment-single-image');
@@ -1144,8 +1186,8 @@ function openEditor(machine,theme){
   const scrollTop=box.firstElementChild?.scrollTop||0;
   const {img,cover}=library.photosFor(photos,theme);
   const bundled=library.equipmentFor(machine)?.photo;
-  const preview=img||(bundled?'../'+bundled:'');
-  const coverPreview=cover||preview;
+  const preview=window.GymEquipment.coverFor(img||(bundled?'../'+bundled:''),theme);
+  const coverPreview=window.GymEquipment.coverFor(cover||preview,theme);
   const choice=library.photoPair(photos,theme).photoChoice;
   const hasSeries=choice?.img||choice?.cover;
   const suggested=library.photoSuggestion({...machine,...photos},theme,true);
@@ -1275,7 +1317,7 @@ function photo(m, theme, index) {
   const priority = index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
   // своя заставка (широкая) или, если её нет, своё квадратное фото
   const {cover, img} = window.GymMachineLibrary.photosFor(m, theme);
-  const mine = cover || img;
+  const mine = window.GymEquipment.coverFor(cover || img, theme);
   if (mine) return `<img ${priority} decoding="async" class="ui-photo ta-exercise-photo" data-equipment-personal="true" src="${esc(mine)}" alt="">`;
   const store = window.GymEquipment;
   const own = store && store.ownKey ? store.ownKey(m, 'overview', theme) : null;
@@ -1799,7 +1841,7 @@ function machineImage(machine) {
   const { cover, img } = machine ? library.photosFor(machine, theme) : {};
   const equipment = library.equipmentFor(machine);
   const key = equipment && store?.ownKey(equipment.id, 'overview', theme);
-  const picture = cover || img || (equipment?.photo && new URL(equipment.photo, assetRoot).href) || (key && store.resolve(key));
+  const picture = store.coverFor(cover || img, theme) || (key && store.resolve(key)) || (equipment?.photo && new URL(equipment.photo, assetRoot).href);
   const fallback = equipment && !equipment.photo && new URL('equipment/illustrations/' + equipment.slug + '-' + theme + '.svg?v=2', assetRoot).href;
   const src = picture || fallback;
   return '<span class="rd-plan-media" aria-hidden="true">' + UI.icon('dumbbell', 25)
@@ -3323,7 +3365,7 @@ window.addEventListener('blur', holdStop);
   let box = null, panel = null, tab = 'catalog', query = '', group = 'Все', chosen = null, draft = null, trigger = null;
   let screen = null, wasInert = false;
   function picture(equipment) {
-    if (equipment.photo) return new URL(equipment.photo, base).href;
+    if (equipment.photo) return window.GymEquipment.coverFor('../' + equipment.photo, theme());
     const key = window.GymEquipment?.ownKey(equipment.id, 'overview', theme());
     return key ? window.GymEquipment.resolve(key) : new URL('equipment/illustrations/' + equipment.slug + '-' + theme() + '.svg?v=2', base).href;
   }
@@ -3416,7 +3458,7 @@ window.addEventListener('blur', holdStop);
       host.innerHTML = '<p class="eq-count">В моём списке: ' + matches.length + '</p>' + matches.map(machine => {
         const equipment = library.equipmentFor(machine);
         const {cover, img} = library.photosFor(machine, theme());
-        const src = cover || img || (equipment ? picture(equipment) : window.GymEquipment?.placeholder(theme()));
+        const src = window.GymEquipment.coverFor(cover || img, theme()) || (equipment ? picture(equipment) : window.GymEquipment?.placeholder(theme()));
         return '<button type="button" class="eq-catalog-row" data-e="personal" data-id="' + machine.id + '"><img src="' + esc(src || '') + '" alt="" loading="lazy" decoding="async"><span class="eq-row-copy"><small>' + esc(machine.g) + '</small><b>' + esc(machine.n) + '</b><span>' + esc(source(machine, state.m)) + '</span></span><span class="eq-chevron" aria-hidden="true">›</span></button>';
       }).join('') + (!matches.length ? '<div class="eq-empty"><b>Здесь пока пусто</b><p>Добавь оборудование из каталога или создай свою запись.</p></div>' : '');
     }
