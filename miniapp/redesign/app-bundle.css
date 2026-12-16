@@ -6034,10 +6034,16 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
   :root[data-redesign-theme] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[src*="/equipment/silver/"]){--photo-bleed:16px}
 }
 
-/* Silver row detail: let the cloth extend to the edges while keeping the machine centered. */
+/* Continuous studio light behind the header, masked studio scene and dial. */
+:root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-hero[data-equipment-cutout]){
+  --white-paper:radial-gradient(ellipse at 50% 42%, #eeeef6, #dddfea 57%, #c9cad6 100%);
+  background:var(--white-paper)!important;
+}
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers:has(.ta-detail-hero[data-equipment-cutout]){
   /* Reserve the header, weight dial and bottom navigation before sizing the photo.
-     Use the transparent top and bottom of the cutout as spacing. */
+     The square photograph extends behind the controls without moving them. */
+  overflow:visible!important;
+  pointer-events:none;
   aspect-ratio:1822/1686;
   margin-top:-10px!important;
   margin-bottom:10px!important;
@@ -6046,7 +6052,26 @@ body .ta-detail-photo-layers.equipment-single-image .ta-detail-hero-back {displa
   max-height:max(120px, 100dvh - var(--row-fixed));
 }
 :root[data-redesign-theme="white"] #sheet .rd-approved-training .ta-detail-photo-layers.equipment-single-image .ta-detail-hero[data-equipment-cutout]{
-  object-fit:cover!important;
+  height:min(146%, 104vw)!important;
+  width:auto!important;
+  aspect-ratio:1!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-47%)!important;
+  /* Mask the rounded black frame and blend the floor behind the dial. */
+  --studio-mask:linear-gradient(transparent 5%, black 16% 77%, transparent 94%),
+                linear-gradient(to right, transparent 3%, black 14% 86%, transparent 97%);
+  clip-path:inset(4% 2% 5%);
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-image:var(--studio-mask)!important;
+  -webkit-mask-composite:source-in;
+  mask-image:var(--studio-mask)!important;
+  mask-composite:intersect;
+}
+:root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-hero[data-equipment-cutout]) .ta-detail-content > :not(.ta-detail-photo-layers){
+  position:relative;
+  z-index:1;
 }
 :root[data-redesign-theme="white"] #sheet .rd-approved-training:has(.ta-detail-title.eq-long-name){
   --row-title-extra:32px;
