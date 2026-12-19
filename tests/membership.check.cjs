@@ -33,8 +33,11 @@ async function verify(browser, theme) {
   const summary=loc('.gympass summary'),input=loc('#passDate');
   await open();
   await summary.click();
+  const display=loc('#passDisplay');
+  assert.equal(await display.textContent(),'20 февраля');
   for(const [date,end] of [['2023-01-31','28 февраля 2023'],['2023-12-31','31 января'],['2024-01-31','29 февраля']]){
     await input.fill(date);
+    assert.equal(await display.textContent(),date.includes('-12-')?'31 декабря':'31 января');
     assert.match(await loc('#passHint').innerText(),new RegExp(end));
   }
   const metrics=await page.evaluate(()=>['[data-a="passsave"]','.proplan .proplan-btn'].map(selector=>{
@@ -57,6 +60,8 @@ async function verify(browser, theme) {
   await open();
   assert.match(await summary.innerText(),/Истёк/);
   await summary.click();
+  assert.equal(await display.textContent(),'31 января');
+  assert.equal(await input.inputValue(),'2024-01-31');
   await input.fill('2024-03-02');
   await loc('[data-a="passsave"]').click();
   await loc('[data-a="passclear"]').click();
