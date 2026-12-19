@@ -164,7 +164,7 @@ function close() {
   closing.classList.remove('on');
   setTimeout(() => closing.remove(), 220);
   if (screen) screen.inert = wasInert;
-  const target = opener?.isConnected ? opener : document.querySelector('.tg-plan-access, .tg-plan-mini, .proplan-btn');
+  const target = opener?.isConnected ? opener : document.querySelector('.tg-plan-access, .tg-plan-mini, .proplan-btn[data-a="plansopen"]');
   target?.focus({ preventScroll: true });
   draft = null;
 }

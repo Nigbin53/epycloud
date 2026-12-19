@@ -37,6 +37,14 @@ async function verify(browser, theme) {
     await input.fill(date);
     assert.match(await loc('#passHint').innerText(),new RegExp(end));
   }
+  const metrics=await page.evaluate(()=>['[data-a="passsave"]','.proplan .proplan-btn'].map(selector=>{
+    const el=document.querySelector(selector),css=getComputedStyle(el);
+    return [el.offsetHeight,css.fontSize,css.borderRadius,el.classList.contains('sl-amber'),el.classList.contains('sl-metal')];
+  }));
+  assert.deepEqual(metrics[0],metrics[1]);
+  assert.ok(metrics[0][0]<=48);
+  assert.equal(metrics[0][3],false);
+  assert.ok(await loc('.gympass').evaluate(el=>el.scrollWidth<=el.clientWidth));
   if(process.env.SCREEN_DIR)await page.screenshot({path:path.join(process.env.SCREEN_DIR,theme+'-pass.png')});
   await loc('[data-a="passsave"]').click();
   await summary.getByText('Осталось 9 дней').waitFor();

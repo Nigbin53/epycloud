@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" as="style" href="app-bundle.css?v=df94b8f40c10">
-<link rel="preload" as="script" href="app-bundle.js?v=94fb6f422919">
+<link rel="preload" as="script" href="app-bundle.js?v=7ee1b720bbbc">
 <link rel="preload" as="script" href="silver-weight-display.js?v=4">
 <link rel="preload" as="script" href="silver-matrix.js?v=6">
 <link rel="preload" as="script" href="../equipment/library-data.js?v=2">
@@ -792,15 +792,19 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .gympass summary svg{transform:rotate(90deg)}
 .gympass details[open] summary svg{transform:rotate(-90deg)}
 .gympass .passrow{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap}
-.gympass b{font-size:17px;color:var(--ink)}
+.gympass h2{color:var(--ink)}
+.gympass details[open] summary>:not(:first-child){display:none}
+.gympass details:not([open]) .pass-term{display:none}
+.gympass .pass-term{margin-left:auto}
 .gympass summary,.passform{color:var(--muted);font-size:13px;line-height:1.4}
 .gympass strong{color:var(--ink);font-weight:600}
 .passbar{margin-top:5px;background:var(--track);border-radius:8px}
 .passbar i{display:block;height:4px;background:var(--acc2);border-radius:inherit}
-.passform{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
-.passform input{box-sizing:border-box;width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink);background:transparent;font:inherit;font-size:16px}
-.passform button{min-height:44px;font-size:14px;color:inherit}
-.passform .save{flex:1;color:var(--on-acc);padding:12px}
+.passform{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.passform label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#scrpage .passform #passDate{box-sizing:border-box;width:146px;min-width:0;height:44px!important;min-height:44px!important;padding:0 9px!important;color:var(--ink);background:transparent;font:inherit;font-size:16px}
+.passform [data-a="passclear"]{min-height:44px;color:inherit;font-size:13px}
+.passform .proplan-btn{box-sizing:border-box;flex:1;min-width:0}
 #passHint:empty{display:none}
 .proedit{width:44px;height:44px}
 .proedit svg,.scrgear svg{display:block}
@@ -2342,14 +2346,14 @@ function passCard(){
   var today=passToday(),p=passPeriod(S.gymPaidOn,today);
   var status=!p?"Указать дату оплаты":p.days<0?"Истёк "+p.label:p.days===0?"Заканчивается сегодня":"До "+p.label;
   var count=p&&p.days>0?p.days+" "+plural(p.days,"день","дня","дней"):"";
-  return '<div class="prosection gympass"><details><summary><span class="passrow"><b>Абонемент</b>'+SVG_CHEV+'</span>'
+  return '<div class="prosection gympass"><details><summary><div class="passrow"><h2>Абонемент</h2><span class="proplan-n pass-term">1 месяц</span>'+SVG_CHEV+'</div>'
     +'<span class="passrow"><span>'+status+'</span>'+(count?'<strong>'+plural(p.days,'Остался ','Осталось ','Осталось ')+count+'</strong>':'')+'</span>'
     +(count?'<span class="passbar"><i style="width:'+100*p.days/p.total+'%"></i></span>':'')+'</summary>'
-    +'<div class="passform"><label for="passDate">Дата оплаты · 1 месяц</label>'
-    +'<input type="date" id="passDate" max="'+today+'" value="'+(p?S.gymPaidOn:today)+'" required>'
+    +'<div class="passform"><label for="passDate">Дата оплаты'
+    +'<input type="date" id="passDate" max="'+today+'" value="'+(p?S.gymPaidOn:today)+'" required></label>'
     +'<span id="passHint" aria-live="polite"></span><div class="passrow">'
     +(p?'<button data-a="passclear">Убрать дату</button>':'')
-    +'<button class="save" data-a="passsave">Сохранить</button></div></div></details></div>';
+    +'<button class="proplan-btn" data-a="passsave">Сохранить</button></div></div></details></div>';
 }
 function previewPass(){
   var field=document.getElementById("passDate"),p=passPeriod(field.value,passToday());
@@ -5558,6 +5562,6 @@ try{
 /* Тумблер «Неделя / Месяц» (White): нажатие на саму дорожку переключает на другой вариант */
 document.addEventListener("click",function(e){var sg=e.target;if(!sg||!sg.classList||!sg.classList.contains("seg"))return;var off=sg.querySelector("button:not(.on)");if(off)off.click()});
 </script>
-<script src="app-bundle.js?v=94fb6f422919"></script>
+<script src="app-bundle.js?v=7ee1b720bbbc"></script>
 </body>
 </html>
