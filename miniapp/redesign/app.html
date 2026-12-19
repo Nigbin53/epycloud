@@ -804,8 +804,16 @@ input,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid va
 .passform label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;position:relative;min-height:44px;cursor:pointer}
 .pass-date-face{display:inline-flex;align-items:center;gap:9px;color:var(--ink);white-space:nowrap}
 .pass-date-face svg{color:var(--muted)}
-.pass-date-face time{display:inline-flex;gap:5px;align-items:baseline;font-size:15px}
-.pass-date-face time span{font-size:25px;line-height:1;font-weight:600;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.pass-date-face time{font-size:14px}
+.passform label{margin:-10px 0}
+.passweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2.5%}
+.passweek button{position:relative;display:grid;place-content:center;justify-items:center;gap:5px;min-width:0;height:53px;border-radius:32px;padding:0;border:1px solid var(--rd-line);font:400 16px/1.15 Arial,sans-serif;color:var(--rd-text);background:transparent}
+.passweek small{font:inherit;font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.passweek button:disabled{opacity:.45}
+.passweek button[aria-pressed=true]{box-shadow:inset 0 1px 1px #fff9,0 1px 3px #0002;background:linear-gradient(145deg,#ffffff20,#0001);border-color:var(--rd-muted);font-weight:600}
+.passweek button[aria-pressed=true]::after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);height:4px;width:4px;border-radius:50%;background:#dc8c0c}
+#passHint{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#passHint span{color:var(--rd-text)}
 .passform label:active .pass-date-face{opacity:.65}
 #scrpage .passform #passDate{position:absolute;inset:0;width:100%;height:100%!important;min-height:0!important;min-width:0;box-sizing:border-box;opacity:0;cursor:pointer;font-size:16px}
 #passDate::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
@@ -2346,11 +2354,24 @@ function passPeriod(value,today){
   var last=new Date(Date.UTC(y,m+2,0)).getUTCDate();
   var end=new Date(Date.UTC(y,m+1,Math.min(last,start.getUTCDate())));
   var days=(end-Date.parse(today+"T00:00:00Z"))/86400000;
-  var label=end.getUTCDate()+" "+MONG[end.getUTCMonth()]+(end.getUTCFullYear()===Number(today.slice(0,4))?"":" "+end.getUTCFullYear());
+  var label=end.getUTCDate()+" "+MONG[end.getUTCMonth()]+(end.getUTCFullYear()<Number(today.slice(0,4))?" "+end.getUTCFullYear():"");
   return {label:label,days:days,total:(end-start)/86400000};
 }
-function passDateText(value){
-  return value?'<span>'+Number(value.slice(8))+'</span> '+MONG[Number(value.slice(5,7))-1]:"Выбрать";
+function passMonth(value){
+  if(!value)return "Выбрать";
+  var month=new Date(value+"T00:00:00Z").toLocaleString("ru-RU",{month:"long",timeZone:"UTC"});
+  return month.charAt(0).toUpperCase()+month.slice(1);
+}
+function passWeek(value,today){
+  var date=new Date((value||today)+"T00:00:00Z");
+  var monday=date.getTime()-(date.getUTCDay()+6)%7*86400000;
+  return DAYS.map(function(day,i){
+    var d=new Date(monday+i*86400000),iso=d.toISOString().slice(0,10);
+    return '<button type="button" data-a="passday" data-v="'+iso+'" aria-pressed="'+(iso===value)+'" aria-label="'+day+', '+d.getUTCDate()+' '+MONG[d.getUTCMonth()]+' '+d.getUTCFullYear()+'"'+(iso>today?' disabled':'')+'><small>'+day+'</small>'+d.getUTCDate()+'</button>';
+  }).join("");
+}
+function passHint(period){
+  return period?'Действует до <span>'+period.label+'</span>':"Выбери дату оплаты не позже сегодняшней";
 }
 function passCard(){
   var today=passToday(),p=passPeriod(S.gymPaidOn,today);
@@ -2361,18 +2382,20 @@ function passCard(){
     +'<span class="passrow"><span>'+status+'</span>'+(count?'<strong>'+plural(p.days,'Остался ','Осталось ','Осталось ')+count+'</strong>':'')+'</span>'
     +(count?'<span class="passbar"><i style="width:'+100*p.days/p.total+'%"></i></span>':'')+'</summary>'
     +'<div class="passform"><label for="passDate">Дата оплаты'
-    +'<span class="pass-date-face" aria-hidden="true"><time id="passDisplay" datetime="'+paid+'">'+passDateText(paid)+'</time>'+(window.UI?UI.icon("calendar",17):"")+'</span>'
+    +'<span class="pass-date-face" aria-hidden="true">'+(window.UI?UI.icon("calendar",17):"")+'<time id="passDisplay" datetime="'+paid+'">'+passMonth(paid)+'</time></span>'
     +'<input type="date" id="passDate" max="'+today+'" value="'+paid+'" aria-describedby="passHint" required></label>'
-    +'<span id="passHint" aria-live="polite"></span><div class="passrow">'
+    +'<div class="passweek" role="group" aria-label="Неделя оплаты">'+passWeek(paid,today)+'</div>'
+    +'<span id="passHint" aria-live="polite">'+passHint(p||passPeriod(today,today))+'</span><div class="passrow">'
     +(p?'<button data-a="passclear">Убрать дату</button>':'')
     +'<button class="proplan-btn" data-a="passsave">Сохранить</button></div></div></details></div>';
 }
 function previewPass(){
   var field=document.getElementById("passDate"),p=passPeriod(field.value,passToday());
   var display=document.getElementById("passDisplay");
-  display.innerHTML=passDateText(field.value);
+  display.textContent=passMonth(field.value);
   display.dateTime=field.value;
-  document.getElementById("passHint").textContent=p?"Дата окончания — "+p.label:"Выбери дату оплаты не позже сегодняшней";
+  document.querySelector(".passweek").innerHTML=passWeek(field.value,passToday());
+  document.getElementById("passHint").innerHTML=passHint(p);
   return p;
 }
 function screenProfile(){
@@ -5163,6 +5186,11 @@ document.addEventListener("click",function(e){
   else if(a==="achfilter"){achFilter=v;renderScreenView()}
   else if(a==="screenback"){screenBack()}
   else if(a==="pecancel"){peState=null;screenBack()}
+  else if(a==="passday"){
+    document.getElementById("passDate").value=v;
+    previewPass();
+    if(e.detail===0)document.querySelector('.passweek [aria-pressed="true"]').focus();
+  }
   else if(a==="passsave"||a==="passclear"){
     if(a==="passsave"){
       if(!previewPass())return;

@@ -34,10 +34,20 @@ async function verify(browser, theme) {
   await open();
   await summary.click();
   const display=loc('#passDisplay');
-  assert.equal(await display.textContent(),'20 февраля');
+  assert.equal(await display.textContent(),'Февраль');
+  const day=d=>loc('.passweek [data-v="'+d+'"]');
+  assert.equal(await loc('.passweek button').count(),7);
+  assert.ok(await day('2024-02-21').isDisabled());
+  await day('2024-02-19').click();
+  assert.equal(await input.inputValue(),'2024-02-19');
+  assert.match(await loc('#passHint').innerText(),/19 марта/);
+  await input.fill('2024-01-31');
+  await day('2024-02-01').click();
+  assert.equal(await display.textContent(),'Февраль');
+  assert.match(await loc('#passHint').innerText(),/1 марта/);
   for(const [date,end] of [['2023-01-31','28 февраля 2023'],['2023-12-31','31 января'],['2024-01-31','29 февраля']]){
     await input.fill(date);
-    assert.equal(await display.textContent(),date.includes('-12-')?'31 декабря':'31 января');
+    assert.equal(await display.textContent(),date.includes('-12-')?'Декабрь':'Январь');
     assert.match(await loc('#passHint').innerText(),new RegExp(end));
   }
   const metrics=await page.evaluate(()=>['[data-a="passsave"]','.proplan .proplan-btn'].map(selector=>{
@@ -60,7 +70,7 @@ async function verify(browser, theme) {
   await open();
   assert.match(await summary.innerText(),/Истёк/);
   await summary.click();
-  assert.equal(await display.textContent(),'31 января');
+  assert.equal(await display.textContent(),'Январь');
   assert.equal(await input.inputValue(),'2024-01-31');
   await input.fill('2024-03-02');
   await loc('[data-a="passsave"]').click();
